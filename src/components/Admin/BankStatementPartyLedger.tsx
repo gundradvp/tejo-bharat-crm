@@ -93,10 +93,22 @@ function toPartyKey(name: string): string {
     .replace(/^_+|_+$/g, '') || 'custom';
 }
 
+function getFinancialYear(dateStr: string): string {
+  if (!dateStr) return '';
+  const parts = dateStr.trim().split(' ')[0].split('-');
+  if (parts.length !== 3) return '';
+  const m = parseInt(parts[1], 10);
+  const y = parseInt(parts[2], 10);
+  if (isNaN(m) || isNaN(y)) return '';
+  const startYear = m >= 4 ? y : y - 1;
+  return `${startYear}-${String(startYear + 1).slice(-2)}`;
+}
+
 export default function BankStatementPartyLedger() {
   const navigate = useNavigate();
   const [selectedParty, setSelectedParty] = useState<string>('all');
   const [selectedOccasion, setSelectedOccasion] = useState<string>('all');
+  const [fyFilter, setFyFilter] = useState<string>('all');
   const [typeFilter, setTypeFilter] = useState<'all' | 'CR' | 'DR'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortField, setSortField] = useState<'date' | 'amount' | 'sl'>('date');
@@ -392,9 +404,26 @@ export default function BankStatementPartyLedger() {
     showToast('Reset transaction to default party');
   };
 
+  // Financial Years with counts
+  const availableFYs = useMemo(() => {
+    const counts = new Map<string, number>();
+    enrichedTransactions.forEach((tx) => {
+      const fy = getFinancialYear(tx.date);
+      if (fy) counts.set(fy, (counts.get(fy) || 0) + 1);
+    });
+    return Array.from(counts.entries())
+      .map(([fy, count]) => ({ fy, label: `FY ${fy}`, count }))
+      .sort((a, b) => a.fy.localeCompare(b.fy));
+  }, [enrichedTransactions]);
+
   // Filter Transactions
   const filteredTransactions = useMemo(() => {
     return enrichedTransactions.filter((tx) => {
+      // Financial Year filter
+      if (fyFilter !== 'all' && getFinancialYear(tx.date) !== fyFilter) {
+        return false;
+      }
+
       // Party filter
       if (selectedParty !== 'all') {
         if (selectedParty === 'dsr') {
@@ -432,7 +461,7 @@ export default function BankStatementPartyLedger() {
 
       return true;
     });
-  }, [enrichedTransactions, selectedParty, selectedOccasion, typeFilter, searchQuery]);
+  }, [enrichedTransactions, fyFilter, selectedParty, selectedOccasion, typeFilter, searchQuery]);
 
   // Sort Transactions
   const sortedTransactions = useMemo(() => {
@@ -735,6 +764,78 @@ export default function BankStatementPartyLedger() {
                 {occasionsList.unassignedCount}
               </span>
             </button>
+          </div>
+        </div>
+
+        {/* Filter by Financial Year */}
+        <div className="pt-3 border-t border-gray-100 space-y-2">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-amber-600" />
+              <span className="text-xs font-bold text-gray-800 uppercase tracking-wider">
+                Filter by Financial Year
+              </span>
+            </div>
+            {fyFilter !== 'all' && (
+              <button
+                type="button"
+                onClick={() => setFyFilter('all')}
+                className="text-xs text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-1 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+                Reset FY
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setFyFilter('all')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                fyFilter === 'all'
+                  ? 'bg-amber-600 text-white shadow-sm ring-2 ring-amber-300'
+                  : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+              }`}
+            >
+              <span>All Years</span>
+              <span
+                className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
+                  fyFilter === 'all'
+                    ? 'bg-amber-700 text-white'
+                    : 'bg-white/80 text-gray-700 border border-gray-200'
+                }`}
+              >
+                {enrichedTransactions.length}
+              </span>
+            </button>
+
+            {availableFYs.map(({ fy, label, count }) => {
+              const isSelected = fyFilter === fy;
+              return (
+                <button
+                  key={fy}
+                  type="button"
+                  onClick={() => setFyFilter(fy)}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-amber-600 text-white shadow-sm ring-2 ring-amber-300'
+                      : 'bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100'
+                  }`}
+                >
+                  <span>{label}</span>
+                  <span
+                    className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
+                      isSelected
+                        ? 'bg-amber-700 text-white'
+                        : 'bg-white/80 text-amber-900 border border-amber-200'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
