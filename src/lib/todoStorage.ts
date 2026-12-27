@@ -1,5 +1,5 @@
 import { Task, Customer, Profile } from './supabase';
-import { ToDoMetadata, ToDoCustomList, EnrichedTask } from '../types/todo';
+import { ToDoMetadata, ToDoCustomList, EnrichedTask, ReminderTone } from '../types/todo';
 
 const META_START = '<!-- TODO_META:';
 const META_END = '-->';
@@ -212,6 +212,102 @@ export function playCompletionSound(): void {
 
     osc.start(now);
     osc.stop(now + 0.35);
+  } catch {
+    // Audio context may be restricted before user gesture
+  }
+}
+
+const DEFAULT_TONE_KEY = 'tejo_reminder_tone_v1';
+const CUSTOM_AUDIO_KEY = 'tejo_custom_reminder_audio_v1';
+
+export function getDefaultReminderTone(): ReminderTone {
+  try {
+    return (localStorage.getItem(DEFAULT_TONE_KEY) as ReminderTone) || 'chime';
+  } catch {
+    return 'chime';
+  }
+}
+
+export function setDefaultReminderTone(tone: ReminderTone): void {
+  try {
+    localStorage.setItem(DEFAULT_TONE_KEY, tone);
+  } catch {
+    // ignore
+  }
+}
+
+export function getCustomReminderAudio(): string | null {
+  try {
+    return localStorage.getItem(CUSTOM_AUDIO_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setCustomReminderAudio(dataUrl: string | null): void {
+  try {
+    if (dataUrl) localStorage.setItem(CUSTOM_AUDIO_KEY, dataUrl);
+    else localStorage.removeItem(CUSTOM_AUDIO_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+export function playReminderTone(tone?: ReminderTone): void {
+  const chosen = tone || getDefaultReminderTone();
+
+  if (chosen === 'custom') {
+    const customUrl = getCustomReminderAudio();
+    if (customUrl) {
+      try {
+        const audio = new Audio(customUrl);
+        audio.volume = 0.85;
+        audio.play().catch(() => {});
+        return;
+      } catch {
+        // fallback to chime
+      }
+    }
+  }
+
+  try {
+    const AudioContextClass =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextClass) return;
+
+    const ctx = new AudioContextClass();
+    const now = ctx.currentTime;
+
+    const playNote = (freq: number, start: number, dur: number, type: OscillatorType = 'sine', vol = 0.22) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(vol, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + dur);
+    };
+
+    if (chosen === 'ping') {
+      playNote(880, now, 0.25, 'sine', 0.25);
+      playNote(1174.66, now + 0.12, 0.35, 'sine', 0.22);
+    } else if (chosen === 'alert') {
+      playNote(987.77, now, 0.18, 'triangle', 0.3);
+      playNote(987.77, now + 0.24, 0.18, 'triangle', 0.3);
+      playNote(1318.51, now + 0.48, 0.35, 'triangle', 0.3);
+    } else if (chosen === 'gentle') {
+      playNote(523.25, now, 0.25, 'sine', 0.16);
+      playNote(659.25, now + 0.18, 0.25, 'sine', 0.16);
+      playNote(783.99, now + 0.36, 0.45, 'sine', 0.18);
+    } else {
+      // 'chime' default
+      playNote(659.25, now, 0.35, 'sine', 0.22);
+      playNote(987.77, now + 0.15, 0.55, 'sine', 0.2);
+    }
   } catch {
     // Audio context may be restricted before user gesture
   }

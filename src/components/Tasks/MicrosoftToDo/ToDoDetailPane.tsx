@@ -19,12 +19,21 @@ import {
   MapPin,
   Navigation,
   Loader2,
+  Volume2,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { EnrichedTask, ToDoStep, TaskLocationCheckIn } from '../../../types/todo';
+import { EnrichedTask, ToDoStep, TaskLocationCheckIn, ReminderTone } from '../../../types/todo';
 import { Customer, Profile } from '../../../lib/supabase';
 import { useAuth } from '../../../contexts/AuthContext';
-import { getTodayDateString, getTomorrowDateString } from '../../../lib/todoStorage';
+import {
+  getTodayDateString,
+  getTomorrowDateString,
+  playReminderTone,
+  getDefaultReminderTone,
+  setDefaultReminderTone,
+  getCustomReminderAudio,
+  setCustomReminderAudio,
+} from '../../../lib/todoStorage';
 
 interface ToDoDetailPaneProps {
   task: EnrichedTask | null;
@@ -50,6 +59,8 @@ export default function ToDoDetailPane({
   const [steps, setSteps] = useState<ToDoStep[]>([]);
   const [dueDate, setDueDate] = useState<string>('');
   const [reminderAt, setReminderAt] = useState<string>('');
+  const [reminderTone, setReminderTone] = useState<ReminderTone>(() => getDefaultReminderTone());
+  const [hasCustomAudio, setHasCustomAudio] = useState<boolean>(() => Boolean(getCustomReminderAudio()));
   const [assignedTo, setAssignedTo] = useState<string>('');
   const [customerId, setCustomerId] = useState<string>('');
   const [priority, setPriority] = useState<string>('medium');
@@ -69,6 +80,7 @@ export default function ToDoDetailPane({
       setSteps(task.meta?.steps || []);
       setDueDate(task.due_date ? task.due_date.slice(0, 10) : '');
       setReminderAt(task.meta?.reminder_at ? task.meta.reminder_at.slice(0, 16) : '');
+      setReminderTone(task.meta?.reminder_tone || getDefaultReminderTone());
       setAssignedTo(task.assigned_to || '');
       setCustomerId(task.customer_id || '');
       setPriority(task.priority || 'medium');
@@ -225,6 +237,7 @@ export default function ToDoDetailPane({
   };
 
   const handleTestNotification = async () => {
+    playReminderTone(reminderTone);
     await requestNotificationPermission();
     if (typeof window === 'undefined' || !('Notification' in window)) return;
     if (Notification.permission !== 'granted') {
@@ -248,6 +261,37 @@ export default function ToDoDetailPane({
       }
     }
     new Notification('Solar CRM Task Reminder', { body: bodyText, icon: '/logo.png' });
+  };
+
+  const handleToneChange = (newTone: ReminderTone) => {
+    setReminderTone(newTone);
+    setDefaultReminderTone(newTone);
+    playReminderTone(newTone);
+    triggerUpdate({
+      meta: { ...task.meta, reminder_tone: newTone },
+    });
+  };
+
+  const handleCustomAudioUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 1.5 * 1024 * 1024) {
+      alert('Please choose an audio file under 1.5 MB.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = reader.result as string;
+      setCustomReminderAudio(dataUrl);
+      setHasCustomAudio(true);
+      setReminderTone('custom');
+      setDefaultReminderTone('custom');
+      playReminderTone('custom');
+      triggerUpdate({
+        meta: { ...task.meta, reminder_tone: 'custom' },
+      });
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleCaptureLocation = () => {
@@ -555,6 +599,52 @@ export default function ToDoDetailPane({
                 </>
               )}
             </div>
+
+            {/* Reminder Tone Selector */}
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <div className="flex items-center gap-2 text-gray-600 text-[11px]">
+                <Volume2 className="w-3.5 h-3.5 text-amber-500" />
+                <span>Tone</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <select
+                  value={reminderTone}
+                  onChange={(e) => handleToneChange(e.target.value as ReminderTone)}
+                  className="text-[11px] border border-gray-200 rounded-lg px-2 py-1 bg-gray-50 focus:bg-white focus:outline-none"
+                >
+                  <option value="chime">Chime (Default)</option>
+                  <option value="ping">Crisp Ping</option>
+                  <option value="alert">Urgent Alert</option>
+                  <option value="gentle">Gentle Bell</option>
+                  <option value="custom">Custom Audio</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={() => playReminderTone(reminderTone)}
+                  className="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-[10px] font-semibold cursor-pointer"
+                  title="Preview tone"
+                >
+                  ▶ Play
+                </button>
+              </div>
+            </div>
+
+            {reminderTone === 'custom' && (
+              <div className="flex items-center justify-between gap-2 bg-amber-50/70 border border-amber-200 rounded-lg px-2.5 py-1.5 text-[10px]">
+                <span className="text-amber-900 font-medium">
+                  {hasCustomAudio ? 'Custom audio saved' : 'Upload MP3 / WAV (<1.5MB)'}
+                </span>
+                <label className="px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-700 text-white font-semibold cursor-pointer">
+                  {hasCustomAudio ? 'Change' : 'Upload'}
+                  <input
+                    type="file"
+                    accept="audio/*"
+                    onChange={handleCustomAudioUpload}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+            )}
           </div>
 
           {/* Repeat */}

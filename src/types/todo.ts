@@ -39,10 +39,13 @@ export interface TaskLocationCheckIn {
   maps_url: string;
 }
 
+export type ReminderTone = 'chime' | 'ping' | 'alert' | 'gentle' | 'custom';
+
 export interface ToDoMetadata {
   is_important?: boolean;
   my_day_date?: string | null; // ISO Date "YYYY-MM-DD"
   reminder_at?: string | null; // Local ISO Datetime "YYYY-MM-DDTHH:mm"
+  reminder_tone?: ReminderTone;
   check_in?: TaskLocationCheckIn | null;
   steps?: ToDoStep[];
   repeat?: 'daily' | 'weekdays' | 'weekly' | 'monthly' | 'yearly' | 'none';

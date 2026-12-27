@@ -15,6 +15,7 @@ import {
   addCustomList,
   deleteCustomList,
   playCompletionSound,
+  playReminderTone,
   getTodayDateString,
 } from '../../../lib/todoStorage';
 import ToDoSidebar from './ToDoSidebar';
@@ -92,6 +93,7 @@ export default function MicrosoftToDoHub({
 
         notified[key] = true;
         changed = true;
+        playReminderTone(t.meta?.reminder_tone);
 
         const body = `${t.title}${t.customer ? ` • ${t.customer.customer_name}` : ''}`;
         if ('serviceWorker' in navigator) {
