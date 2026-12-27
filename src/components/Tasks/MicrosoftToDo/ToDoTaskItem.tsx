@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Phone,
   Clock,
+  MapPin,
 } from 'lucide-react';
 import { EnrichedTask } from '../../../types/todo';
 
@@ -131,6 +132,17 @@ export default function ToDoTaskItem({
           {task.task_type && task.task_type !== 'other' && (
             <span className="text-[10px] text-gray-500 bg-gray-100 px-1.5 py-0.2 rounded capitalize">
               {task.task_type.replace('_', ' ')}
+            </span>
+          )}
+
+          {/* GPS Check-In Indicator */}
+          {task.meta?.check_in && (
+            <span
+              className="inline-flex items-center gap-0.5 text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200 font-medium"
+              title={`Checked in at ${new Date(task.meta.check_in.captured_at).toLocaleString()}`}
+            >
+              <MapPin className="w-2.5 h-2.5" />
+              <span>Checked-In</span>
             </span>
           )}
         </div>

@@ -16,10 +16,14 @@ import {
   Layers,
   AlertCircle,
   FileText,
+  MapPin,
+  Navigation,
+  Loader2,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { EnrichedTask, ToDoStep } from '../../../types/todo';
+import { EnrichedTask, ToDoStep, TaskLocationCheckIn } from '../../../types/todo';
 import { Customer, Profile } from '../../../lib/supabase';
+import { useAuth } from '../../../contexts/AuthContext';
 import { getTodayDateString, getTomorrowDateString } from '../../../lib/todoStorage';
 
 interface ToDoDetailPaneProps {
@@ -40,6 +44,7 @@ export default function ToDoDetailPane({
   customers,
 }: ToDoDetailPaneProps) {
   const navigate = useNavigate();
+  const { profile } = useAuth();
   const [title, setTitle] = useState('');
   const [newStepTitle, setNewStepTitle] = useState('');
   const [steps, setSteps] = useState<ToDoStep[]>([]);
@@ -54,6 +59,9 @@ export default function ToDoDetailPane({
   const [isMyDay, setIsMyDay] = useState(false);
   const [repeat, setRepeat] = useState<string>('none');
   const [saving, setSaving] = useState(false);
+  const [capturingLocation, setCapturingLocation] = useState(false);
+  const [locationError, setLocationError] = useState<string | null>(null);
+  const [showMapPreview, setShowMapPreview] = useState(false);
 
   useEffect(() => {
     if (task) {
@@ -69,6 +77,7 @@ export default function ToDoDetailPane({
       setIsImportant(task.isImportant);
       setIsMyDay(task.isMyDay);
       setRepeat(task.meta?.repeat || 'none');
+      setLocationError(null);
     }
   }, [task]);
 
@@ -239,6 +248,51 @@ export default function ToDoDetailPane({
       }
     }
     new Notification('Solar CRM Task Reminder', { body: bodyText, icon: '/logo.png' });
+  };
+
+  const handleCaptureLocation = () => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      setLocationError('GPS / Geolocation is not supported on this browser.');
+      return;
+    }
+    setCapturingLocation(true);
+    setLocationError(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = Number(pos.coords.latitude.toFixed(6));
+        const lng = Number(pos.coords.longitude.toFixed(6));
+        const checkIn: TaskLocationCheckIn = {
+          lat,
+          lng,
+          accuracy: Math.round(pos.coords.accuracy),
+          captured_at: new Date().toISOString(),
+          captured_by_name: profile?.full_name || 'Staff',
+          captured_by_id: profile?.id,
+          maps_url: `https://www.google.com/maps?q=${lat},${lng}`,
+        };
+        setCapturingLocation(false);
+        setShowMapPreview(true);
+        triggerUpdate({
+          meta: { ...task.meta, check_in: checkIn },
+        });
+      },
+      (err) => {
+        setCapturingLocation(false);
+        setLocationError(
+          err.code === 1
+            ? 'Location permission denied. Please allow GPS access in your browser.'
+            : err.message || 'Unable to capture GPS location.'
+        );
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+  };
+
+  const handleClearLocation = () => {
+    setShowMapPreview(false);
+    triggerUpdate({
+      meta: { ...task.meta, check_in: null },
+    });
   };
 
   const handleRemarksBlur = () => {
@@ -525,6 +579,102 @@ export default function ToDoDetailPane({
               <option value="monthly">Monthly</option>
             </select>
           </div>
+        </div>
+
+        {/* GPS Check-In & Employee Location Map */}
+        <div className="bg-white rounded-xl border border-gray-200 p-3 shadow-2xs space-y-2.5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-gray-700 font-semibold">
+              <MapPin className={`w-4 h-4 ${task.meta?.check_in ? 'text-emerald-600' : 'text-gray-400'}`} />
+              <span>Site Check-In & Location</span>
+            </div>
+            <button
+              type="button"
+              onClick={handleCaptureLocation}
+              disabled={capturingLocation}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-[11px] font-semibold transition-colors cursor-pointer"
+            >
+              {capturingLocation ? (
+                <>
+                  <Loader2 className="w-3 h-3 animate-spin" />
+                  <span>Locating...</span>
+                </>
+              ) : (
+                <>
+                  <Navigation className="w-3 h-3" />
+                  <span>{task.meta?.check_in ? 'Re-capture' : 'Check-In GPS'}</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          {locationError && (
+            <p className="text-[11px] text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5">
+              {locationError}
+            </p>
+          )}
+
+          {task.meta?.check_in ? (
+            <div className="space-y-2 pt-1 border-t border-gray-100">
+              <div className="text-[11px] text-gray-600 space-y-0.5">
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-gray-800">
+                    {task.meta.check_in.captured_by_name || 'Employee'}
+                  </span>
+                  <span className="text-[10px] text-gray-400">
+                    {new Date(task.meta.check_in.captured_at).toLocaleString()}
+                  </span>
+                </div>
+                <div className="font-mono text-[10px] text-gray-500">
+                  {task.meta.check_in.lat}, {task.meta.check_in.lng}
+                  {task.meta.check_in.accuracy ? ` (±${task.meta.check_in.accuracy}m)` : ''}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setShowMapPreview((prev) => !prev)}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-semibold transition-colors cursor-pointer"
+                >
+                  <MapPin className="w-3 h-3" />
+                  <span>{showMapPreview ? 'Hide Map' : 'View on Map'}</span>
+                </button>
+                <a
+                  href={task.meta.check_in.maps_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-[11px] font-semibold transition-colors"
+                >
+                  <ExternalLink className="w-3 h-3" />
+                  <span>Google Maps</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleClearLocation}
+                  className="px-2 py-1 rounded-lg hover:bg-rose-50 text-gray-400 hover:text-rose-600 text-[10px] font-medium ml-auto cursor-pointer"
+                >
+                  Clear
+                </button>
+              </div>
+
+              {showMapPreview && (
+                <div className="rounded-xl overflow-hidden border border-gray-200 h-44 bg-gray-100">
+                  <iframe
+                    title="Employee Check-In Location"
+                    src={`https://maps.google.com/maps?q=${task.meta.check_in.lat},${task.meta.check_in.lng}&z=16&output=embed`}
+                    className="w-full h-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+              )}
+            </div>
+          ) : (
+            <p className="text-[11px] text-gray-400">
+              Tap <strong>Check-In GPS</strong> to record employee site coordinates & view on map.
+            </p>
+          )}
         </div>
 
         {/* Solar CRM Integrations: Customer & Stage & Assignee */}

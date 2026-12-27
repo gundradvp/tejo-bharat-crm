@@ -29,10 +29,21 @@ export interface ToDoCustomList {
   createdAt: string;
 }
 
+export interface TaskLocationCheckIn {
+  lat: number;
+  lng: number;
+  accuracy?: number;
+  captured_at: string;
+  captured_by_name?: string;
+  captured_by_id?: string;
+  maps_url: string;
+}
+
 export interface ToDoMetadata {
   is_important?: boolean;
   my_day_date?: string | null; // ISO Date "YYYY-MM-DD"
   reminder_at?: string | null; // Local ISO Datetime "YYYY-MM-DDTHH:mm"
+  check_in?: TaskLocationCheckIn | null;
   steps?: ToDoStep[];
   repeat?: 'daily' | 'weekdays' | 'weekly' | 'monthly' | 'yearly' | 'none';
   custom_list_id?: string;
