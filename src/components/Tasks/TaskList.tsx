@@ -68,8 +68,10 @@ export default function TaskList() {
   };
 
   useEffect(() => {
-    loadTasks();
-  }, []);
+    if (viewMode === 'classic') {
+      loadTasks();
+    }
+  }, [viewMode]);
 
   const loadTasks = async () => {
     try {

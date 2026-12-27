@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase, Customer, Profile } from '../../../lib/supabase';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useTenant } from '../../../contexts/TenantContext';
@@ -37,6 +37,7 @@ export default function MicrosoftToDoHub({
 
   const [tasks, setTasks] = useState<EnrichedTask[]>([]);
   const [loading, setLoading] = useState(true);
+  const hasLoadedOnceRef = useRef(false);
   const [refreshing, setRefreshing] = useState(false);
 
   const [currentList, setCurrentList] = useState<ToDoListType>('my_day');
@@ -171,7 +172,7 @@ export default function MicrosoftToDoHub({
   // Load Tasks from Supabase
   const loadTasks = useCallback(async (isSilent = false) => {
     try {
-      if (!isSilent) setLoading(true);
+      if (!isSilent && !hasLoadedOnceRef.current) setLoading(true);
       else setRefreshing(true);
 
       let query = supabase
@@ -207,6 +208,7 @@ export default function MicrosoftToDoHub({
     } catch (err) {
       console.error('Error loading tasks for To Do:', err);
     } finally {
+      hasLoadedOnceRef.current = true;
       setLoading(false);
       setRefreshing(false);
     }
