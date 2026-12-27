@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import {
   Search,
   Filter,
@@ -20,9 +20,14 @@ import {
   Receipt,
   ArrowDownLeft,
   ArrowUpRight,
+  Tag,
+  Edit3,
+  RotateCcw,
+  UploadCloud,
 } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import { useNavigate } from 'react-router-dom';
+import { supabase } from '../../lib/supabase';
 import {
   BANK_STATEMENT_TRANSACTIONS,
   BankStatementTransaction,
@@ -44,15 +49,191 @@ function parseDateTimeValue(dateStr: string): number {
   return 0;
 }
 
+const ASSIGNMENTS_STORAGE_KEY = 'tejo_bank_tx_assignments_v1';
+
+interface TransactionAssignment {
+  party?: string;
+  partyKey?: string;
+  occasion?: string;
+}
+
+interface EnrichedTransaction extends BankStatementTransaction {
+  occasion: string;
+  isManuallyAssigned: boolean;
+}
+
+const PRESET_OCCASIONS = [
+  'Loan Tranche',
+  'Customer Advance',
+  'B2B Settlement',
+  'Material Purchase',
+  'Installation / Labour',
+  'Commission / Agent Advance',
+  'Salary / Staff',
+  'Owner Salary',
+  'Owner Drawing',
+  'Self Deposit',
+  'Margin Money',
+  'Bank / BG Charges',
+  'Office / Rent',
+  'Office / Operations',
+  'Building / CapEx',
+  'Loan Taken',
+  'Loan / Advance Given',
+  'GST / Tax Payment',
+  'Refund / Adjustment',
+  'Donation',
+];
+
+function toPartyKey(name: string): string {
+  return name
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '') || 'custom';
+}
+
 export default function BankStatementPartyLedger() {
   const navigate = useNavigate();
   const [selectedParty, setSelectedParty] = useState<string>('all');
+  const [selectedOccasion, setSelectedOccasion] = useState<string>('all');
   const [typeFilter, setTypeFilter] = useState<'all' | 'CR' | 'DR'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortField, setSortField] = useState<'date' | 'amount' | 'sl'>('date');
   const [sortOrder, setSortOrder] = useState<'desc' | 'asc'>('desc');
   const [copiedRef, setCopiedRef] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const [assignments, setAssignments] = useState<Record<string, TransactionAssignment>>(() => {
+    try {
+      const saved = localStorage.getItem(ASSIGNMENTS_STORAGE_KEY);
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  const [editingTx, setEditingTx] = useState<EnrichedTransaction | null>(null);
+  const [formPartyKey, setFormPartyKey] = useState<string>('');
+  const [formCustomParty, setFormCustomParty] = useState<string>('');
+  const [formOccasion, setFormOccasion] = useState<string>('');
+  const [dbSyncStatus, setDbSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'local_only'>('idle');
+
+  const persistAssignments = useCallback(
+    (next: Record<string, TransactionAssignment>) => {
+      setAssignments(next);
+      try {
+        localStorage.setItem(ASSIGNMENTS_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage quota errors
+      }
+    },
+    []
+  );
+
+  // Load assignments from Supabase on mount and push any localStorage-only edits up to Supabase
+  useEffect(() => {
+    let cancelled = false;
+    async function syncFromSupabase() {
+      setDbSyncStatus('syncing');
+      try {
+        const { data, error } = await supabase
+          .from('bank_statement_assignments')
+          .select('tx_id, party, party_key, occasion');
+
+        if (error) {
+          if (!cancelled) setDbSyncStatus('local_only');
+          return;
+        }
+
+        const remoteMap: Record<string, TransactionAssignment> = {};
+        (data || []).forEach((row: any) => {
+          remoteMap[row.tx_id] = {
+            party: row.party ?? undefined,
+            partyKey: row.party_key ?? undefined,
+            occasion: row.occasion ?? undefined,
+          };
+        });
+
+        let localMap: Record<string, TransactionAssignment> = {};
+        try {
+          const saved = localStorage.getItem(ASSIGNMENTS_STORAGE_KEY);
+          if (saved) localMap = JSON.parse(saved);
+        } catch {
+          localMap = {};
+        }
+
+        // Push any local edits that are missing from Supabase
+        const toUpload = Object.entries(localMap)
+          .filter(([txId]) => !remoteMap[txId])
+          .map(([txId, val]) => ({
+            tx_id: txId,
+            party: val.party ?? null,
+            party_key: val.partyKey ?? null,
+            occasion: val.occasion ?? null,
+            updated_at: new Date().toISOString(),
+          }));
+
+        if (toUpload.length > 0) {
+          await supabase.from('bank_statement_assignments').upsert(toUpload, { onConflict: 'tx_id' });
+        }
+
+        const merged = { ...remoteMap, ...localMap };
+        if (!cancelled) {
+          persistAssignments(merged);
+          setDbSyncStatus('synced');
+        }
+      } catch {
+        if (!cancelled) setDbSyncStatus('local_only');
+      }
+    }
+    syncFromSupabase();
+    return () => {
+      cancelled = true;
+    };
+  }, [persistAssignments]);
+
+  const handleSyncAllToDatabase = async () => {
+    setDbSyncStatus('syncing');
+    try {
+      const payload = BANK_STATEMENT_TRANSACTIONS.map((tx) => {
+        const override = assignments[tx.id];
+        const finalParty = override?.party ?? tx.party;
+        const finalPartyKey = override?.partyKey ?? tx.partyKey;
+        const finalOccasion = override?.occasion !== undefined ? override.occasion : (tx.occasion || '');
+        if (!override && !finalOccasion) return null;
+        return {
+          tx_id: tx.id,
+          party: finalParty,
+          party_key: finalPartyKey,
+          occasion: finalOccasion,
+          updated_at: new Date().toISOString(),
+        };
+      }).filter(Boolean);
+
+      if (payload.length === 0) {
+        setDbSyncStatus('synced');
+        showToast('Nothing to sync yet');
+        return;
+      }
+
+      const { error } = await supabase
+        .from('bank_statement_assignments')
+        .upsert(payload, { onConflict: 'tx_id' });
+
+      if (error) {
+        setDbSyncStatus('local_only');
+        showToast(`DB Sync failed: ${error.message}`);
+        return;
+      }
+
+      setDbSyncStatus('synced');
+      showToast(`Synced ${payload.length} tagged transactions to database!`);
+    } catch (err: any) {
+      setDbSyncStatus('local_only');
+      showToast(`DB Sync error: ${err?.message || 'Unknown error'}`);
+    }
+  };
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -67,14 +248,169 @@ export default function BankStatementPartyLedger() {
     setTimeout(() => setCopiedRef(null), 2000);
   };
 
+  // Merge base transactions with preloaded Column J occasions and user party/occasion assignments
+  const enrichedTransactions = useMemo<EnrichedTransaction[]>(() => {
+    return BANK_STATEMENT_TRANSACTIONS.map((tx) => {
+      const baseOccasion = tx.occasion || '';
+      const override = assignments[tx.id];
+      if (!override) {
+        return { ...tx, occasion: baseOccasion, isManuallyAssigned: false };
+      }
+      return {
+        ...tx,
+        party: override.party ?? tx.party,
+        partyKey: override.partyKey ?? tx.partyKey,
+        occasion: override.occasion !== undefined ? override.occasion : baseOccasion,
+        isManuallyAssigned: Boolean(override.party || override.occasion !== undefined),
+      };
+    });
+  }, [assignments]);
+
+  // Dynamic Party List with live counts (includes custom assigned parties)
+  const dynamicPartiesList = useMemo(() => {
+    const counts = new Map<string, number>();
+    const names = new Map<string, string>();
+    enrichedTransactions.forEach((tx) => {
+      counts.set(tx.partyKey, (counts.get(tx.partyKey) || 0) + 1);
+      if (!names.has(tx.partyKey)) {
+        names.set(tx.partyKey, tx.party);
+      }
+    });
+
+    const baseKeys = new Set(STATEMENT_PARTIES_LIST.map((p) => p.key));
+    const baseList = STATEMENT_PARTIES_LIST.map((p) => ({
+      ...p,
+      count: p.key === 'all' ? enrichedTransactions.length : counts.get(p.key) || 0,
+    }));
+
+    const customList = Array.from(counts.entries())
+      .filter(([key]) => !baseKeys.has(key))
+      .map(([key, count]) => ({
+        key,
+        name: names.get(key) || key,
+        count,
+        badgeColor: 'bg-purple-100 text-purple-800 border-purple-300',
+      }))
+      .sort((a, b) => b.count - a.count);
+
+    return [...baseList, ...customList];
+  }, [enrichedTransactions]);
+
+  // Dynamic Occasion List with live counts
+  const occasionsList = useMemo(() => {
+    const counts = new Map<string, number>();
+    let unassignedCount = 0;
+    enrichedTransactions.forEach((tx) => {
+      if (tx.occasion) {
+        counts.set(tx.occasion, (counts.get(tx.occasion) || 0) + 1);
+      } else {
+        unassignedCount += 1;
+      }
+    });
+    const assigned = Array.from(counts.entries())
+      .map(([name, count]) => ({ key: name, name, count }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+    return { assigned, unassignedCount };
+  }, [enrichedTransactions]);
+
+  const openAssignModal = (tx: EnrichedTransaction) => {
+    setEditingTx(tx);
+    const known = STATEMENT_PARTIES_LIST.some((p) => p.key !== 'all' && p.key === tx.partyKey);
+    if (known) {
+      setFormPartyKey(tx.partyKey);
+      setFormCustomParty('');
+    } else {
+      setFormPartyKey('__custom__');
+      setFormCustomParty(tx.party);
+    }
+    setFormOccasion(tx.occasion || '');
+  };
+
+  const handleSaveAssignment = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingTx) return;
+
+    let finalParty = editingTx.party;
+    let finalPartyKey = editingTx.partyKey;
+
+    if (formPartyKey === '__custom__') {
+      const trimmed = formCustomParty.trim();
+      if (trimmed) {
+        finalParty = trimmed;
+        finalPartyKey = toPartyKey(trimmed);
+      }
+    } else if (formPartyKey) {
+      const found = dynamicPartiesList.find((p) => p.key === formPartyKey);
+      if (found) {
+        finalParty = found.name;
+        finalPartyKey = found.key;
+      }
+    }
+
+    const trimmedOccasion = formOccasion.trim();
+    const next = { ...assignments };
+    next[editingTx.id] = {
+      party: finalParty,
+      partyKey: finalPartyKey,
+      occasion: trimmedOccasion,
+    };
+    persistAssignments(next);
+    setEditingTx(null);
+    showToast(`Updated ${finalParty}${trimmedOccasion ? ` • ${trimmedOccasion}` : ''}`);
+
+    // Persist to Supabase
+    supabase
+      .from('bank_statement_assignments')
+      .upsert(
+        {
+          tx_id: editingTx.id,
+          party: finalParty,
+          party_key: finalPartyKey,
+          occasion: trimmedOccasion,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'tx_id' }
+      )
+      .then(({ error }) => {
+        if (!error) setDbSyncStatus('synced');
+      });
+  };
+
+  const handleResetAssignment = (txId: string) => {
+    const next = { ...assignments };
+    delete next[txId];
+    persistAssignments(next);
+    setEditingTx(null);
+    supabase
+      .from('bank_statement_assignments')
+      .delete()
+      .eq('tx_id', txId)
+      .then(({ error }) => {
+        if (!error) setDbSyncStatus('synced');
+      });
+    showToast('Reset transaction to default party');
+  };
+
   // Filter Transactions
   const filteredTransactions = useMemo(() => {
-    return BANK_STATEMENT_TRANSACTIONS.filter((tx) => {
+    return enrichedTransactions.filter((tx) => {
       // Party filter
       if (selectedParty !== 'all') {
         if (selectedParty === 'dsr') {
           if (tx.partyKey !== 'dsr' && !tx.desc.toLowerCase().includes('dsr')) return false;
         } else if (tx.partyKey !== selectedParty) {
+          return false;
+        }
+      }
+
+      // Occasion filter
+      if (selectedOccasion !== 'all') {
+        if (selectedOccasion === '__unassigned__') {
+          if (tx.occasion) return false;
+        } else if (selectedOccasion === '__assigned__') {
+          if (!tx.occasion) return false;
+        } else if (tx.occasion !== selectedOccasion) {
           return false;
         }
       }
@@ -87,15 +423,16 @@ export default function BankStatementPartyLedger() {
         const q = searchQuery.toLowerCase().trim();
         const matchDesc = tx.desc.toLowerCase().includes(q);
         const matchParty = tx.party.toLowerCase().includes(q);
+        const matchOccasion = tx.occasion.toLowerCase().includes(q);
         const matchRef = tx.refNo.toLowerCase().includes(q);
         const matchAmount = tx.amount.toString().includes(q);
         const matchDate = tx.date.toLowerCase().includes(q);
-        return matchDesc || matchParty || matchRef || matchAmount || matchDate;
+        return matchDesc || matchParty || matchOccasion || matchRef || matchAmount || matchDate;
       }
 
       return true;
     });
-  }, [selectedParty, typeFilter, searchQuery]);
+  }, [enrichedTransactions, selectedParty, selectedOccasion, typeFilter, searchQuery]);
 
   // Sort Transactions
   const sortedTransactions = useMemo(() => {
@@ -142,6 +479,7 @@ export default function BankStatementPartyLedger() {
       'Transaction Date': tx.date,
       'Value Date': tx.valueDate,
       'Party / Entity': tx.party,
+      'Occasion': tx.occasion || '-',
       'Description': tx.desc,
       'Chq / Ref No.': tx.refNo,
       'Type': tx.type,
@@ -161,7 +499,7 @@ export default function BankStatementPartyLedger() {
 
   // Copy TSV
   const copyAsTSV = () => {
-    const headers = ['Sl', 'Date', 'Party', 'Description', 'Ref No', 'Type', 'Amount', 'Balance'];
+    const headers = ['Sl', 'Date', 'Party', 'Occasion', 'Description', 'Ref No', 'Type', 'Amount', 'Balance'];
     const lines = [headers.join('\t')];
     sortedTransactions.forEach((tx) => {
       lines.push(
@@ -169,6 +507,7 @@ export default function BankStatementPartyLedger() {
           tx.sl,
           tx.date,
           tx.party,
+          tx.occasion || '-',
           tx.desc.replace(/\t/g, ' '),
           tx.refNo,
           tx.type,
@@ -181,7 +520,7 @@ export default function BankStatementPartyLedger() {
     showToast(`Copied ${sortedTransactions.length} rows to clipboard!`);
   };
 
-  const selectedPartyObj = STATEMENT_PARTIES_LIST.find((p) => p.key === selectedParty);
+  const selectedPartyObj = dynamicPartiesList.find((p) => p.key === selectedParty);
 
   return (
     <div className="space-y-5">
@@ -221,7 +560,7 @@ export default function BankStatementPartyLedger() {
           <div className="flex items-center gap-4 bg-white/10 backdrop-blur-xs px-5 py-3 rounded-xl border border-white/15">
             <div>
               <p className="text-[11px] font-semibold text-gray-300 uppercase tracking-wider">
-                Latest Bank Balance (30-Oct-2026)
+                Latest Bank Balance ({STATEMENT_METADATA.endDate})
               </p>
               <p className="text-2xl font-black text-emerald-400 font-mono">
                 ₹{STATEMENT_METADATA.latestBalance.toLocaleString('en-IN', { minimumFractionDigits: 2 })} CR
@@ -253,7 +592,7 @@ export default function BankStatementPartyLedger() {
 
         {/* Quick Clickable Party Pills */}
         <div className="flex flex-wrap items-center gap-1.5">
-          {STATEMENT_PARTIES_LIST.map((party) => {
+          {dynamicPartiesList.map((party) => {
             const isSelected = selectedParty === party.key;
             const isDSR = party.key === 'dsr';
 
@@ -284,6 +623,119 @@ export default function BankStatementPartyLedger() {
               </button>
             );
           })}
+        </div>
+
+        {/* Filter by Occasion */}
+        <div className="pt-3 border-t border-gray-100 space-y-2">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Tag className="w-4 h-4 text-indigo-600" />
+              <span className="text-xs font-bold text-gray-800 uppercase tracking-wider">
+                Filter by Occasion
+              </span>
+            </div>
+            {selectedOccasion !== 'all' && (
+              <button
+                onClick={() => setSelectedOccasion('all')}
+                className="text-xs text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-1 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+                Reset Occasion
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSelectedOccasion('all')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                selectedOccasion === 'all'
+                  ? 'bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-300'
+                  : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+              }`}
+            >
+              <span>All Occasions</span>
+              <span
+                className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
+                  selectedOccasion === 'all'
+                    ? 'bg-indigo-700 text-white'
+                    : 'bg-white/80 text-gray-700 border border-gray-200'
+                }`}
+              >
+                {enrichedTransactions.length}
+              </span>
+            </button>
+
+            {occasionsList.assigned.map((occ) => {
+              const isSelected = selectedOccasion === occ.key;
+              return (
+                <button
+                  key={occ.key}
+                  type="button"
+                  onClick={() => setSelectedOccasion(occ.key)}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-300'
+                      : 'bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100'
+                  }`}
+                >
+                  <span>{occ.name}</span>
+                  <span
+                    className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
+                      isSelected
+                        ? 'bg-indigo-700 text-white'
+                        : 'bg-white/80 text-indigo-800 border border-indigo-200'
+                    }`}
+                  >
+                    {occ.count}
+                  </span>
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={() => setSelectedOccasion('__assigned__')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                selectedOccasion === '__assigned__'
+                  ? 'bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-300'
+                  : 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'
+              }`}
+            >
+              <span>Updated / Assigned</span>
+              <span
+                className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
+                  selectedOccasion === '__assigned__'
+                    ? 'bg-emerald-700 text-white'
+                    : 'bg-white/80 text-emerald-800 border border-emerald-200'
+                }`}
+              >
+                {enrichedTransactions.length - occasionsList.unassignedCount}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSelectedOccasion('__unassigned__')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                selectedOccasion === '__unassigned__'
+                  ? 'bg-slate-700 text-white shadow-sm ring-2 ring-slate-400'
+                  : 'bg-gray-100 hover:bg-gray-200 text-gray-600'
+              }`}
+            >
+              <span>Empty / Unassigned</span>
+              <span
+                className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
+                  selectedOccasion === '__unassigned__'
+                    ? 'bg-slate-800 text-white'
+                    : 'bg-white/80 text-gray-600 border border-gray-200'
+                }`}
+              >
+                {occasionsList.unassignedCount}
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -468,8 +920,30 @@ export default function BankStatementPartyLedger() {
             </button>
           </div>
 
-          {/* Export Actions */}
+          {/* Export & DB Sync Actions */}
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleSyncAllToDatabase}
+              disabled={dbSyncStatus === 'syncing'}
+              className={`px-3 py-2 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 shadow-sm border cursor-pointer ${
+                dbSyncStatus === 'synced'
+                  ? 'bg-blue-50 text-blue-800 border-blue-300 hover:bg-blue-100'
+                  : dbSyncStatus === 'local_only'
+                  ? 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100'
+                  : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
+              }`}
+              title="Push all local & preloaded tags to Supabase database"
+            >
+              <UploadCloud className="w-3.5 h-3.5" />
+              <span>
+                {dbSyncStatus === 'syncing'
+                  ? 'Syncing...'
+                  : dbSyncStatus === 'synced'
+                  ? 'Synced to DB'
+                  : 'Sync to DB'}
+              </span>
+            </button>
             <button
               onClick={copyAsTSV}
               className="px-3 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded-xl transition flex items-center gap-1.5 shadow-sm"
@@ -498,17 +972,19 @@ export default function BankStatementPartyLedger() {
                 <th className="py-3 px-3 w-12 text-center">Sl</th>
                 <th className="py-3 px-3 w-36">Date & Time</th>
                 <th className="py-3 px-3 w-44">Party / Entity</th>
+                <th className="py-3 px-3 w-40">Occasion</th>
                 <th className="py-3 px-4">Transaction Description</th>
                 <th className="py-3 px-3 w-40">Chq / Ref No.</th>
                 <th className="py-3 px-3 w-20 text-center">Type</th>
                 <th className="py-3 px-4 w-32 text-right">Amount (₹)</th>
                 <th className="py-3 px-4 w-32 text-right">Balance (₹)</th>
+                <th className="py-3 px-3 w-20 text-center">Assign</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
               {sortedTransactions.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="py-12 text-center text-gray-400">
+                  <td colSpan={10} className="py-12 text-center text-gray-400">
                     No transactions match the selected filters.
                   </td>
                 </tr>
@@ -539,10 +1015,13 @@ export default function BankStatementPartyLedger() {
                         </div>
                       </td>
 
-                      {/* Party Badge */}
+                      {/* Party Badge (clickable to assign) */}
                       <td className="py-3 px-3">
-                        <span
-                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold border ${
+                        <button
+                          type="button"
+                          onClick={() => openAssignModal(tx)}
+                          title="Click to assign/change Party or Occasion"
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold border cursor-pointer hover:ring-2 hover:ring-emerald-300 transition ${
                             isDSR
                               ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
                               : tx.partyKey === 'sunray'
@@ -555,12 +1034,34 @@ export default function BankStatementPartyLedger() {
                               ? 'bg-slate-100 text-slate-800 border-slate-300'
                               : tx.partyKey === 'pmsurya'
                               ? 'bg-sky-50 text-sky-800 border-sky-200'
-                              : 'bg-gray-100 text-gray-800 border-gray-200'
+                              : 'bg-purple-50 text-purple-800 border-purple-200'
                           }`}
                         >
                           {isDSR && <Sparkles className="w-3 h-3 text-amber-500 fill-amber-400" />}
                           <span className="truncate max-w-[150px]">{tx.party}</span>
-                        </span>
+                        </button>
+                      </td>
+
+                      {/* Occasion Badge */}
+                      <td className="py-3 px-3">
+                        {tx.occasion ? (
+                          <button
+                            type="button"
+                            onClick={() => openAssignModal(tx)}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition cursor-pointer"
+                          >
+                            <Tag className="w-3 h-3 text-indigo-500" />
+                            <span className="truncate max-w-[130px]">{tx.occasion}</span>
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => openAssignModal(tx)}
+                            className="text-[11px] text-gray-400 hover:text-indigo-600 font-medium cursor-pointer"
+                          >
+                            + Add occasion
+                          </button>
+                        )}
                       </td>
 
                       {/* Description */}
@@ -616,6 +1117,18 @@ export default function BankStatementPartyLedger() {
                       <td className="py-3 px-4 text-right whitespace-nowrap font-mono text-gray-700 text-xs">
                         ₹{tx.balance.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                       </td>
+
+                      {/* Assign Action */}
+                      <td className="py-3 px-3 text-center whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => openAssignModal(tx)}
+                          className="p-1.5 rounded-lg text-gray-500 hover:text-indigo-700 hover:bg-indigo-50 transition cursor-pointer"
+                          title="Assign Party or Occasion"
+                        >
+                          <Edit3 className="w-3.5 h-3.5" />
+                        </button>
+                      </td>
                     </tr>
                   );
                 })
@@ -646,6 +1159,139 @@ export default function BankStatementPartyLedger() {
           </div>
         </div>
       </div>
+
+      {/* Assign Party / Occasion Modal */}
+      {editingTx && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+          <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-lg overflow-hidden">
+            <div className="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+              <div>
+                <h3 className="text-sm font-bold">Assign Party & Occasion</h3>
+                <p className="text-[11px] text-gray-300 font-mono mt-0.5">
+                  Sl #{editingTx.sl} • {editingTx.date} •{' '}
+                  {editingTx.type === 'CR' ? '+' : '-'}₹
+                  {editingTx.amount.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditingTx(null)}
+                className="p-1 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveAssignment} className="p-5 space-y-4">
+              <div className="bg-gray-50 border border-gray-200 rounded-xl p-3 text-[11px] font-mono text-gray-700 break-words">
+                {editingTx.desc}
+              </div>
+
+              {/* Party Selection */}
+              <div className="space-y-1.5">
+                <label className="block text-xs font-bold text-gray-700">
+                  Party / Entity
+                </label>
+                <select
+                  value={formPartyKey}
+                  onChange={(e) => setFormPartyKey(e.target.value)}
+                  className="w-full px-3 py-2 text-xs font-semibold bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                >
+                  {dynamicPartiesList
+                    .filter((p) => p.key !== 'all')
+                    .map((p) => (
+                      <option key={p.key} value={p.key}>
+                        {p.name}
+                      </option>
+                    ))}
+                  <option value="__custom__">+ Custom Party Name...</option>
+                </select>
+
+                {formPartyKey === '__custom__' && (
+                  <input
+                    type="text"
+                    placeholder="Enter custom party name (e.g. Eco Watts, Waaree, KVB...)"
+                    value={formCustomParty}
+                    onChange={(e) => setFormCustomParty(e.target.value)}
+                    className="w-full mt-2 px-3 py-2 text-xs font-medium bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                    autoFocus
+                  />
+                )}
+              </div>
+
+              {/* Occasion Selection */}
+              <div className="space-y-2">
+                <label className="block text-xs font-bold text-gray-700">
+                  Occasion / Purpose
+                </label>
+                <input
+                  type="text"
+                  placeholder="Type an occasion or pick below (e.g. KVB 17kW Advance, Diwali Bonus...)"
+                  value={formOccasion}
+                  onChange={(e) => setFormOccasion(e.target.value)}
+                  className="w-full px-3 py-2 text-xs font-medium bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                />
+                <div className="flex flex-wrap gap-1.5">
+                  {PRESET_OCCASIONS.map((occ) => (
+                    <button
+                      key={occ}
+                      type="button"
+                      onClick={() => setFormOccasion(occ)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition cursor-pointer ${
+                        formOccasion === occ
+                          ? 'bg-indigo-600 text-white border-indigo-600'
+                          : 'bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100'
+                      }`}
+                    >
+                      {occ}
+                    </button>
+                  ))}
+                  {formOccasion && (
+                    <button
+                      type="button"
+                      onClick={() => setFormOccasion('')}
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="pt-2 flex items-center justify-between gap-2 border-t border-gray-100">
+                {assignments[editingTx.id] ? (
+                  <button
+                    type="button"
+                    onClick={() => handleResetAssignment(editingTx.id)}
+                    className="px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-xl transition flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    Reset to Default
+                  </button>
+                ) : (
+                  <span />
+                )}
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setEditingTx(null)}
+                    className="px-4 py-2 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition shadow-sm cursor-pointer"
+                  >
+                    Save Assignment
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

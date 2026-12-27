@@ -32,13 +32,14 @@ import {
 import * as XLSX from 'xlsx';
 import { INITIAL_GST_TRANCHE_DISBURSALS, GSTTrancheDisbursalItem } from '../../data/gstTrancheInitialData';
 import BankStatementPartyLedger from './BankStatementPartyLedger';
+import CopyStatementViewer from './CopyStatementViewer';
 
 type CategoryFilter = 'all' | 'both_tranches' | 'single_tranche' | 'lumpsum';
 type StatusFilter = 'all' | 'pending' | 'invoiced';
 type SortField = 'date' | 'amount' | 'name' | 'status';
 type SortOrder = 'desc' | 'asc';
 
-const LOCAL_STORAGE_KEY = 'tejo_gst_tranche_disbursements_v2';
+const LOCAL_STORAGE_KEY = 'tejo_gst_tranche_disbursements_v3';
 
 // Helper to parse DD-MM-YYYY dates
 function parseDateValue(dateStr: string | null | undefined): number {
@@ -67,7 +68,7 @@ export default function GSTDisbursalManager() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Top Level Mode: Statement & Party Ledger vs GST Tranches
-  const [activeMainTab, setActiveMainTab] = useState<'statement' | 'tranches'>('statement');
+  const [activeMainTab, setActiveMainTab] = useState<'statement' | 'tranches' | 'copy_statement'>('statement');
 
   // Filters & Sorting
   const [searchQuery, setSearchQuery] = useState('');
@@ -633,10 +634,26 @@ export default function GSTDisbursalManager() {
             {items.length} records
           </span>
         </button>
+        <button
+          onClick={() => setActiveMainTab('copy_statement')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl transition cursor-pointer ${
+            activeMainTab === 'copy_statement'
+              ? 'bg-white text-amber-800 shadow-sm font-bold'
+              : 'hover:text-gray-900'
+          }`}
+        >
+          <FileText className="w-4 h-4 text-amber-600" />
+          <span>Copy of Statement (Annotated / GST / 30% / Subsidy)</span>
+          <span className="px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full text-[10px] font-mono">
+            513 rows
+          </span>
+        </button>
       </div>
 
       {activeMainTab === 'statement' ? (
         <BankStatementPartyLedger />
+      ) : activeMainTab === 'copy_statement' ? (
+        <CopyStatementViewer />
       ) : (
         <>
       {/* Metric Cards */}
