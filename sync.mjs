@@ -295,7 +295,7 @@ function fetchWithHttps(url, maxRedirects = 5, timeoutMs = 180000) {
       res.on('data', chunk => chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)));
       res.on('end', () => {
         const fullBuffer = Buffer.concat(chunks);
-        resolve(fullBuffer.toString('utf8'));
+        resolve(fullBuffer);
       });
     });
     req.on('error', reject);
@@ -336,7 +336,7 @@ async function syncFile(file, index, total) {
     fs.mkdirSync(dir, { recursive: true });
   }
 
-  fs.writeFileSync(file, content, 'utf8');
+  fs.writeFileSync(file, content);
   console.log(`✅ [${index}/${total}] Updated ${file}`);
   return true;
 }
