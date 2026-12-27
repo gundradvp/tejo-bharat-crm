@@ -1,7 +1,7 @@
 {
-  "name": "Tejo Bharat Global Energy - CRM Portal",
-  "short_name": "Solar CRM",
-  "description": "Solar CRM & Management Portal for Tejo Bharat Global Energy",
+  "name": "Tejo CRM - Tejo Bharat Global Energy",
+  "short_name": "Tejo CRM",
+  "description": "Tejo CRM & Management Portal for Tejo Bharat Global Energy",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

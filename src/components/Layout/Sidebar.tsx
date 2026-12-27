@@ -149,7 +149,7 @@ export default function Sidebar() {
         <button
           onClick={() => navigate('/')}
           className="flex items-center gap-3 overflow-hidden text-left hover:opacity-90 transition-opacity"
-          title={tenant?.name || 'Solar CRM'}
+          title={tenant?.name || 'Tejo CRM'}
         >
           <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white border border-gray-200 shadow-2xs p-1 flex-shrink-0">
             <img
@@ -169,7 +169,7 @@ export default function Sidebar() {
                 className="text-sm font-bold truncate leading-tight"
                 style={{ color: tenant?.primary_color || '#1F2937' }}
               >
-                {tenant?.name || 'Solar CRM'}
+                {tenant?.name || 'Tejo CRM'}
               </h1>
               <p className="text-[10px] text-gray-500 font-medium truncate">Management Portal</p>
             </div>
@@ -196,7 +196,7 @@ export default function Sidebar() {
               className="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-extrabold transition-all bg-white text-blue-700 shadow-xs border border-blue-100"
             >
               <span>☀️</span>
-              <span>Solar CRM</span>
+              <span>Tejo CRM</span>
             </button>
             <button
               onClick={() => navigate('/billing')}
