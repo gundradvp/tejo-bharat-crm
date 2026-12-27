@@ -152,20 +152,16 @@ export default function Sidebar() {
           title={tenant?.name || 'Solar CRM'}
         >
           <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-white border border-gray-200 shadow-2xs p-1 flex-shrink-0">
-            {tenant?.logo_url ? (
-              <img
-                src={tenant.logo_url}
-                alt={tenant.name}
-                className="w-full h-full object-contain"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                  e.currentTarget.parentElement!.innerHTML =
-                    '<svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>';
-                }}
-              />
-            ) : (
-              <Building2 className="w-6 h-6 text-gray-400" />
-            )}
+            <img
+              src={tenant?.logo_url || '/logo.png'}
+              alt={tenant?.name || 'Tejo Bharat'}
+              className="w-full h-full object-contain"
+              onError={(e) => {
+                if (!e.currentTarget.src.endsWith('/logo.png')) {
+                  e.currentTarget.src = '/logo.png';
+                }
+              }}
+            />
           </div>
           {!isCollapsed && (
             <div className="truncate">
@@ -338,6 +334,7 @@ export default function Sidebar() {
                 )}
                 <div className="space-y-1">
                   {isAdmin && renderNavItem('/admin/gst-disbursals', 'GST Tranches & Invoices', DollarSign, 'special')}
+                  {isAdmin && renderNavItem('/gst/filing-tracker', 'GST Filing Tracker', Receipt)}
                   {isAdmin && renderNavItem('/gst/itc', 'GST ITC Hub', Receipt)}
                   {renderNavItem('/customers/second-tranche', '2nd Tranches', Layers)}
                   {renderNavItem('/financial', 'Financial Reports', DollarSign)}

@@ -29,6 +29,8 @@ const filesToSync = [
   'public/all_state_snumbers_catalog.json',
   'public/data/anakapalli.json',
   'public/dcr_supply_chain_master.json',
+  'public/icon-192.png',
+  'public/icon-512.png',
   'public/logo.png',
   'public/manifest.json',
   'public/national_portal_filters.json',
