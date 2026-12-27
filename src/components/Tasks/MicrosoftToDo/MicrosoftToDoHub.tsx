@@ -21,7 +21,7 @@ import ToDoSidebar from './ToDoSidebar';
 import ToDoMainView from './ToDoMainView';
 import ToDoDetailPane from './ToDoDetailPane';
 import TaskForm from '../TaskForm';
-import { Loader2, LayoutGrid, CheckSquare, Plus, RefreshCw } from 'lucide-react';
+import { Loader2, LayoutGrid, CheckSquare, Plus, RefreshCw, Smartphone } from 'lucide-react';
 
 interface MicrosoftToDoHubProps {
   onSwitchToClassic?: () => void;
@@ -48,6 +48,27 @@ export default function MicrosoftToDoHub({
   const [employees, setEmployees] = useState<Profile[]>([]);
 
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<any>(null);
+  const [showInstallHelp, setShowInstallHelp] = useState(false);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      e.preventDefault();
+      setDeferredInstallPrompt(e);
+    };
+    window.addEventListener('beforeinstallprompt', handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
+
+  const handleInstallApp = async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      setDeferredInstallPrompt(null);
+    } else {
+      setShowInstallHelp((prev) => !prev);
+    }
+  };
   const [showClassicForm, setShowClassicForm] = useState(false);
 
   // Load custom lists from storage
@@ -368,6 +389,15 @@ export default function MicrosoftToDoHub({
           <span className="text-[11px] text-gray-400 hidden sm:inline">
             {tasks.filter((t) => t.status !== 'completed').length} active tasks
           </span>
+          <button
+            type="button"
+            onClick={handleInstallApp}
+            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold transition-colors cursor-pointer"
+            title="Install as mobile app / Add home screen shortcut"
+          >
+            <Smartphone className="w-3.5 h-3.5" />
+            <span>Install App</span>
+          </button>
           {profile?.role === 'admin' && (
             <button
               onClick={() => setShowClassicForm(true)}
@@ -381,6 +411,22 @@ export default function MicrosoftToDoHub({
       </div>
 
       {/* Main 3-Pane Microsoft To Do Workspace */}
+      {showInstallHelp && (
+        <div className="mx-3 mt-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center justify-between gap-2">
+          <div>
+            <span className="font-bold">Add to Mobile Home Screen (No App Store Needed):</span>{' '}
+            On <strong>Android Chrome</strong>, tap <strong>⋮ Menu → Add to Home screen / Install app</strong>. On{' '}
+            <strong>iPhone Safari</strong>, tap <strong>Share (↑) → Add to Home Screen</strong>. Once installed, long-press the app icon for the direct <strong>To-Do</strong> shortcut!
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowInstallHelp(false)}
+            className="px-2 py-0.5 rounded bg-emerald-200/70 hover:bg-emerald-300/70 font-semibold cursor-pointer shrink-0"
+          >
+            Got it
+          </button>
+        </div>
+      )}
       <div className="flex-1 flex overflow-hidden relative">
         {/* Left Sidebar */}
         <ToDoSidebar
