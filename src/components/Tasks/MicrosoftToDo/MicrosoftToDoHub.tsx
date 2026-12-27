@@ -199,18 +199,18 @@ export default function MicrosoftToDoHub({
       const enriched = (data || []).map(enrichTask);
       setTasks(enriched);
 
-      // Keep selectedTask up to date if currently open
-      if (selectedTask) {
-        const found = enriched.find((t) => t.id === selectedTask.id);
-        if (found) setSelectedTask(found);
-      }
+      // Keep selectedTask up to date if currently open (without causing loadTasks loop)
+      setSelectedTask((prev) => {
+        if (!prev) return null;
+        return enriched.find((t) => t.id === prev.id) || prev;
+      });
     } catch (err) {
       console.error('Error loading tasks for To Do:', err);
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [profile, selectedTask]);
+  }, [profile?.id, profile?.role]);
 
   useEffect(() => {
     loadTasks();
