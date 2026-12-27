@@ -32,6 +32,7 @@ export interface ToDoCustomList {
 export interface ToDoMetadata {
   is_important?: boolean;
   my_day_date?: string | null; // ISO Date "YYYY-MM-DD"
+  reminder_at?: string | null; // Local ISO Datetime "YYYY-MM-DDTHH:mm"
   steps?: ToDoStep[];
   repeat?: 'daily' | 'weekdays' | 'weekly' | 'monthly' | 'yearly' | 'none';
   custom_list_id?: string;

@@ -44,3 +44,49 @@ self.addEventListener('fetch', (event) => {
       })
   );
 });
+
+// Handle Web Push notifications (when sent from backend/Edge Function)
+self.addEventListener('push', (event) => {
+  let payload = { title: 'Solar CRM Task Reminder', body: 'You have a task due.', url: '/tasks' };
+  try {
+    if (event.data) {
+      payload = { ...payload, ...event.data.json() };
+    }
+  } catch (e) {
+    if (event.data) {
+      payload.body = event.data.text();
+    }
+  }
+  event.waitUntil(
+    self.registration.showNotification(payload.title, {
+      body: payload.body,
+      icon: '/logo.png',
+      badge: '/logo.png',
+      tag: payload.tag || 'solar-crm-task-reminder',
+      renotify: true,
+      data: { url: payload.url || '/tasks' },
+    })
+  );
+});
+
+// Focus or open /tasks when user taps a task reminder notification
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || '/tasks';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if ('focus' in client) {
+          client.focus();
+          if ('navigate' in client) {
+            return client.navigate(targetUrl);
+          }
+          return;
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow(targetUrl);
+      }
+    })
+  );
+});

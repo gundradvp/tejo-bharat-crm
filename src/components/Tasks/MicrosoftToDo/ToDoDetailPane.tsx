@@ -44,6 +44,7 @@ export default function ToDoDetailPane({
   const [newStepTitle, setNewStepTitle] = useState('');
   const [steps, setSteps] = useState<ToDoStep[]>([]);
   const [dueDate, setDueDate] = useState<string>('');
+  const [reminderAt, setReminderAt] = useState<string>('');
   const [assignedTo, setAssignedTo] = useState<string>('');
   const [customerId, setCustomerId] = useState<string>('');
   const [priority, setPriority] = useState<string>('medium');
@@ -59,6 +60,7 @@ export default function ToDoDetailPane({
       setTitle(task.title || '');
       setSteps(task.meta?.steps || []);
       setDueDate(task.due_date ? task.due_date.slice(0, 10) : '');
+      setReminderAt(task.meta?.reminder_at ? task.meta.reminder_at.slice(0, 16) : '');
       setAssignedTo(task.assigned_to || '');
       setCustomerId(task.customer_id || '');
       setPriority(task.priority || 'medium');
@@ -186,6 +188,57 @@ export default function ToDoDetailPane({
       isDueTomorrow: Boolean(newDate && newDate === tomorrowStr),
       isOverdue: Boolean(newDate && newDate < todayStr && task.status !== 'completed'),
     });
+  };
+
+  const toLocalDatetimeInput = (d: Date) => {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  };
+
+  const requestNotificationPermission = async () => {
+    if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'default') {
+      try {
+        await Notification.requestPermission();
+      } catch {
+        // Ignore
+      }
+    }
+  };
+
+  const handleReminderChange = async (newReminder: string) => {
+    setReminderAt(newReminder);
+    if (newReminder) {
+      await requestNotificationPermission();
+    }
+    triggerUpdate({
+      meta: { ...task.meta, reminder_at: newReminder || null },
+    });
+  };
+
+  const handleTestNotification = async () => {
+    await requestNotificationPermission();
+    if (typeof window === 'undefined' || !('Notification' in window)) return;
+    if (Notification.permission !== 'granted') {
+      alert('Please allow Notifications in your browser/PWA settings to receive task reminders.');
+      return;
+    }
+    const bodyText = `${task.title}${currentCustomer ? ` (${currentCustomer.customer_name})` : ''}`;
+    if ('serviceWorker' in navigator) {
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        await reg.showNotification('Solar CRM Task Reminder', {
+          body: bodyText,
+          icon: '/logo.png',
+          badge: '/logo.png',
+          tag: `task-test-${task.id}`,
+          data: { url: '/tasks' },
+        });
+        return;
+      } catch {
+        // fallback below
+      }
+    }
+    new Notification('Solar CRM Task Reminder', { body: bodyText, icon: '/logo.png' });
   };
 
   const handleRemarksBlur = () => {
@@ -378,6 +431,76 @@ export default function ToDoDetailPane({
                 Clear
               </button>
             )}
+          </div>
+
+          {/* Remind Me */}
+          <div className="pt-2 border-t border-gray-100 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 text-gray-700">
+                <Bell className={`w-4 h-4 ${reminderAt ? 'text-amber-500 fill-amber-100' : 'text-gray-400'}`} />
+                <span>Remind Me</span>
+              </div>
+              <input
+                type="datetime-local"
+                value={reminderAt}
+                onChange={(e) => handleReminderChange(e.target.value)}
+                className="text-[11px] border border-gray-200 rounded-lg px-2 py-1 bg-gray-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 max-w-[175px]"
+              />
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  const d = new Date(Date.now() + 60 * 60 * 1000);
+                  handleReminderChange(toLocalDatetimeInput(d));
+                }}
+                className="px-2 py-1 rounded-md bg-gray-100 hover:bg-amber-50 text-gray-600 hover:text-amber-700 text-[10px] font-medium transition-colors"
+              >
+                In 1 hr
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const d = new Date();
+                  d.setHours(18, 0, 0, 0);
+                  handleReminderChange(toLocalDatetimeInput(d));
+                }}
+                className="px-2 py-1 rounded-md bg-gray-100 hover:bg-amber-50 text-gray-600 hover:text-amber-700 text-[10px] font-medium transition-colors"
+              >
+                Today 6 PM
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const d = new Date();
+                  d.setDate(d.getDate() + 1);
+                  d.setHours(9, 0, 0, 0);
+                  handleReminderChange(toLocalDatetimeInput(d));
+                }}
+                className="px-2 py-1 rounded-md bg-gray-100 hover:bg-amber-50 text-gray-600 hover:text-amber-700 text-[10px] font-medium transition-colors"
+              >
+                Tomorrow 9 AM
+              </button>
+              {reminderAt && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleTestNotification}
+                    className="px-2 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 text-[10px] font-semibold transition-colors"
+                    title="Send a test PWA notification now"
+                  >
+                    Test Alert
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleReminderChange('')}
+                    className="px-2 py-1 rounded-md hover:bg-rose-50 text-gray-400 hover:text-rose-600 text-[10px] font-medium ml-auto"
+                  >
+                    Clear
+                  </button>
+                </>
+              )}
+            </div>
           </div>
 
           {/* Repeat */}

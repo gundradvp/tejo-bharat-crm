@@ -21,7 +21,7 @@ import ToDoSidebar from './ToDoSidebar';
 import ToDoMainView from './ToDoMainView';
 import ToDoDetailPane from './ToDoDetailPane';
 import TaskForm from '../TaskForm';
-import { Loader2, LayoutGrid, CheckSquare, Plus, RefreshCw, Smartphone } from 'lucide-react';
+import { Loader2, LayoutGrid, CheckSquare, Plus, RefreshCw, Smartphone, Bell } from 'lucide-react';
 
 interface MicrosoftToDoHubProps {
   onSwitchToClassic?: () => void;
@@ -50,6 +50,81 @@ export default function MicrosoftToDoHub({
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<any>(null);
   const [showInstallHelp, setShowInstallHelp] = useState(false);
+  const [notifPermission, setNotifPermission] = useState<string>(() =>
+    typeof window !== 'undefined' && 'Notification' in window ? Notification.permission : 'unsupported'
+  );
+
+  const handleEnableNotifications = async () => {
+    if (typeof window === 'undefined' || !('Notification' in window)) return;
+    try {
+      const res = await Notification.requestPermission();
+      setNotifPermission(res);
+    } catch {
+      // Ignore
+    }
+  };
+
+  // Background reminder checker for tasks with meta.reminder_at
+  useEffect(() => {
+    const checkReminders = async () => {
+      if (typeof window === 'undefined' || !('Notification' in window)) return;
+      if (Notification.permission !== 'granted') return;
+
+      const STORAGE_KEY = 'tejo_notified_reminders_v1';
+      let notified: Record<string, boolean> = {};
+      try {
+        notified = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch {
+        notified = {};
+      }
+
+      const now = Date.now();
+      let changed = false;
+
+      for (const t of tasks) {
+        if (t.status === 'completed' || !t.meta?.reminder_at) continue;
+        const reminderMs = new Date(t.meta.reminder_at).getTime();
+        if (isNaN(reminderMs) || reminderMs > now) continue;
+
+        const key = `${t.id}_${t.meta.reminder_at}`;
+        if (notified[key]) continue;
+
+        notified[key] = true;
+        changed = true;
+
+        const body = `${t.title}${t.customer ? ` • ${t.customer.customer_name}` : ''}`;
+        if ('serviceWorker' in navigator) {
+          try {
+            const reg = await navigator.serviceWorker.ready;
+            await reg.showNotification('Solar CRM Task Reminder', {
+              body,
+              icon: '/logo.png',
+              badge: '/logo.png',
+              tag: `task-reminder-${t.id}`,
+              renotify: true,
+              data: { url: '/tasks' },
+            });
+            continue;
+          } catch {
+            // fallback
+          }
+        }
+        new Notification('Solar CRM Task Reminder', { body, icon: '/logo.png' });
+      }
+
+      if (changed) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(notified));
+        } catch {
+          // Ignore
+        }
+      }
+    };
+
+    checkReminders();
+    const timer = setInterval(checkReminders, 30000);
+    return () => clearInterval(timer);
+  }, [tasks]);
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -389,6 +464,17 @@ export default function MicrosoftToDoHub({
           <span className="text-[11px] text-gray-400 hidden sm:inline">
             {tasks.filter((t) => t.status !== 'completed').length} active tasks
           </span>
+          {notifPermission !== 'granted' && notifPermission !== 'unsupported' && (
+            <button
+              type="button"
+              onClick={handleEnableNotifications}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 font-semibold transition-colors cursor-pointer"
+              title="Enable browser / PWA task reminder notifications"
+            >
+              <Bell className="w-3.5 h-3.5" />
+              <span>Enable Alerts</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={handleInstallApp}
