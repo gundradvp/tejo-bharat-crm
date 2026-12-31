@@ -1,4 +1,6 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { VendorCombobox } from './VendorCombobox';
 import {
   Globe,
   Search,
@@ -25,7 +27,11 @@ import {
   fetchNationalPortalPaginated,
   fetchNationalPortalFilters,
   fetchNationalPortalPanelSerialsForExport,
-  NationalPortalFilterMetadata
+  fetchAllNationalPortalApplicationsForExport,
+  fetchNationalPortalSummaryById,
+  NationalPortalFilterMetadata,
+  MissingLeadProspectIdItem,
+  fetchMissingLeadProspectIdsForNationalPortal
 } from '../../lib/nationalPortalApi';
 import { loadDcrMasterData, getDcrSerialsSet } from '../../lib/dcrHierarchyUtils';
 import NationalPortalDetailModal from './NationalPortalDetailModal';
@@ -35,6 +41,7 @@ import ImportDcrChainsModal from './ImportDcrChainsModal';
 const PAGE_SIZE_OPTIONS = [50, 100, 200];
 
 export default function NationalPortalApps() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [data, setData] = useState<NationalPortalSummary[]>([]);
   const [total, setTotal] = useState<number>(0);
   const [loading, setLoading] = useState(true);
@@ -46,6 +53,14 @@ export default function NationalPortalApps() {
   // DCR Hierarchy Master index
   const [dcrSerialsSet, setDcrSerialsSet] = useState<Set<string>>(new Set());
 
+  // Export Applications Excel modal state
+  const [showExportAppsModal, setShowExportAppsModal] = useState(false);
+  const [appsExportScope, setAppsExportScope] = useState<'all_matching' | 'by_vendor' | 'visible_page'>('all_matching');
+  const [exportVendorName, setExportVendorName] = useState('ALL');
+  const [exportingApps, setExportingApps] = useState(false);
+  const [exportAppsProgress, setExportAppsProgress] = useState(0);
+  const exportAbortRef = useRef<AbortController | null>(null);
+
   // Export Panel Serials modal state
   const [showExportSerialsModal, setShowExportSerialsModal] = useState(false);
   const [serialExportScope, setSerialExportScope] = useState<'pending_dcr' | 'all'>('pending_dcr');
@@ -53,13 +68,74 @@ export default function NationalPortalApps() {
   const [exportingSerials, setExportingSerials] = useState(false);
   const [exportSerialProgress, setExportSerialProgress] = useState(0);
 
+  // Export Missing LeadProspect IDs modal state
+  const [showMissingProspectsModal, setShowMissingProspectsModal] = useState(false);
+  const [loadingMissingProspects, setLoadingMissingProspects] = useState(false);
+  const [missingProspectsStatus, setMissingProspectsStatus] = useState('');
+  const [missingProspectsError, setMissingProspectsError] = useState('');
+  const [totalProspectsWithNpId, setTotalProspectsWithNpId] = useState(0);
+  const [missingProspectItems, setMissingProspectItems] = useState<MissingLeadProspectIdItem[]>([]);
+  const [copiedMissingIds, setCopiedMissingIds] = useState(false);
+
+  const openMissingProspectsModal = async () => {
+    setShowMissingProspectsModal(true);
+    setLoadingMissingProspects(true);
+    setMissingProspectsError('');
+    setMissingProspectsStatus('Scanning Lead Prospects...');
+    setCopiedMissingIds(false);
+    try {
+      const res = await fetchMissingLeadProspectIdsForNationalPortal((msg) =>
+        setMissingProspectsStatus(msg)
+      );
+      setTotalProspectsWithNpId(res.totalProspectsWithNpId);
+      setMissingProspectItems(res.missingItems);
+    } catch (err: any) {
+      setMissingProspectsError(err?.message || 'Failed to check missing Lead Prospect IDs');
+    } finally {
+      setLoadingMissingProspects(false);
+    }
+  };
+
+  const handleDownloadMissingProspectsExcel = () => {
+    if (missingProspectItems.length === 0) return;
+    const rows = missingProspectItems.map((item, idx) => ({
+      'S.No': idx + 1,
+      'App ID': item.extractedAppId,
+      'NP Reg Number': item.npRegistrationNumber,
+      'SC Number': item.scNumber,
+      'Customer Name': item.customerName,
+      'Mobile': item.mobileNumber,
+      'Applied kW': item.appliedSolarKw ?? '',
+      'NP Status': item.npStatus,
+      'Section': item.sectionName,
+      'Subdivision': item.subdivName,
+      'Division': item.divisionName,
+      'Circle': item.circleName,
+      'Village': item.villageName,
+    }));
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Missing Prospect IDs');
+    XLSX.writeFile(wb, `Missing_LeadProspect_NP_IDs_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  };
+
+  const handleCopyMissingProspectIds = () => {
+    if (missingProspectItems.length === 0) return;
+    const uniqueIds = Array.from(new Set(missingProspectItems.map((i) => i.extractedAppId).filter(Boolean)));
+    navigator.clipboard.writeText(uniqueIds.join('\n'));
+    setCopiedMissingIds(true);
+    setTimeout(() => setCopiedMissingIds(false), 2000);
+  };
+
   // Filters
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(() => searchParams.get('search') || '');
   const [vendorSearch, setVendorSearch] = useState('');
   const [stepFilter, setStepFilter] = useState('ALL');
   const [stateFilter, setStateFilter] = useState('ALL');
   const [districtFilter, setDistrictFilter] = useState('ALL');
   const [vendorFilter, setVendorFilter] = useState('ALL');
+  const [moduleBrandFilter, setModuleBrandFilter] = useState('ALL');
+  const [inverterBrandFilter, setInverterBrandFilter] = useState('ALL');
   const [capacityFilter, setCapacityFilter] = useState('ALL');
   const [subsidyFilter, setSubsidyFilter] = useState('ALL');
   const [equipmentFilter, setEquipmentFilter] = useState<'ALL' | 'PANELS' | 'INVERTERS' | 'LOAN' | 'SUBSIDY'>('ALL');
@@ -90,6 +166,29 @@ export default function NationalPortalApps() {
     refreshDcrMaster(false);
   }, []);
 
+  // Support deep links like /national-portal?search=...&appId=...
+  useEffect(() => {
+    const paramSearch = searchParams.get('search');
+    if (paramSearch !== null && paramSearch !== search) {
+      setSearch(paramSearch);
+      setCurrentPage(1);
+    }
+    const paramAppId = searchParams.get('appId');
+    if (paramAppId) {
+      let active = true;
+      fetchNationalPortalSummaryById(paramAppId)
+        .then((summary) => {
+          if (active && summary) {
+            setSelectedApp(summary);
+          }
+        })
+        .catch(console.error);
+      return () => {
+        active = false;
+      };
+    }
+  }, [searchParams]);
+
   // Server-side paginated loader (only requests 50 rows via Supabase)
   const loadData = async (page = currentPage) => {
     setLoading(true);
@@ -103,6 +202,8 @@ export default function NationalPortalApps() {
         district: districtFilter,
         step: stepFilter,
         vendor: vendorFilter,
+        moduleBrand: moduleBrandFilter,
+        inverterBrand: inverterBrandFilter,
         capacity: capacityFilter,
         equipment: equipmentFilter
       });
@@ -121,7 +222,7 @@ export default function NationalPortalApps() {
       loadData(currentPage);
     }, 200);
     return () => clearTimeout(timer);
-  }, [currentPage, pageSize, search, vendorSearch, stepFilter, stateFilter, districtFilter, vendorFilter, capacityFilter, subsidyFilter, equipmentFilter]);
+  }, [currentPage, pageSize, search, vendorSearch, stepFilter, stateFilter, districtFilter, vendorFilter, moduleBrandFilter, inverterBrandFilter, capacityFilter, subsidyFilter, equipmentFilter]);
 
   // Available districts strictly for the selected state
   const availableDistricts = useMemo(() => {
@@ -148,7 +249,7 @@ export default function NationalPortalApps() {
       totalInvSerials: total > 0 ? total.toLocaleString() : '0',
       totalLoans: total > 0 ? Math.round(total * 0.4).toLocaleString() : '0',
       disbursedCount: total > 0 ? Math.round(total * 0.25).toLocaleString() : '0',
-      uniqueVendors: filterOptions.vendors.length || 300
+      uniqueVendors: filterOptions.vendors.length
     };
   }, [total, filterOptions.vendors]);
 
@@ -159,8 +260,8 @@ export default function NationalPortalApps() {
     setTimeout(() => setCopiedKey(null), 1500);
   };
 
-  const handleExportExcel = () => {
-    const rows = filteredData.map((d, idx) => ({
+  const downloadApplicationsExcel = (records: NationalPortalSummary[], labelSuffix?: string) => {
+    const rows = records.map((d, idx) => ({
       'S.No': idx + 1,
       'Application ID': d.id,
       'Registration No': d.appNum,
@@ -173,6 +274,7 @@ export default function NationalPortalApps() {
       'Vendor Organization': d.vendor,
       'Solar Panel Serials': (d.panelSerials || []).join(', '),
       'Module Manufacturer': d.moduleMfr || '',
+      'Panel Capacity (Wp)': d.moduleCapacity || (d.cap && (d.panelSerials?.length || d.modulesCount) ? Math.round((d.cap * 1000) / (d.panelSerials?.length || d.modulesCount)) : ''),
       'Total Panels': d.modulesCount,
       'Inverter Serials': (d.invSerials || []).join(', '),
       'Inverter Manufacturer': d.invMfr || '',
@@ -197,7 +299,90 @@ export default function NationalPortalApps() {
     const ws = XLSX.utils.json_to_sheet(rows);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'National Portal Applications');
-    XLSX.writeFile(wb, `PM_Surya_Ghar_Applications_Enriched_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    const cleanSuffix = labelSuffix
+      ? '_' + labelSuffix.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40)
+      : '';
+    XLSX.writeFile(wb, `PM_Surya_Ghar_Apps${cleanSuffix}_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  };
+
+  const openExportAppsModal = () => {
+    setExportVendorName(vendorFilter !== 'ALL' ? vendorFilter : 'ALL');
+    setAppsExportScope(vendorFilter !== 'ALL' ? 'by_vendor' : 'all_matching');
+    setExportAppsProgress(0);
+    setShowExportAppsModal(true);
+  };
+
+  const handleRunAppsExport = async () => {
+    if (appsExportScope === 'visible_page') {
+      if (paginatedData.length === 0) {
+        alert('No visible records on this page to export.');
+        return;
+      }
+      downloadApplicationsExcel(
+        paginatedData,
+        vendorFilter !== 'ALL' ? `${vendorFilter}_page_${currentPage}` : `page_${currentPage}`
+      );
+      setShowExportAppsModal(false);
+      return;
+    }
+
+    if (appsExportScope === 'by_vendor' && exportVendorName === 'ALL') {
+      alert('Please select a vendor to export all records for that vendor.');
+      return;
+    }
+
+    const controller = new AbortController();
+    exportAbortRef.current = controller;
+    setExportingApps(true);
+    setExportAppsProgress(0);
+
+    try {
+      const records =
+        appsExportScope === 'by_vendor'
+          ? await fetchAllNationalPortalApplicationsForExport(
+              { vendor: exportVendorName },
+              { onProgress: (c) => setExportAppsProgress(c), signal: controller.signal }
+            )
+          : total > 0 && total <= paginatedData.length && currentPage === 1
+            ? paginatedData
+            : await fetchAllNationalPortalApplicationsForExport(
+                {
+                  search,
+                  vendorSearch,
+                  state: stateFilter,
+                  district: districtFilter,
+                  step: stepFilter,
+                  vendor: vendorFilter,
+                  moduleBrand: moduleBrandFilter,
+                  inverterBrand: inverterBrandFilter,
+                  capacity: capacityFilter,
+                  equipment: equipmentFilter,
+                },
+                { onProgress: (c) => setExportAppsProgress(c), signal: controller.signal }
+              );
+
+      if (records.length === 0) {
+        alert('No matching applications found to export.');
+        return;
+      }
+
+      const suffix =
+        appsExportScope === 'by_vendor'
+          ? exportVendorName
+          : vendorFilter !== 'ALL'
+            ? vendorFilter
+            : vendorSearch.trim() || 'Filtered';
+
+      downloadApplicationsExcel(records, suffix);
+      setShowExportAppsModal(false);
+    } catch (err: any) {
+      if (err?.name !== 'AbortError') {
+        alert('Export failed: ' + (err?.message || 'Unknown error'));
+      }
+    } finally {
+      exportAbortRef.current = null;
+      setExportingApps(false);
+    }
   };
 
   const handleExportPanelSerials = async (mode: 'copy' | 'txt' | 'csv') => {
@@ -219,6 +404,8 @@ export default function NationalPortalApps() {
           district: districtFilter,
           step: stepFilter,
           vendor: vendorFilter,
+          moduleBrand: moduleBrandFilter,
+          inverterBrand: inverterBrandFilter,
           capacity: capacityFilter,
           equipment: equipmentFilter,
         },
@@ -262,7 +449,8 @@ export default function NationalPortalApps() {
         'Consumer Name': i.consumerName,
         'SC Number': i.sc,
         'Vendor': i.vendor,
-        'Capacity (kW)': i.cap,
+        'Plant Capacity (kW)': i.cap,
+        'Panel Capacity (Wp)': i.moduleCapacity || (i.cap ? Math.round((i.cap * 1000) / (items.filter(x => x.appId === i.appId).length || 1)) : ''),
         'Portal Step': i.step,
       }));
       const ws = XLSX.utils.json_to_sheet(csvRows);
@@ -284,6 +472,8 @@ export default function NationalPortalApps() {
     setStateFilter('ALL');
     setDistrictFilter('ALL');
     setVendorFilter('ALL');
+    setModuleBrandFilter('ALL');
+    setInverterBrandFilter('ALL');
     setCapacityFilter('ALL');
     setSubsidyFilter('ALL');
     setEquipmentFilter('ALL');
@@ -321,11 +511,12 @@ export default function NationalPortalApps() {
           </button>
 
           <button
-            onClick={handleExportExcel}
+            onClick={openExportAppsModal}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-2xs transition-colors"
+            title="Export all matching records, all records by vendor, or current page to Excel"
           >
             <FileSpreadsheet className="w-4 h-4" />
-            Export ({filteredData.length.toLocaleString()})
+            Export ({total.toLocaleString()})
           </button>
 
           <button
@@ -335,6 +526,15 @@ export default function NationalPortalApps() {
           >
             <Download className="w-4 h-4" />
             Export Serials
+          </button>
+
+          <button
+            onClick={openMissingProspectsModal}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-2xs transition-colors"
+            title="Find and export App IDs present in Lead Prospects that are not yet in National Portal"
+          >
+            <Download className="w-4 h-4" />
+            Missing Prospect IDs
           </button>
 
           <button
@@ -369,7 +569,7 @@ export default function NationalPortalApps() {
             {stats.totalCount.toLocaleString()}
           </div>
           <div className="text-[11px] text-gray-400 mt-0.5">
-            Across {stats.uniqueVendors} vendors
+            Across {stats.uniqueVendors.toLocaleString()} vendors
           </div>
         </div>
 
@@ -485,26 +685,51 @@ export default function NationalPortalApps() {
         </div>
 
         {/* Row 2: Filter Dropdowns Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 pt-1">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-1">
           
-          {/* Vendor Quick Select Dropdown */}
-          <div className="col-span-2 sm:col-span-1">
+          {/* Vendor Quick Select Searchable Dropdown */}
+          <div>
             <label className="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Vendor Dropdown</label>
-            <select
+            <VendorCombobox
+              vendors={filterOptions.vendors}
               value={vendorFilter}
-              onChange={(e) => {
-                setVendorFilter(e.target.value);
+              onChange={(nextVendor) => {
+                setVendorFilter(nextVendor);
                 setCurrentPage(1);
               }}
-              className="w-full text-xs py-2 px-2 rounded-lg border border-gray-300 bg-white focus:ring-2 focus:ring-teal-600 focus:outline-none font-medium text-gray-800"
-            >
-              <option value="ALL">All Vendors ({filterOptions.vendors.length})</option>
-              {filterOptions.vendors.map((v) => (
-                <option key={v.name} value={v.name}>
-                  {v.name} ({v.count})
-                </option>
-              ))}
-            </select>
+            />
+          </div>
+
+          {/* Module Brand Filter */}
+          <div>
+            <label className="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Module Brand</label>
+            <VendorCombobox
+              vendors={filterOptions.moduleBrands || []}
+              value={moduleBrandFilter}
+              allLabel="All Module Brands"
+              entityLabel="module brands"
+              allowCustomValue
+              onChange={(nextBrand) => {
+                setModuleBrandFilter(nextBrand);
+                setCurrentPage(1);
+              }}
+            />
+          </div>
+
+          {/* Inverter Brand Filter */}
+          <div>
+            <label className="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Inverter Brand</label>
+            <VendorCombobox
+              vendors={filterOptions.inverterBrands || []}
+              value={inverterBrandFilter}
+              allLabel="All Inverter Brands"
+              entityLabel="inverter brands"
+              allowCustomValue
+              onChange={(nextBrand) => {
+                setInverterBrandFilter(nextBrand);
+                setCurrentPage(1);
+              }}
+            />
           </div>
 
           {/* Equipment / Serials Filter */}
@@ -639,10 +864,13 @@ export default function NationalPortalApps() {
         </div>
 
         {/* Active Filters Summary & Reset */}
-        {(search || vendorSearch || stepFilter !== 'ALL' || stateFilter !== 'ALL' || districtFilter !== 'ALL' || vendorFilter !== 'ALL' || capacityFilter !== 'ALL' || subsidyFilter !== 'ALL' || equipmentFilter !== 'ALL') && (
+        {(search || vendorSearch || stepFilter !== 'ALL' || stateFilter !== 'ALL' || districtFilter !== 'ALL' || vendorFilter !== 'ALL' || moduleBrandFilter !== 'ALL' || inverterBrandFilter !== 'ALL' || capacityFilter !== 'ALL' || subsidyFilter !== 'ALL' || equipmentFilter !== 'ALL') && (
           <div className="flex items-center justify-between pt-1 border-t border-gray-100 text-xs">
             <span className="text-gray-500 font-medium">
-              Active filters found <span className="font-bold text-teal-700">{filteredData.length.toLocaleString()}</span> matching applications
+              Active filters found <span className="font-bold text-teal-700">{total.toLocaleString()}</span> matching applications
+              {total > paginatedData.length && (
+                <span className="text-gray-400"> (showing {paginatedData.length.toLocaleString()} on this page)</span>
+              )}
             </span>
             <button
               onClick={handleResetFilters}
@@ -782,6 +1010,21 @@ export default function NationalPortalApps() {
                                   <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold text-[10px] shrink-0">
                                     ⚡ {item.panelSerials.length} Panels
                                   </span>
+                                  {item.moduleCapacity ? (
+                                    <span
+                                      className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-300 font-bold text-[10px] shrink-0 tabular-nums shadow-2xs"
+                                      title={`Individual module capacity: ${item.moduleCapacity} Wp`}
+                                    >
+                                      {item.moduleCapacity}W
+                                    </span>
+                                  ) : item.cap > 0 && item.panelSerials.length > 0 ? (
+                                    <span
+                                      className="px-1.5 py-0.5 rounded bg-amber-50/70 text-amber-800 border border-amber-200 text-[10px] shrink-0 tabular-nums"
+                                      title={`Estimated module capacity (${item.cap} kW ÷ ${item.panelSerials.length} panels)`}
+                                    >
+                                      ~{Math.round((item.cap * 1000) / item.panelSerials.length)}W
+                                    </span>
+                                  ) : null}
                                   {(dcrSerialsSet.size > 0 || dbLinkedSet.size > 0) && (
                                     isDcrLinked ? (
                                       <span
@@ -819,7 +1062,18 @@ export default function NationalPortalApps() {
                               </div>
                             );
                           })() : item.modulesCount > 0 ? (
-                            <span className="text-[10px] text-gray-400">{item.modulesCount} Modules registered</span>
+                            <div className="flex items-center gap-1 flex-wrap">
+                              <span className="text-[10px] text-gray-400">{item.modulesCount} Modules registered</span>
+                              {item.moduleCapacity ? (
+                                <span className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-300 font-bold text-[10px] tabular-nums">
+                                  {item.moduleCapacity}W
+                                </span>
+                              ) : item.cap > 0 && item.modulesCount > 0 ? (
+                                <span className="px-1.5 py-0.5 rounded bg-amber-50/70 text-amber-800 border border-amber-200 text-[10px] tabular-nums">
+                                  ~{Math.round((item.cap * 1000) / item.modulesCount)}W
+                                </span>
+                              ) : null}
+                            </div>
                           ) : (
                             <span className="text-[10px] text-gray-400 italic">No panel serials</span>
                           )}
@@ -975,7 +1229,14 @@ export default function NationalPortalApps() {
       {selectedApp && (
         <NationalPortalDetailModal
           summary={selectedApp}
-          onClose={() => setSelectedApp(null)}
+          onClose={() => {
+            setSelectedApp(null);
+            if (searchParams.has('appId')) {
+              const next = new URLSearchParams(searchParams);
+              next.delete('appId');
+              setSearchParams(next, { replace: true });
+            }
+          }}
         />
       )}
 
@@ -1000,6 +1261,171 @@ export default function NationalPortalApps() {
             loadData(currentPage);
           }}
         />
+      )}
+
+      {/* Export Applications Excel Modal */}
+      {showExportAppsModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-visible">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 bg-emerald-50/70 rounded-t-2xl">
+              <div className="flex items-center gap-2.5">
+                <div className="p-2 bg-emerald-100 rounded-xl text-emerald-700">
+                  <FileSpreadsheet className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-gray-900">Export Applications to Excel</h3>
+                  <p className="text-xs text-gray-500">
+                    Export all records across pages or all records for a vendor
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  if (exportingApps) {
+                    exportAbortRef.current?.abort();
+                  } else {
+                    setShowExportAppsModal(false);
+                  }
+                }}
+                className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-3 text-xs">
+              <label className="block font-semibold text-gray-700">Choose export scope:</label>
+
+              <div
+                onClick={() => setAppsExportScope('by_vendor')}
+                className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${
+                  appsExportScope === 'by_vendor'
+                    ? 'border-emerald-500 bg-emerald-50/40'
+                    : 'border-gray-200 hover:bg-gray-50'
+                }`}
+              >
+                <input
+                  id="export-scope-vendor"
+                  type="radio"
+                  checked={appsExportScope === 'by_vendor'}
+                  onChange={() => setAppsExportScope('by_vendor')}
+                  className="mt-0.5 text-emerald-600 focus:ring-emerald-500"
+                />
+                <div className="flex-1 min-w-0">
+                  <label htmlFor="export-scope-vendor" className="font-semibold text-gray-900 block cursor-pointer">
+                    All Records by Vendor
+                  </label>
+                  <span className="text-[11px] text-gray-500 block mb-2">
+                    Downloads 100% of applications in the database for the chosen vendor (ignores pagination)
+                  </span>
+                  <div onClick={(e) => e.stopPropagation()}>
+                    <VendorCombobox
+                      vendors={filterOptions.vendors}
+                      value={exportVendorName}
+                      placeholder={`Select or type vendor (${filterOptions.vendors.length.toLocaleString()} vendors)...`}
+                      onChange={(nextVendor) => {
+                        setExportVendorName(nextVendor);
+                        setAppsExportScope('by_vendor');
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <label
+                className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${
+                  appsExportScope === 'all_matching'
+                    ? 'border-emerald-500 bg-emerald-50/40'
+                    : 'border-gray-200 hover:bg-gray-50'
+                }`}
+              >
+                <input
+                  type="radio"
+                  checked={appsExportScope === 'all_matching'}
+                  onChange={() => setAppsExportScope('all_matching')}
+                  className="mt-0.5 text-emerald-600 focus:ring-emerald-500"
+                />
+                <div>
+                  <span className="font-semibold text-gray-900 block">
+                    All Matching Filter Records ({total.toLocaleString()})
+                  </span>
+                  <span className="text-[11px] text-gray-500">
+                    Exports every page matching your current search, vendor, state, district & equipment filters
+                  </span>
+                </div>
+              </label>
+
+              <label
+                className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${
+                  appsExportScope === 'visible_page'
+                    ? 'border-emerald-500 bg-emerald-50/40'
+                    : 'border-gray-200 hover:bg-gray-50'
+                }`}
+              >
+                <input
+                  type="radio"
+                  checked={appsExportScope === 'visible_page'}
+                  onChange={() => setAppsExportScope('visible_page')}
+                  className="mt-0.5 text-emerald-600 focus:ring-emerald-500"
+                />
+                <div>
+                  <span className="font-semibold text-gray-900 block">
+                    Visible Page Only ({paginatedData.length.toLocaleString()})
+                  </span>
+                  <span className="text-[11px] text-gray-500">
+                    Instant download of only the rows currently visible on Page {currentPage}
+                  </span>
+                </div>
+              </label>
+
+              {exportingApps && (
+                <div className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium">
+                  <div className="flex items-center gap-2">
+                    <Loader2 className="w-4 h-4 animate-spin text-emerald-600" />
+                    <span>Fetching records… {exportAppsProgress.toLocaleString()} downloaded</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => exportAbortRef.current?.abort()}
+                    className="text-[11px] font-semibold text-rose-600 hover:underline"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="px-5 py-3.5 border-t border-gray-200 bg-gray-50 rounded-b-2xl flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  if (exportingApps) {
+                    exportAbortRef.current?.abort();
+                  } else {
+                    setShowExportAppsModal(false);
+                  }
+                }}
+                className="px-3.5 py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs font-semibold"
+              >
+                {exportingApps ? 'Cancel Export' : 'Close'}
+              </button>
+              <button
+                type="button"
+                disabled={exportingApps || (appsExportScope === 'by_vendor' && exportVendorName === 'ALL')}
+                onClick={handleRunAppsExport}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold disabled:opacity-50"
+              >
+                {exportingApps ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <FileSpreadsheet className="w-3.5 h-3.5" />
+                )}
+                Download Excel (.xlsx)
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Export Panel Serials Modal */}
@@ -1133,6 +1559,122 @@ export default function NationalPortalApps() {
                 type="button"
                 disabled={exportingSerials}
                 onClick={() => handleExportPanelSerials('csv')}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold disabled:opacity-50"
+              >
+                <FileSpreadsheet className="w-3.5 h-3.5" /> Excel (.xlsx)
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Missing Lead Prospect IDs Modal */}
+      {showMissingProspectsModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+          <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-3xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div className="px-5 py-4 border-b border-gray-200 flex items-center justify-between bg-rose-50/70">
+              <div className="flex items-center gap-2">
+                <Download className="w-5 h-5 text-rose-600" />
+                <h3 className="text-base font-bold text-gray-900">
+                  Missing Lead Prospect IDs (Not in National Portal)
+                </h3>
+              </div>
+              <button
+                onClick={() => setShowMissingProspectsModal(false)}
+                className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-4 overflow-y-auto flex-1 text-xs">
+              {loadingMissingProspects ? (
+                <div className="flex items-center gap-2.5 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 font-medium">
+                  <Loader2 className="w-4 h-4 animate-spin text-rose-600" />
+                  <span>{missingProspectsStatus || 'Checking Lead Prospects...'}</span>
+                </div>
+              ) : missingProspectsError ? (
+                <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 font-medium">
+                  {missingProspectsError}
+                </div>
+              ) : (
+                <>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                      <div className="text-gray-500 font-medium">Lead Prospects with NP ID</div>
+                      <div className="text-xl font-bold text-gray-900 mt-0.5">
+                        {totalProspectsWithNpId.toLocaleString()}
+                      </div>
+                    </div>
+                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                      <div className="text-rose-700 font-medium">Missing from National Portal</div>
+                      <div className="text-xl font-bold text-rose-700 mt-0.5">
+                        {missingProspectItems.length.toLocaleString()}
+                      </div>
+                    </div>
+                  </div>
+
+                  {missingProspectItems.length === 0 ? (
+                    <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium">
+                      All Lead Prospects with an NP Registration Number are already present in National Portal!
+                    </div>
+                  ) : (
+                    <div className="border border-gray-200 rounded-xl overflow-hidden">
+                      <div className="max-h-72 overflow-y-auto">
+                        <table className="w-full text-left border-collapse">
+                          <thead className="bg-gray-50 sticky top-0 border-b border-gray-200 text-[11px] text-gray-600">
+                            <tr>
+                              <th className="py-2 px-3">#</th>
+                              <th className="py-2 px-3">App ID</th>
+                              <th className="py-2 px-3">NP Reg No</th>
+                              <th className="py-2 px-3">SC No</th>
+                              <th className="py-2 px-3">Customer Name</th>
+                              <th className="py-2 px-3">Section</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-gray-100">
+                            {missingProspectItems.slice(0, 100).map((item, idx) => (
+                              <tr key={item.prospectId} className="hover:bg-gray-50">
+                                <td className="py-1.5 px-3 text-gray-400">{idx + 1}</td>
+                                <td className="py-1.5 px-3 font-mono font-semibold text-rose-700">
+                                  {item.extractedAppId}
+                                </td>
+                                <td className="py-1.5 px-3 font-mono text-gray-700">
+                                  {item.npRegistrationNumber}
+                                </td>
+                                <td className="py-1.5 px-3 font-mono text-gray-600">{item.scNumber || '-'}</td>
+                                <td className="py-1.5 px-3 text-gray-900">{item.customerName || '-'}</td>
+                                <td className="py-1.5 px-3 text-gray-600">{item.sectionName || '-'}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                      {missingProspectItems.length > 100 && (
+                        <div className="px-3 py-1.5 bg-gray-50 border-t border-gray-200 text-[11px] text-gray-500">
+                          Showing first 100 of {missingProspectItems.length.toLocaleString()} rows. Export Excel or Copy IDs to get all.
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+
+            <div className="px-5 py-3.5 border-t border-gray-200 bg-gray-50 flex flex-wrap items-center justify-end gap-2">
+              <button
+                type="button"
+                disabled={loadingMissingProspects || missingProspectItems.length === 0}
+                onClick={handleCopyMissingProspectIds}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold disabled:opacity-50"
+              >
+                {copiedMissingIds ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedMissingIds ? 'Copied App IDs!' : 'Copy App IDs'}
+              </button>
+              <button
+                type="button"
+                disabled={loadingMissingProspects || missingProspectItems.length === 0}
+                onClick={handleDownloadMissingProspectsExcel}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold disabled:opacity-50"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5" /> Excel (.xlsx)

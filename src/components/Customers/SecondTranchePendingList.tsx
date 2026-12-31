@@ -33,7 +33,7 @@ import {
 import * as XLSX from 'xlsx';
 import { INITIAL_GST_TRANCHE_DISBURSALS, GSTTrancheDisbursalItem } from '../../data/gstTrancheInitialData';
 
-const LOCAL_STORAGE_KEY = 'tejo_gst_tranche_disbursements_v2';
+const LOCAL_STORAGE_KEY = 'tejo_gst_tranche_disbursements_v3';
 
 type TrancheCustomer = {
   id: string;

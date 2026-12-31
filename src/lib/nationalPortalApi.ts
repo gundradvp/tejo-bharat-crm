@@ -30,6 +30,7 @@ export interface NationalPortalSummary {
   dcrLinkedSerials?: string[];
   invSerials?: string[];
   moduleMfr?: string;
+  moduleCapacity?: number;
   invMfr?: string;
   loanAppNo?: string;
   loanAmt?: number;
@@ -145,6 +146,8 @@ export interface NationalPortalFilterParams {
   district?: string;
   step?: string;
   vendor?: string;
+  moduleBrand?: string;
+  inverterBrand?: string;
   capacity?: string;
   equipment?: 'ALL' | 'PANELS' | 'INVERTERS' | 'LOAN' | 'SUBSIDY';
 }
@@ -158,7 +161,44 @@ export interface NationalPortalFilterMetadata {
   states: string[];
   stateDistrictMap: Record<string, string[]>;
   steps: string[];
-  vendors: { name: string; count: number }[];
+  vendors: { name: string; count?: number | null }[];
+  moduleBrands?: { name: string; count?: number | null }[];
+  inverterBrands?: { name: string; count?: number | null }[];
+}
+
+const NPA_SUMMARY_COLUMNS =
+  'id, app_num, name, phone, email, sc, state, district, circle, division, subdiv, village, address, pincode, cap, sanction_load, step_id, step, vendor, subsidy_amt, subsidy_status, modules_count, inverters_count, docs_count, has_dcr, panel_serials, inv_serials, module_mfr, inv_mfr, loan_app_no, loan_amt, loan_status, loan_date, bank_name, account_no, ifsc, account_holder, net_meter_date, submission_date, module_capacity:raw_details->moduleList->0->capacity, created_at, updated_at';
+
+// Lightweight column list for bulk Excel exports (avoids decompressing TOASTed raw_details JSONB)
+const NPA_EXPORT_COLUMNS =
+  'id, app_num, name, phone, email, sc, state, district, circle, division, subdiv, village, address, pincode, cap, sanction_load, step_id, step, vendor, subsidy_amt, subsidy_status, modules_count, inverters_count, docs_count, has_dcr, panel_serials, inv_serials, module_mfr, inv_mfr, loan_app_no, loan_amt, loan_status, loan_date, bank_name, account_no, ifsc, account_holder, net_meter_date, submission_date, created_at, updated_at';
+
+export function isTejoBharatVendor(vendor?: string | null): boolean {
+  return Boolean(vendor && vendor.toLowerCase().includes('tejo bharat'));
+}
+
+export function buildNationalPortalAppUrl(opts: { appId?: string | null; search?: string | null }): string {
+  const params = new URLSearchParams();
+  if (opts.search && opts.search.trim()) {
+    params.set('search', opts.search.trim());
+  }
+  if (opts.appId && String(opts.appId).trim()) {
+    params.set('appId', String(opts.appId).trim());
+  }
+  const qs = params.toString();
+  return qs ? `/national-portal?${qs}` : '/national-portal';
+}
+
+export async function fetchNationalPortalSummaryById(appId: string): Promise<NationalPortalSummary | null> {
+  const cleanId = String(appId || '').trim();
+  if (!cleanId) return null;
+  const { data, error } = await supabase
+    .from('national_portal_applications')
+    .select(NPA_SUMMARY_COLUMNS)
+    .eq('id', cleanId)
+    .maybeSingle();
+  if (error || !data) return null;
+  return mapRowToSummary(data);
 }
 
 export function mapRowToSummary(row: any): NationalPortalSummary {
@@ -195,6 +235,11 @@ export function mapRowToSummary(row: any): NationalPortalSummary {
         : [],
     invSerials: Array.isArray(row.inv_serials) ? row.inv_serials : [],
     moduleMfr: row.module_mfr || '',
+    moduleCapacity:
+      Number(
+        row.module_capacity ??
+        (Array.isArray(row.raw_details?.moduleList) ? row.raw_details.moduleList[0]?.capacity : undefined)
+      ) || undefined,
     invMfr: row.inv_mfr || '',
     loanAppNo: row.loan_app_no || '',
     loanAmt: Number(row.loan_amt) || 0,
@@ -216,35 +261,136 @@ export function invalidateNationalPortalCache(): void {
   cachedNpIndex = null;
 }
 
+const FALLBACK_MODULE_BRANDS: { name: string; count?: number | null }[] = [
+  'WAAREE',
+  'ADANI',
+  'PREMIER ENERGIES',
+  'TATA POWER SOLAR',
+  'VIKRAM SOLAR',
+  'RENEWSYS',
+  'GOLDi SOLAR',
+  'RAYZON SOLAR',
+  'EMMVEE',
+  'SOLEX',
+  'SAATVIK',
+  'CREDENCE SOLAR',
+  'UTL SOLAR',
+  'LUMINOUS',
+  'LOOM SOLAR',
+].map((name) => ({ name, count: null }));
+
+const FALLBACK_INVERTER_BRANDS: { name: string; count?: number | null }[] = [
+  'SUNGROW',
+  'DEYE',
+  'GOODWE',
+  'GROWATT',
+  'SOLIS',
+  'POLYCAB',
+  'HAVELLS',
+  'VSOLE',
+  'KSTAR',
+  'SOFAR',
+  'FESTON',
+  'EVVO',
+  'LUMINOUS',
+  'UTL',
+  'EASTMAN',
+].map((name) => ({ name, count: null }));
+
 /**
- * Fetch filter metadata (States, Districts, Steps, Top Vendors) in a tiny ~34 KB payload
+ * Fetch filter metadata (States, Districts, Steps, All Vendors, Module & Inverter Brands).
+ * Prefers live Supabase RPCs; falls back to static filters + vendor_contacts_master + common brand presets.
  */
 export async function fetchNationalPortalFilters(): Promise<NationalPortalFilterMetadata> {
   if (cachedFilterMeta) return cachedFilterMeta;
 
+  let baseMeta: NationalPortalFilterMetadata = {
+    states: [],
+    stateDistrictMap: {},
+    steps: [],
+    vendors: [],
+    moduleBrands: FALLBACK_MODULE_BRANDS,
+    inverterBrands: FALLBACK_INVERTER_BRANDS,
+  };
+
   try {
     const res = await fetch(`/national_portal_filters.json?t=${Date.now()}`);
     if (res.ok) {
-      cachedFilterMeta = await res.json();
-      return cachedFilterMeta!;
+      const json = await res.json();
+      baseMeta = {
+        ...baseMeta,
+        ...json,
+        moduleBrands: Array.isArray(json?.moduleBrands) && json.moduleBrands.length > 0 ? json.moduleBrands : FALLBACK_MODULE_BRANDS,
+        inverterBrands: Array.isArray(json?.inverterBrands) && json.inverterBrands.length > 0 ? json.inverterBrands : FALLBACK_INVERTER_BRANDS,
+      };
     }
   } catch (err) {
     console.warn('Could not load national_portal_filters.json, falling back:', err);
   }
 
-  return {
-    states: [],
-    stateDistrictMap: {},
-    steps: [],
-    vendors: []
-  };
+  // Try live RPCs for vendors and module/inverter brands in parallel
+  const [vendorsRpcRes, brandsRpcRes] = await Promise.all([
+    Promise.resolve(supabase.rpc('get_national_portal_vendors')).catch(() => ({ data: null, error: true })),
+    Promise.resolve(supabase.rpc('get_national_portal_brands')).catch(() => ({ data: null, error: true })),
+  ]);
+
+  if (!brandsRpcRes.error && Array.isArray(brandsRpcRes.data) && brandsRpcRes.data.length > 0) {
+    const modList: { name: string; count?: number | null }[] = [];
+    const invList: { name: string; count?: number | null }[] = [];
+    for (const row of brandsRpcRes.data as any[]) {
+      if (!row?.name) continue;
+      const entry = { name: String(row.name), count: Number(row.count) || 0 };
+      if (row.kind === 'module') modList.push(entry);
+      else if (row.kind === 'inverter') invList.push(entry);
+    }
+    if (modList.length > 0) baseMeta.moduleBrands = modList;
+    if (invList.length > 0) baseMeta.inverterBrands = invList;
+  }
+
+  if (!vendorsRpcRes.error && Array.isArray(vendorsRpcRes.data) && vendorsRpcRes.data.length > 0) {
+    baseMeta = {
+      ...baseMeta,
+      vendors: (vendorsRpcRes.data as any[])
+        .filter((v) => v && v.name)
+        .map((v) => ({ name: String(v.name), count: Number(v.count) || 0 })),
+    };
+    cachedFilterMeta = baseMeta;
+    return cachedFilterMeta;
+  }
+
+  // Fallback merge with vendor_contacts_master.json so dropdown is not capped at top 300
+  try {
+    const vmRes = await fetch(`/vendor_contacts_master.json`);
+    if (vmRes.ok) {
+      const vmJson = await vmRes.json();
+      const masterVendors = Array.isArray(vmJson?.vendors) ? vmJson.vendors : [];
+      const seenUpper = new Set(baseMeta.vendors.map((v) => v.name.trim().toUpperCase()));
+      const merged: { name: string; count?: number | null }[] = [...baseMeta.vendors];
+
+      for (const mv of masterVendors) {
+        const rawName = String(mv?.vendorName || '').trim();
+        if (!rawName) continue;
+        const key = rawName.toUpperCase();
+        if (seenUpper.has(key)) continue;
+        seenUpper.add(key);
+        merged.push({ name: rawName, count: null });
+      }
+
+      baseMeta = { ...baseMeta, vendors: merged };
+    }
+  } catch {
+    // Keep baseMeta.vendors as-is if master file is unavailable
+  }
+
+  cachedFilterMeta = baseMeta;
+  return cachedFilterMeta;
 }
 
 function applyNationalPortalQueryFilters(
   query: any,
   params: Omit<NationalPortalFilterParams, 'page' | 'pageSize'>
 ): any {
-  const { search, vendorSearch, state, district, step, vendor, capacity, equipment } = params;
+  const { search, vendorSearch, state, district, step, vendor, moduleBrand, inverterBrand, capacity, equipment } = params;
 
   if (search && search.trim()) {
     const s = search.trim();
@@ -257,6 +403,12 @@ function applyNationalPortalQueryFilters(
   if (district && district !== 'ALL') query = query.eq('district', district);
   if (step && step !== 'ALL') query = query.eq('step', step);
   if (vendor && vendor !== 'ALL') query = query.eq('vendor', vendor);
+  if (moduleBrand && moduleBrand !== 'ALL') {
+    query = query.ilike('module_mfr', `%${moduleBrand.trim()}%`);
+  }
+  if (inverterBrand && inverterBrand !== 'ALL') {
+    query = query.ilike('inv_mfr', `%${inverterBrand.trim()}%`);
+  }
 
   if (capacity && capacity !== 'ALL') {
     if (capacity === '1') query = query.gte('cap', 0.5).lte('cap', 1.5);
@@ -305,6 +457,64 @@ export async function fetchNationalPortalPaginated(
   return { items, total: count ?? items.length };
 }
 
+/**
+ * Fetch ALL matching National Portal applications across pages (for Excel export / vendor export)
+ * using primary-key keyset pagination so 400+ or 10,000+ rows download cleanly without offset limits.
+ */
+export async function fetchAllNationalPortalApplicationsForExport(
+  params: Omit<NationalPortalFilterParams, 'page' | 'pageSize'>,
+  options: {
+    onProgress?: (loaded: number) => void;
+    signal?: AbortSignal;
+  } = {}
+): Promise<NationalPortalSummary[]> {
+  const { onProgress, signal } = options;
+  let batchSize = 400;
+  const allItems: NationalPortalSummary[] = [];
+  let lastId = '';
+
+  while (true) {
+    if (signal?.aborted) {
+      throw new DOMException('Export cancelled', 'AbortError');
+    }
+
+    let query = supabase
+      .from('national_portal_applications')
+      .select(NPA_EXPORT_COLUMNS);
+
+    query = applyNationalPortalQueryFilters(query, params)
+      .order('id', { ascending: true })
+      .limit(batchSize);
+
+    if (lastId) {
+      query = query.gt('id', lastId);
+    }
+
+    const { data, error } = await query;
+    if (error) {
+      const msg = error.message || '';
+      if (msg.toLowerCase().includes('timeout') && batchSize > 50) {
+        batchSize = Math.max(50, Math.floor(batchSize / 2));
+        continue;
+      }
+      throw new Error(msg || 'Failed to fetch applications for export');
+    }
+    if (!data || data.length === 0) break;
+
+    lastId = String((data[data.length - 1] as any).id || '');
+    for (const row of data) {
+      allItems.push(mapRowToSummary(row));
+    }
+
+    onProgress?.(allItems.length);
+    if (data.length < batchSize) break;
+  }
+
+  // Match table default order (newest numeric ID first)
+  allItems.sort((a, b) => Number(b.id) - Number(a.id));
+  return allItems;
+}
+
 export interface ExportPanelSerialItem {
   serial: string;
   appId: string;
@@ -314,6 +524,7 @@ export interface ExportPanelSerialItem {
   sc: string;
   step: string;
   cap: number;
+  moduleCapacity?: number;
 }
 
 /**
@@ -359,8 +570,8 @@ export async function fetchNationalPortalPanelSerialsForExport(
   const BATCH_SIZE = 1000;
   const selectCols = includeMetadata
     ? excludeSupabaseLinked
-      ? 'id, app_num, name, vendor, sc, step, cap, panel_serials, dcr_chains:raw_details->dcrChains'
-      : 'id, app_num, name, vendor, sc, step, cap, panel_serials'
+      ? 'id, app_num, name, vendor, sc, step, cap, panel_serials, module_capacity:raw_details->moduleList->0->capacity, dcr_chains:raw_details->dcrChains'
+      : 'id, app_num, name, vendor, sc, step, cap, panel_serials, module_capacity:raw_details->moduleList->0->capacity'
     : excludeSupabaseLinked
     ? 'id, panel_serials, dcr_chains:raw_details->dcrChains'
     : 'id, panel_serials';
@@ -412,6 +623,12 @@ export async function fetchNationalPortalPanelSerialsForExport(
           sc: includeMetadata ? row.sc || '' : '',
           step: includeMetadata ? row.step || '' : '',
           cap: includeMetadata ? Number(row.cap) || 0 : 0,
+          moduleCapacity: includeMetadata
+            ? Number(
+                row.module_capacity ??
+                (Array.isArray(row.raw_details?.moduleList) ? row.raw_details.moduleList[0]?.capacity : undefined)
+              ) || undefined
+            : undefined,
         });
         if (limit != null && results.length >= limit) break;
       }
@@ -774,6 +991,210 @@ export async function fetchNationalPortalBySc(sc: string, npRegNumber?: string |
   return null;
 }
 
+export interface CustomerNpLookupInput {
+  id: string;
+  consumer_number?: string | null;
+  application_ref_no?: string | null;
+  phone?: string | null;
+}
+
+function normalizePhone10(phone?: string | null): string {
+  if (!phone) return '';
+  const digits = String(phone).replace(/\D/g, '');
+  return digits.length >= 10 ? digits.slice(-10) : '';
+}
+
+function scoreNpSummaryForLostCustomer(summary: NationalPortalSummary): number {
+  let score = 0;
+  // Strongly prefer another (new) vendor over Tejo Bharat for lost/churned customers
+  if (summary.vendor && summary.vendor.trim()) {
+    score += isTejoBharatVendor(summary.vendor) ? 50 : 1000;
+  }
+  // Prefer applications with installation/equipment/net-metering/subsidy progress
+  if (summary.modulesCount > 0 || (summary.panelSerials && summary.panelSerials.length > 0)) score += 120;
+  if (summary.invertersCount > 0 || (summary.invSerials && summary.invSerials.length > 0)) score += 80;
+  if (summary.netMeterDate) score += 90;
+  if (summary.subsidyAmt > 0 || summary.subsidyStatus) score += 70;
+  if (summary.step && summary.step.trim()) score += 20;
+  // Tie-break by numeric application ID (newer applications have larger IDs)
+  const numId = parseInt(String(summary.id).replace(/\D/g, ''), 10);
+  if (!Number.isNaN(numId)) {
+    score += Math.min(numId / 1e10, 10);
+  }
+  return score;
+}
+
+/**
+ * Batch lookup of National Portal applications for CRM customers (especially lost/churned).
+ * Matches by consumer_number (sc), application_ref_no (app_num / extracted id), and 10-digit phone.
+ * Selects the strongest candidate per customer (preferring new vendor & installation progress).
+ */
+export async function fetchNationalPortalForCustomers(
+  customers: CustomerNpLookupInput[]
+): Promise<Map<string, NationalPortalSummary>> {
+  const result = new Map<string, NationalPortalSummary>();
+  if (!customers || customers.length === 0) return result;
+
+  const cleanScs = Array.from(new Set(customers.map((c) => c.consumer_number?.trim()).filter(Boolean) as string[]));
+  const cleanAppNums = Array.from(new Set(customers.map((c) => c.application_ref_no?.trim()).filter(Boolean) as string[]));
+  const cleanIds = Array.from(
+    new Set(
+      cleanAppNums.flatMap((reg) => {
+        const ext = extractNpAppId(reg);
+        if (!ext) return [];
+        const stripped = ext.replace(/^0+/, '');
+        return stripped && stripped !== ext ? [ext, stripped] : [ext];
+      })
+    )
+  );
+  const cleanPhones = Array.from(new Set(customers.map((c) => normalizePhone10(c.phone)).filter(Boolean)));
+
+  const bySc = new Map<string, NationalPortalSummary[]>();
+  const byAppNum = new Map<string, NationalPortalSummary[]>();
+  const byId = new Map<string, NationalPortalSummary[]>();
+  const byPhone = new Map<string, NationalPortalSummary[]>();
+
+  const pushMap = (map: Map<string, NationalPortalSummary[]>, key: string, item: NationalPortalSummary) => {
+    if (!key) return;
+    const list = map.get(key);
+    if (list) {
+      if (!list.some((x) => x.id === item.id)) list.push(item);
+    } else {
+      map.set(key, [item]);
+    }
+  };
+
+  const indexRow = (row: any) => {
+    const summary = mapRowToSummary(row);
+    if (summary.sc) pushMap(bySc, summary.sc.trim(), summary);
+    if (summary.appNum) pushMap(byAppNum, summary.appNum.trim().toUpperCase(), summary);
+    if (summary.id) {
+      const idStr = String(summary.id).trim().toUpperCase();
+      pushMap(byId, idStr, summary);
+      const stripped = idStr.replace(/^0+/, '');
+      if (stripped) pushMap(byId, stripped, summary);
+    }
+    const p10 = normalizePhone10(summary.phone);
+    if (p10) pushMap(byPhone, p10, summary);
+  };
+
+  const runBatchQuery = async (column: 'sc' | 'app_num' | 'id' | 'phone', values: string[]) => {
+    const BATCH = 150;
+    const chunks: string[][] = [];
+    for (let i = 0; i < values.length; i += BATCH) {
+      chunks.push(values.slice(i, i + BATCH));
+    }
+    const CONCURRENCY = 6;
+    for (let i = 0; i < chunks.length; i += CONCURRENCY) {
+      const group = chunks.slice(i, i + CONCURRENCY);
+      await Promise.all(
+        group.map(async (chunk) => {
+          const { data, error } = await supabase
+            .from('national_portal_applications')
+            .select(NPA_SUMMARY_COLUMNS)
+            .in(column, chunk);
+          if (!error && data) {
+            for (const row of data) indexRow(row);
+          }
+        })
+      );
+    }
+  };
+
+  await Promise.all([
+    cleanScs.length > 0 ? runBatchQuery('sc', cleanScs) : Promise.resolve(),
+    cleanAppNums.length > 0 ? runBatchQuery('app_num', cleanAppNums) : Promise.resolve(),
+    cleanIds.length > 0 ? runBatchQuery('id', cleanIds) : Promise.resolve(),
+    cleanPhones.length > 0 ? runBatchQuery('phone', cleanPhones) : Promise.resolve(),
+  ]);
+
+  for (const c of customers) {
+    const candidatesMap = new Map<string, NationalPortalSummary>();
+    const addCandidates = (list?: NationalPortalSummary[]) => {
+      if (!list) return;
+      for (const item of list) candidatesMap.set(item.id, item);
+    };
+
+    const sc = c.consumer_number?.trim();
+    if (sc) addCandidates(bySc.get(sc));
+
+    const appRef = c.application_ref_no?.trim();
+    if (appRef) {
+      addCandidates(byAppNum.get(appRef.toUpperCase()));
+      const ext = extractNpAppId(appRef);
+      if (ext) {
+        addCandidates(byId.get(ext.toUpperCase()));
+        const stripped = ext.replace(/^0+/, '');
+        if (stripped) addCandidates(byId.get(stripped.toUpperCase()));
+      }
+    }
+
+    const p10 = normalizePhone10(c.phone);
+    if (p10) addCandidates(byPhone.get(p10));
+
+    const candidates = Array.from(candidatesMap.values());
+    if (candidates.length > 0) {
+      candidates.sort((a, b) => scoreNpSummaryForLostCustomer(b) - scoreNpSummaryForLostCustomer(a));
+      result.set(c.id, candidates[0]);
+    }
+  }
+
+  return result;
+}
+
+export async function fetchNationalPortalForCustomer(
+  customer: CustomerNpLookupInput
+): Promise<{ summary: NationalPortalSummary | null; allMatches: NationalPortalSummary[] }> {
+  const cleanSc = customer.consumer_number?.trim();
+  const cleanAppRef = customer.application_ref_no?.trim();
+  const extId = extractNpAppId(cleanAppRef);
+  const p10 = normalizePhone10(customer.phone);
+
+  const queries: PromiseLike<any>[] = [];
+  if (cleanSc) {
+    queries.push(
+      supabase.from('national_portal_applications').select(NPA_SUMMARY_COLUMNS).eq('sc', cleanSc).limit(10)
+    );
+  }
+  if (cleanAppRef) {
+    queries.push(
+      supabase.from('national_portal_applications').select(NPA_SUMMARY_COLUMNS).eq('app_num', cleanAppRef).limit(10)
+    );
+  }
+  if (extId) {
+    const idCandidates = Array.from(new Set([extId, extId.replace(/^0+/, '')].filter(Boolean)));
+    queries.push(
+      supabase.from('national_portal_applications').select(NPA_SUMMARY_COLUMNS).in('id', idCandidates).limit(10)
+    );
+  }
+  if (p10) {
+    queries.push(
+      supabase.from('national_portal_applications').select(NPA_SUMMARY_COLUMNS).eq('phone', p10).limit(10)
+    );
+  }
+
+  if (queries.length === 0) return { summary: null, allMatches: [] };
+
+  const responses = await Promise.all(queries);
+  const byId = new Map<string, NationalPortalSummary>();
+  for (const res of responses) {
+    if (!res?.error && Array.isArray(res?.data)) {
+      for (const row of res.data) {
+        const s = mapRowToSummary(row);
+        byId.set(s.id, s);
+      }
+    }
+  }
+
+  const allMatches = Array.from(byId.values()).sort(
+    (a, b) => scoreNpSummaryForLostCustomer(b) - scoreNpSummaryForLostCustomer(a)
+  );
+  return {
+    summary: allMatches[0] || null,
+    allMatches,
+  };
+}
+
 export function matchProspectWithNationalPortal(
   prospect: {
     sc_number?: string | null;
@@ -1061,5 +1482,164 @@ export async function importNationalPortalRecordsToSupabase(
     total: totalInDb ?? added,
     prospectsUpdated,
     customersUpdated,
+  };
+}
+
+export interface MissingLeadProspectIdItem {
+  prospectId: string;
+  extractedAppId: string;
+  npRegistrationNumber: string;
+  scNumber: string;
+  customerName: string;
+  mobileNumber: string;
+  circleName: string;
+  divisionName: string;
+  subdivName: string;
+  sectionName: string;
+  villageName: string;
+  appliedSolarKw: number | null;
+  npStatus: string;
+}
+
+export interface MissingLeadProspectIdsResult {
+  totalProspectsWithNpId: number;
+  missingItems: MissingLeadProspectIdItem[];
+}
+
+/**
+ * Find all lead_prospects that have an NP Registration Number / App ID
+ * whose App ID (and app_num / sc) is NOT present in national_portal_applications.
+ */
+export async function fetchMissingLeadProspectIdsForNationalPortal(
+  onProgress?: (statusText: string) => void
+): Promise<MissingLeadProspectIdsResult> {
+  const PAGE = 1000;
+  let from = 0;
+  const allProspects: any[] = [];
+
+  onProgress?.('Loading Lead Prospects with National Portal IDs...');
+  while (true) {
+    const { data, error } = await supabase
+      .from('lead_prospects')
+      .select(
+        'id, customer_name, sc_number, np_registration_number, mobile_number, circle_name, division_name, subdiv_name, section_name, village_name, applied_solar_load_kw, national_portal_status'
+      )
+      .not('np_registration_number', 'is', null)
+      .neq('np_registration_number', '')
+      .range(from, from + PAGE - 1);
+
+    if (error) {
+      throw new Error(`Failed to fetch lead_prospects: ${error.message}`);
+    }
+    if (!data || data.length === 0) break;
+    allProspects.push(...data);
+    onProgress?.(`Loaded ${allProspects.length.toLocaleString()} lead prospects...`);
+    if (data.length < PAGE) break;
+    from += PAGE;
+  }
+
+  const candidates = allProspects
+    .map((p) => ({
+      row: p,
+      extractedId: extractNpAppId(p.np_registration_number),
+      rawNp: String(p.np_registration_number || '').trim(),
+      sc: String(p.sc_number || '').trim(),
+    }))
+    .filter((c) => c.extractedId !== null);
+
+  if (candidates.length === 0) {
+    return { totalProspectsWithNpId: 0, missingItems: [] };
+  }
+
+  const cleanNpRegs = Array.from(new Set(candidates.map((c) => c.rawNp).filter(Boolean)));
+  const cleanNpIds = Array.from(
+    new Set(
+      candidates.flatMap((c) => {
+        const id = c.extractedId!;
+        const stripped = id.replace(/^0+/, '');
+        return stripped && stripped !== id ? [id, stripped] : [id];
+      })
+    )
+  );
+  const cleanScs = Array.from(new Set(candidates.map((c) => c.sc).filter(Boolean)));
+
+  const foundIds = new Set<string>();
+  const foundAppNums = new Set<string>();
+  const foundScs = new Set<string>();
+
+  const queryColumn = async (column: 'id' | 'app_num' | 'sc', values: string[]) => {
+    const BATCH = 150;
+    const chunks: string[][] = [];
+    for (let i = 0; i < values.length; i += BATCH) {
+      chunks.push(values.slice(i, i + BATCH));
+    }
+    const CONCURRENCY = 6;
+    for (let i = 0; i < chunks.length; i += CONCURRENCY) {
+      const group = chunks.slice(i, i + CONCURRENCY);
+      await Promise.all(
+        group.map(async (chunk) => {
+          const { data, error } = await supabase
+            .from('national_portal_applications')
+            .select('id, app_num, sc')
+            .in(column, chunk);
+          if (!error && data) {
+            for (const row of data) {
+              if (row.id) {
+                const idStr = String(row.id).trim().toUpperCase();
+                foundIds.add(idStr);
+                const stripped = idStr.replace(/^0+/, '');
+                if (stripped) foundIds.add(stripped);
+              }
+              if (row.app_num) foundAppNums.add(String(row.app_num).trim().toUpperCase());
+              if (row.sc) foundScs.add(String(row.sc).trim().toUpperCase());
+            }
+          }
+        })
+      );
+    }
+  };
+
+  onProgress?.(`Checking ${cleanNpIds.length.toLocaleString()} prospect IDs against National Portal...`);
+  await Promise.all([
+    cleanNpIds.length > 0 ? queryColumn('id', cleanNpIds) : Promise.resolve(),
+    cleanNpRegs.length > 0 ? queryColumn('app_num', cleanNpRegs) : Promise.resolve(),
+    cleanScs.length > 0 ? queryColumn('sc', cleanScs) : Promise.resolve(),
+  ]);
+
+  const missingItems: MissingLeadProspectIdItem[] = [];
+  for (const c of candidates) {
+    const idUpper = c.extractedId!.toUpperCase();
+    const idStripped = idUpper.replace(/^0+/, '');
+    const rawUpper = c.rawNp.toUpperCase();
+    const scUpper = c.sc.toUpperCase();
+
+    const existsInNp =
+      foundIds.has(idUpper) ||
+      (idStripped && foundIds.has(idStripped)) ||
+      foundAppNums.has(rawUpper) ||
+      (scUpper && foundScs.has(scUpper));
+
+    if (!existsInNp) {
+      missingItems.push({
+        prospectId: c.row.id,
+        extractedAppId: c.extractedId!,
+        npRegistrationNumber: c.rawNp,
+        scNumber: c.sc,
+        customerName: c.row.customer_name || '',
+        mobileNumber: c.row.mobile_number || '',
+        circleName: c.row.circle_name || '',
+        divisionName: c.row.division_name || '',
+        subdivName: c.row.subdiv_name || '',
+        sectionName: c.row.section_name || '',
+        villageName: c.row.village_name || '',
+        appliedSolarKw: c.row.applied_solar_load_kw ?? null,
+        npStatus: c.row.national_portal_status || '',
+      });
+    }
+  }
+
+  return {
+    totalProspectsWithNpId: candidates.length,
+    missingItems,
   };
 }

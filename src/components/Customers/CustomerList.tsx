@@ -10,6 +10,17 @@ import CustomerForm from './CustomerForm';
 import CustomerTechnicalDetailsModal from './CustomerTechnicalDetailsModal';
 import CustomerQuickViewModal from './CustomerQuickViewModal';
 import CascadingLocationSelector from '../Common/CascadingLocationSelector';
+import LostCustomerNationalPortalCard from './LostCustomerNationalPortalCard';
+import NationalPortalDetailModal from '../NationalPortal/NationalPortalDetailModal';
+import {
+  fetchNationalPortalForCustomers,
+  type NationalPortalSummary,
+} from '../../lib/nationalPortalApi';
+import {
+  loadVendorContactsMaster,
+  lookupVendorContact,
+} from '../../lib/vendorContactsService';
+import type { ContactsMasterData } from '../../types/vendorCRM';
 
 const formatLostDate = (dateStr?: string | null) => {
   if (!dateStr) return '';
@@ -96,6 +107,10 @@ export default function CustomerList() {
   const [sortBy, setSortBy] = useState<string>('newest');
   const [billSummaries, setBillSummaries] = useState<Record<string, { billAmount: number; billedUnits: number; billMonth: string; isHighUsage: boolean }>>({});
   const [billsLoading, setBillsLoading] = useState(false);
+  const [lostNpMap, setLostNpMap] = useState<Map<string, NationalPortalSummary>>(new Map());
+  const [lostNpLoading, setLostNpLoading] = useState(false);
+  const [selectedNpApp, setSelectedNpApp] = useState<NationalPortalSummary | null>(null);
+  const [vendorContactsMaster, setVendorContactsMaster] = useState<ContactsMasterData | null>(null);
   const [preferencesLoaded, setPreferencesLoaded] = useState(false);
   const [savedIndicator, setSavedIndicator] = useState(false);
 
@@ -223,8 +238,41 @@ export default function CustomerList() {
       loadNotesCount();
       loadDocumentsCount();
       loadBillSummaries();
+      loadLostNationalPortalInfo();
     }
   }, [customers]);
+
+  const loadLostNationalPortalInfo = async () => {
+    const lostCustomers = customers.filter((c: any) => getEffectiveLifecycleStatus(c) === 'lost');
+    if (lostCustomers.length === 0) {
+      setLostNpMap(new Map());
+      return;
+    }
+    setLostNpLoading(true);
+    try {
+      const npMap = await fetchNationalPortalForCustomers(
+        lostCustomers.map((c: any) => ({
+          id: c.id,
+          consumer_number: c.consumer_number,
+          application_ref_no: c.application_ref_no,
+          phone: c.phone,
+        }))
+      );
+      setLostNpMap(npMap);
+      const hasAnyVendor = Array.from(npMap.values()).some((item) => Boolean(item.vendor));
+      if (hasAnyVendor && !vendorContactsMaster) {
+        loadVendorContactsMaster()
+          .then((master) => {
+            if (master) setVendorContactsMaster(master);
+          })
+          .catch(() => null);
+      }
+    } catch (error) {
+      console.error('Error loading National Portal info for lost customers:', error);
+    } finally {
+      setLostNpLoading(false);
+    }
+  };
 
   const loadBillSummaries = async () => {
     const consumerNumbers = customers
@@ -598,6 +646,7 @@ export default function CustomerList() {
 
   const filteredCustomers = customers.filter((customer: any) => {
     const term = searchTerm.trim().toLowerCase();
+    const matchedNp = lostNpMap.get(customer.id);
     const matchesSearch =
       !term ||
       (customer.customer_name?.toLowerCase().includes(term) ?? false) ||
@@ -607,7 +656,10 @@ export default function CustomerList() {
       (customer.application_ref_no?.toLowerCase().includes(term) ?? false) ||
       (customer.discom_name?.toLowerCase().includes(term) ?? false) ||
       (customer.district_name?.toLowerCase().includes(term) ?? false) ||
-      (customer.address?.toLowerCase().includes(term) ?? false);
+      (customer.address?.toLowerCase().includes(term) ?? false) ||
+      (matchedNp?.vendor?.toLowerCase().includes(term) ?? false) ||
+      (matchedNp?.appNum?.toLowerCase().includes(term) ?? false) ||
+      (matchedNp?.step?.toLowerCase().includes(term) ?? false);
 
     const matchesStatus = statusFilter === 'all' || customer.overall_status === statusFilter;
 
@@ -785,6 +837,7 @@ export default function CustomerList() {
       const rows = targetList.map((c: any, index: number) => {
         const bs = billSummaries[c.id];
         const disburse = disbursementData[c.id];
+        const npApp = lostNpMap.get(c.id);
         const stepDate = c.portal_current_step_date;
         const daysInStage = stepDate
           ? Math.floor((Date.now() - new Date(stepDate).getTime()) / (1000 * 60 * 60 * 24))
@@ -811,6 +864,19 @@ export default function CustomerList() {
           'Subsidy Status': c.subsidy_status || '',
           'Lifecycle Status': c.customer_lifecycle_status || 'active',
           'Lost Date': formatLostDate(c.lost_at || null),
+          'NP Application ID': npApp?.id || '',
+          'NP Registration No': npApp?.appNum || '',
+          'NP Vendor (New Vendor)': npApp?.vendor || '',
+          'NP Portal Stage': npApp?.step || '',
+          'NP Capacity (kW)': npApp?.cap || '',
+          'NP Module Mfr': npApp?.moduleMfr || '',
+          'NP Panels Count': npApp?.modulesCount || '',
+          'NP Panel Serials': (npApp?.panelSerials || []).join(', '),
+          'NP Inverter Mfr': npApp?.invMfr || '',
+          'NP Inverter Serials': (npApp?.invSerials || []).join(', '),
+          'NP Net Metering Date': npApp?.netMeterDate || '',
+          'NP Subsidy Amount (₹)': npApp?.subsidyAmt || '',
+          'NP Subsidy Status': npApp?.subsidyStatus || '',
           'Assigned Agent': c.assigned_agent?.full_name || '',
           'Import Source': c.import_source || '',
           'Latest Billed Units': bs?.billedUnits != null ? bs.billedUnits : '',
@@ -1340,13 +1406,22 @@ export default function CustomerList() {
                     {statusLabels[customer.overall_status]}
                   </span>
                   {getEffectiveLifecycleStatus(customer) === 'lost' && (
-                    <span
-                      className="px-2 py-0.5 rounded text-xs font-semibold flex-shrink-0 bg-red-100 text-red-700 flex items-center gap-1 border border-red-200"
-                      title={(customer as any).lost_at ? `Lost / Churned on ${new Date((customer as any).lost_at).toLocaleString('en-IN')}` : `Lost Customer (Updated: ${new Date(customer.updated_at).toLocaleDateString('en-IN')})`}
-                    >
-                      <UserX className="w-3 h-3 text-red-600" />
-                      <span>Lost{(customer as any).lost_at ? ` • ${formatLostDate((customer as any).lost_at)}` : ''}</span>
-                    </span>
+                    <>
+                      <span
+                        className="px-2 py-0.5 rounded text-xs font-semibold flex-shrink-0 bg-red-100 text-red-700 flex items-center gap-1 border border-red-200"
+                        title={(customer as any).lost_at ? `Lost / Churned on ${new Date((customer as any).lost_at).toLocaleString('en-IN')}` : `Lost Customer (Updated: ${new Date(customer.updated_at).toLocaleDateString('en-IN')})`}
+                      >
+                        <UserX className="w-3 h-3 text-red-600" />
+                        <span>Lost{(customer as any).lost_at ? ` • ${formatLostDate((customer as any).lost_at)}` : ''}</span>
+                      </span>
+                      <LostCustomerNationalPortalCard
+                        variant="inline"
+                        npApp={lostNpMap.get(customer.id) || null}
+                        loading={lostNpLoading}
+                        fallbackSearch={(customer as any).consumer_number || customer.phone || customer.customer_name}
+                        onInspectNpApp={setSelectedNpApp}
+                      />
+                    </>
                   )}
                   {(customer as any).import_source === 'pm_surya_ghar' && (
                     <span className="px-1.5 py-0.5 rounded text-xs font-medium flex-shrink-0 bg-green-100 text-green-700">
@@ -1760,6 +1835,23 @@ export default function CustomerList() {
                   )}
                 </div>
               )}
+
+              {getEffectiveLifecycleStatus(customer) === 'lost' && (() => {
+                const npApp = lostNpMap.get(customer.id) || null;
+                const vContact = npApp?.vendor && vendorContactsMaster
+                  ? lookupVendorContact(npApp.vendor, vendorContactsMaster)
+                  : null;
+                return (
+                  <LostCustomerNationalPortalCard
+                    variant="compact"
+                    npApp={npApp}
+                    vendorContact={vContact}
+                    loading={lostNpLoading}
+                    fallbackSearch={(customer as any).consumer_number || customer.phone || customer.customer_name}
+                    onInspectNpApp={setSelectedNpApp}
+                  />
+                );
+              })()}
             </div>
           );
         })}
@@ -1793,6 +1885,13 @@ export default function CustomerList() {
           initialTab={quickViewTab}
           onNotesCountChange={handleNotesCountChange}
           onDocumentsCountChange={handleDocumentsCountChange}
+        />
+      )}
+
+      {selectedNpApp && (
+        <NationalPortalDetailModal
+          summary={selectedNpApp}
+          onClose={() => setSelectedNpApp(null)}
         />
       )}
 

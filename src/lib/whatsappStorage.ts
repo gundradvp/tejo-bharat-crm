@@ -171,7 +171,7 @@ export const DEFAULT_TEMPLATES: WhatsAppTemplate[] = [
 
 export const DEFAULT_SETTINGS: WhatsAppSettings = {
   phoneNumberId: import.meta.env.VITE_WHATSAPP_PHONE_ID || '1365414523316262',
-  wabaId: import.meta.env.VITE_WHATSAPP_WABA_ID || '4556284211311438',
+  wabaId: import.meta.env.VITE_WHATSAPP_WABA_ID || '750526958000626',
   accessToken: import.meta.env.VITE_WHATSAPP_ACCESS_TOKEN || '',
   webhookVerifyToken: import.meta.env.VITE_WHATSAPP_WEBHOOK_VERIFY_TOKEN || 'tejo_bharat_whatsapp_secure_2026',
   businessName: 'Tejo Bharat Global Energy LLP',

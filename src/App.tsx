@@ -56,6 +56,7 @@ import LocationManagement from './components/Settings/LocationManagement';
 import TenantManagement from './components/SuperAdmin/TenantManagement';
 import ItemsManagement from './components/Items/ItemsManagement';
 import GSTInputTaxCreditHub from './components/GST/GSTInputTaxCreditHub';
+import GSTFilingTracker from './components/GST/GSTFilingTracker';
 import GSTDisbursalManager from './components/Admin/GSTDisbursalManager';
 import LeadGeneratorManagement from './components/LeadGenerators/LeadGeneratorManagement';
 import WorkflowManagement from './components/Workflow/WorkflowManagement';
@@ -172,6 +173,7 @@ function ProtectedRoutes() {
           <Route path="/admin/gst-disbursals" element={<GSTDisbursalManager />} />
           <Route path="/gst/disbursals" element={<GSTDisbursalManager />} />
           <Route path="/gst/itc" element={<GSTInputTaxCreditHub />} />
+          <Route path="/gst/filing-tracker" element={<GSTFilingTracker />} />
           <Route path="/billing/*" element={<BillingModule />} />
           <Route path="/quotations" element={<Navigate to="/billing/quotations" replace />} />
           <Route path="/quotations/create" element={<Navigate to="/billing/create?docType=Quotation" replace />} />

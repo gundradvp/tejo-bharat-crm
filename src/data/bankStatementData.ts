@@ -1,7 +1,7 @@
 // Auto-generated Kotak Mahindra Bank Statement Data
 // Statement Files: q2-25-26.csv .. q3-26-27-incomplete.csv (All Merged)
 // Account: 9989279586 | TEJO BHARAT GLOBAL ENERGY LLP | SARPAVARAM Branch
-// Period: 11/08/2025 To 23/12/2026
+// Period: 11/08/2025 To 30/12/2026
 
 export interface BankStatementTransaction {
   id: string;
@@ -44,37 +44,652 @@ export const STATEMENT_METADATA: BankStatementMetadata = {
   branch: 'SARPAVARAM, KAKINADA',
   ifsc: 'KKBK0000574',
   micr: '533485002',
-  period: '11/08/2025 To 23/12/2026',
+  period: '11/08/2025 To 30/12/2026',
   startDate: '11/08/2025',
-  endDate: '23/12/2026',
-  totalTransactions: 1322,
-  totalCredits: 78580674.09,
-  totalDebits: 78420864.16,
-  latestBalance: 159809.93,
-  lastUpdated: '2026-12-25T23:36:00.000Z'
+  endDate: '30/12/2026',
+  totalTransactions: 1363,
+  totalCredits: 80267813.09,
+  totalDebits: 79722319.22,
+  latestBalance: 545493.87,
+  lastUpdated: '2026-12-31T11:04:56.000Z'
 };
 
 export const STATEMENT_PARTIES_LIST = [
-  { key: 'all', name: 'All Parties', count: 1322 },
-  { key: 'dsr', name: 'DSR Solar Enterprises', count: 10, badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
+  { key: 'all', name: 'All Parties', count: 1363 },
+  { key: 'dsr', name: 'DSR Solar Enterprises', count: 11, badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
   { key: 'sunray', name: 'Sunray Solar Green Energy', count: 4, badgeColor: 'bg-amber-100 text-amber-800 border-amber-300' },
-  { key: 'ecowatts', name: 'Eco Watts Solar Solutions', count: 12, badgeColor: 'bg-blue-100 text-blue-800 border-blue-300' },
-  { key: 'venkatasiri', name: 'Venkata Siri Solar', count: 3, badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-300' },
+  { key: 'ecowatts', name: 'Eco Watts Solar Solutions', count: 13, badgeColor: 'bg-blue-100 text-blue-800 border-blue-300' },
+  { key: 'venkatasiri', name: 'Venkata Siri Solar', count: 6, badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-300' },
   { key: 'psk', name: 'PSK Solar Energy LLP', count: 1, badgeColor: 'bg-purple-100 text-purple-800 border-purple-300' },
   { key: 'sufin', name: 'L&T Sufin', count: 15, badgeColor: 'bg-slate-100 text-slate-800 border-slate-300' },
-  { key: 'festa', name: 'Festa Solar', count: 19, badgeColor: 'bg-orange-100 text-orange-800 border-orange-300' },
-  { key: 'urdwa', name: 'Urdwa Solar Systems', count: 14, badgeColor: 'bg-teal-100 text-teal-800 border-teal-300' },
+  { key: 'festa', name: 'Festa Solar', count: 20, badgeColor: 'bg-orange-100 text-orange-800 border-orange-300' },
+  { key: 'urdwa', name: 'Urdwa Solar Systems', count: 15, badgeColor: 'bg-teal-100 text-teal-800 border-teal-300' },
   { key: 'cosmovi', name: 'Cosmovi International', count: 3, badgeColor: 'bg-rose-100 text-rose-800 border-rose-300' },
   { key: 'cbs', name: 'CBS Chebrolu', count: 13, badgeColor: 'bg-cyan-100 text-cyan-800 border-cyan-300' },
   { key: 'gantasrinu', name: 'Gantasrinu', count: 7, badgeColor: 'bg-lime-100 text-lime-800 border-lime-300' },
-  { key: 'singana', name: 'Singana Venkataramam', count: 1, badgeColor: 'bg-yellow-100 text-yellow-800 border-yellow-300' },
-  { key: 'pmsurya', name: 'PM Surya Ghar Loan Disbursals', count: 894, badgeColor: 'bg-sky-100 text-sky-800 border-sky-300' }
+  { key: 'singana', name: 'Singana Venkataramam', count: 2, badgeColor: 'bg-yellow-100 text-yellow-800 border-yellow-300' },
+  { key: 'pmsurya', name: 'PM Surya Ghar Loan Disbursals', count: 909, badgeColor: 'bg-sky-100 text-sky-800 border-sky-300' }
 ];
 
 export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
   {
     "id": "tx-1",
     "sl": 1,
+    "date": "30-12-2026 18:09:49",
+    "valueDate": "30-12-2026",
+    "desc": "NEFT CNRBH00186312003 SAMINEEDI PARVATHI CNRB0001",
+    "refNo": "NEFTINW-1829910726",
+    "amount": 66000.0,
+    "type": "CR",
+    "balance": 545493.87,
+    "party": "PM Surya Ghar Loan Disbursal",
+    "partyKey": "pmsurya",
+    "partyCategory": "loan_tranche",
+    "isProminent": true
+  },
+  {
+    "id": "tx-2",
+    "sl": 2,
+    "date": "30-12-2026 17:37:23",
+    "valueDate": "30-12-2026",
+    "desc": "NEFT IDIBH36402857007 KANCHARLA ADILAKSHMI IDIB00",
+    "refNo": "NEFTINW-1829874427",
+    "amount": 33600.0,
+    "type": "CR",
+    "balance": 479493.87,
+    "party": "PM Surya Ghar Loan Disbursal",
+    "partyKey": "pmsurya",
+    "partyCategory": "loan_tranche",
+    "isProminent": true
+  },
+  {
+    "id": "tx-3",
+    "sl": 3,
+    "date": "30-12-2026 17:29:49",
+    "valueDate": "30-12-2026",
+    "desc": "SentIMPS636417887920GOLLAKOTA /SBINX3728/KKBKTrans",
+    "refNo": "IMPS-636417260282",
+    "amount": 20000.0,
+    "type": "DR",
+    "balance": 445893.87,
+    "party": "Gollakota (Operations)",
+    "partyKey": "gollakota",
+    "partyCategory": "operations",
+    "isProminent": false
+  },
+  {
+    "id": "tx-4",
+    "sl": 4,
+    "date": "30-12-2026 16:10:48",
+    "valueDate": "30-12-2026",
+    "desc": "NEFT SBIN126364398498 VUTA  KANAKALAKSHMI SBIN001",
+    "refNo": "NEFTINW-1829762993",
+    "amount": 59940.0,
+    "type": "CR",
+    "balance": 465893.87,
+    "party": "PM Surya Ghar Loan Disbursal",
+    "partyKey": "pmsurya",
+    "partyCategory": "loan_tranche",
+    "isProminent": true
+  },
+  {
+    "id": "tx-5",
+    "sl": 5,
+    "date": "30-12-2026 11:07:17",
+    "valueDate": "30-12-2026",
+    "desc": "SentIMPS636411647418Jyothsna/HDFCX6212/KKBKTrans",
+    "refNo": "IMPS-636411893819",
+    "amount": 20000.0,
+    "type": "DR",
+    "balance": 405953.87,
+    "party": "Jyothsna (Director/Partner)",
+    "partyKey": "jyothsna",
+    "partyCategory": "operations",
+    "isProminent": false
+  },
+  {
+    "id": "tx-6",
+    "sl": 6,
+    "date": "29-12-2026 18:40:24",
+    "valueDate": "29-12-2026",
+    "desc": "NEFT UBINE26363373795 BORRA PHANI KUMAR UBIN0CG71",
+    "refNo": "NEFTINW-1828708248",
+    "amount": 222000.0,
+    "type": "CR",
+    "balance": 425953.87,
+    "party": "PM Surya Ghar Loan Disbursal",
+    "partyKey": "pmsurya",
+    "partyCategory": "loan_tranche",
+    "isProminent": true
+  },
+  {
+    "id": "tx-7",
+    "sl": 7,
+    "date": "29-12-2026 17:43:53",
+    "valueDate": "29-12-2026",
+    "desc": "SentIMPS636317440237Venkat Aku/UBINX5197/KKBKTrans",
+    "refNo": "IMPS-636317472891",
+    "amount": 10000.0,
+    "type": "DR",
+    "balance": 203953.87,
+    "party": "PM Surya Ghar Loan Disbursal",
+    "partyKey": "pmsurya",
+    "partyCategory": "loan_tranche",
+    "isProminent": true
+  },
+  {
+    "id": "tx-8",
+    "sl": 8,
+    "date": "29-12-2026 17:31:07",
+    "valueDate": "29-12-2026",
+    "desc": "SentIMPS636317433254Venkat Aku/UBINX5197/KKBKTrans",
+    "refNo": "IMPS-636317461217",
+    "amount": 40000.0,
+    "type": "DR",
+    "balance": 213953.87,
+    "party": "PM Surya Ghar Loan Disbursal",
+    "partyKey": "pmsurya",
+    "partyCategory": "loan_tranche",
+    "isProminent": true
+  },
+  {
+    "id": "tx-9",
+    "sl": 9,
+    "date": "29-12-2026 17:20:45",
+    "valueDate": "29-12-2026",
+    "desc": "IB:SENT MONEY TO PRAGATI AGENCIES 7893903444",
+    "refNo": "MWFA-3220755785",
+    "amount": 94100.0,
+    "type": "DR",
+    "balance": 253953.87,
+    "party": "PM Surya Ghar Loan Disbursal",
+    "partyKey": "pmsurya",
+    "partyCategory": "loan_tranche",
+    "isProminent": true
+  },
+  {
+    "id": "tx-10",
+    "sl": 10,
+    "date": "29-12-2026 17:18:02",
+    "valueDate": "29-12-2026",
+    "desc": "IB:SENT NEFT Festa S 923030044712445 AXIS BANK LTD",
+    "refNo": "000576205538",
+    "amount": 80000.0,
+    "type": "DR",
+    "balance": 348053.87,
+    "party": "Festa Solar",
+    "partyKey": "festa",
+    "partyCategory": "vendor_procurement",
+    "isProminent": true
+  },
+  {
+    "id": "tx-11",
+    "sl": 11,
+    "date": "29-12-2026 17:14:03",
+    "valueDate": "29-12-2026",
+    "desc": "IB:SENT NEFT urdwa solar sys 27860200001641 Others",
+    "refNo": "000576204075",
+    "amount": 37724.26,
+    "type": "DR",
+    "balance": 428053.87,
+    "party": "Urdwa Solar Systems",
+    "partyKey": "urdwa",
+    "partyCategory": "vendor_procurement",
+    "isProminent": true
+  },
+  {
+    "id": "tx-12",
+    "sl": 12,
+    "date": "29-12-2026 17:05:04",
+    "valueDate": "29-12-2026",
+    "desc": "CHRG: IMPS TRANSACTION DATED ON 21-DEC-2026",
+    "refNo": "",
+    "amount": 5.9,
+    "type": "DR",
+    "balance": 465778.13,
+    "party": "Bank Charges & Taxes",
+    "partyKey": "charges",
+    "partyCategory": "bank_charge",
+    "isProminent": false
+  },
+  {
+    "id": "tx-13",
+    "sl": 13,
+    "date": "29-12-2026 16:38:51",
+    "valueDate": "29-12-2026",
+    "desc": "NEFT CNRBH00186019793 KODURU NAGALAXMI CNRB000062",
+    "refNo": "NEFTINW-1828594549",
+    "amount": 67500.0,
+    "type": "CR",
+    "balance": 465784.03,
+    "party": "PM Surya Ghar Loan Disbursal",
+    "partyKey": "pmsurya",
+    "partyCategory": "loan_tranche",
+    "isProminent": true
+  },
+  {
+    "id": "tx-14",
+    "sl": 14,
+    "date": "29-12-2026 15:08:08",
+    "valueDate": "29-12-2026",
+    "desc": "NEFT BARBU26363205424 BANK OF BARODA BARB0PITVIS",
+    "refNo": "NEFTINW-1828523877",
+    "amount": 56700.0,
+    "type": "CR",
+    "balance": 398284.03,
+    "party": "PM Surya Ghar Loan Disbursal",
+    "partyKey": "pmsurya",
+    "partyCategory": "loan_tranche",
+    "isProminent": true
+  },
+  {
+    "id": "tx-15",
+    "sl": 15,
+    "date": "29-12-2026 11:34:17",
+    "valueDate": "29-12-2026",
+    "desc": "NEFT IOBAN26363306772 CHIKKAM JANSI LAKSHMI IOBA0",
+    "refNo": "NEFTINW-1828356082",
+    "amount": 140000.0,
+    "type": "CR",
+    "balance": 341584.03,
+    "party": "PM Surya Ghar Loan Disbursal",
+    "partyKey": "pmsurya",
+    "partyCategory": "loan_tranche",
+    "isProminent": true
+  },
+  {
+    "id": "tx-16",
+    "sl": 16,
+    "date": "28-12-2026 19:35:37",
+    "valueDate": "28-12-2026",
+    "desc": "NEFT SBIN426362598879 SIDDA  VENKATALAKSHMI SBIN0",
+    "refNo": "NEFTINW-1827650380",
+    "amount": 139300.0,
+    "type": "CR",
+    "balance": 201584.03,
+    "party": "PM Surya Ghar Loan Disbursal",
+    "partyKey": "pmsurya",
+    "partyCategory": "loan_tranche",
+    "isProminent": true
+  },
+  {
+    "id": "tx-17",
+    "sl": 17,
+    "date": "28-12-2026 18:26:00",
+    "valueDate": "28-12-2026",
+    "desc": "CHRG: IMPS TRANSACTION DATED ON 16-DEC-2026",
+    "refNo": "",
+    "amount": 5.9,
+    "type": "DR",
+    "balance": 62284.03,
+    "party": "Bank Charges & Taxes",
+    "partyKey": "charges",
+    "partyCategory": "bank_charge",
+    "isProminent": false
+  },
+  {
+    "id": "tx-18",
+    "sl": 18,
+    "date": "28-12-2026 18:20:05",
+    "valueDate": "28-12-2026",
+    "desc": "CHRG: IMPS TRANSACTION DATED ON 14-DEC-2026",
+    "refNo": "",
+    "amount": 23.6,
+    "type": "DR",
+    "balance": 62289.93,
+    "party": "Bank Charges & Taxes",
+    "partyKey": "charges",
+    "partyCategory": "bank_charge",
+    "isProminent": false
+  },
+  {
+    "id": "tx-19",
+    "sl": 19,
+    "date": "28-12-2026 18:03:27",
+    "valueDate": "28-12-2026",
+    "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
+    "refNo": "000575994721",
+    "amount": 20000.0,
+    "type": "DR",
+    "balance": 62313.53,
+    "party": "Gollakota (Operations)",
+    "partyKey": "gollakota",
+    "partyCategory": "operations",
+    "isProminent": false
+  },
+  {
+    "id": "tx-20",
+    "sl": 20,
+    "date": "28-12-2026 18:02:29",
+    "valueDate": "28-12-2026",
+    "desc": "CHRG: IMPS TRANSACTION DATED ON 11-DEC-2026",
+    "refNo": "",
+    "amount": 5.9,
+    "type": "DR",
+    "balance": 82313.53,
+    "party": "Bank Charges & Taxes",
+    "partyKey": "charges",
+    "partyCategory": "bank_charge",
+    "isProminent": false
+  },
+  {
+    "id": "tx-21",
+    "sl": 21,
+    "date": "28-12-2026 18:02:24",
+    "valueDate": "28-12-2026",
+    "desc": "CHRG: IMPS TRANSACTION DATED ON 09-DEC-2026",
+    "refNo": "",
+    "amount": 5.9,
+    "type": "DR",
+    "balance": 82319.43,
+    "party": "Bank Charges & Taxes",
+    "partyKey": "charges",
+    "partyCategory": "bank_charge",
+    "isProminent": false
+  },
+  {
+    "id": "tx-22",
+    "sl": 22,
+    "date": "28-12-2026 17:53:32",
+    "valueDate": "28-12-2026",
+    "desc": "CHRG: IMPS TRANSACTION DATED ON 07-DEC-2026",
+    "refNo": "",
+    "amount": 5.9,
+    "type": "DR",
+    "balance": 82325.33,
+    "party": "Bank Charges & Taxes",
+    "partyKey": "charges",
+    "partyCategory": "bank_charge",
+    "isProminent": false
+  },
+  {
+    "id": "tx-23",
+    "sl": 23,
+    "date": "28-12-2026 17:43:00",
+    "valueDate": "28-12-2026",
+    "desc": "CHRG: IMPS TRANSACTION DATED ON 05-DEC-2026",
+    "refNo": "",
+    "amount": 5.9,
+    "type": "DR",
+    "balance": 82331.23,
+    "party": "Bank Charges & Taxes",
+    "partyKey": "charges",
+    "partyCategory": "bank_charge",
+    "isProminent": false
+  },
+  {
+    "id": "tx-24",
+    "sl": 24,
+    "date": "28-12-2026 17:42:55",
+    "valueDate": "28-12-2026",
+    "desc": "CHRG: IMPS TRANSACTION DATED ON 04-DEC-2026",
+    "refNo": "",
+    "amount": 5.9,
+    "type": "DR",
+    "balance": 82337.13,
+    "party": "Bank Charges & Taxes",
+    "partyKey": "charges",
+    "partyCategory": "bank_charge",
+    "isProminent": false
+  },
+  {
+    "id": "tx-25",
+    "sl": 25,
+    "date": "28-12-2026 17:36:55",
+    "valueDate": "28-12-2026",
+    "desc": "NEFT CNRBH00185700005 SINGANA VENKATARAMAM CNRB00",
+    "refNo": "NEFTINW-1827453997",
+    "amount": 60000.0,
+    "type": "CR",
+    "balance": 82343.03,
+    "party": "Singana Venkataramam",
+    "partyKey": "singana",
+    "partyCategory": "b2b_channel",
+    "isProminent": true
+  },
+  {
+    "id": "tx-26",
+    "sl": 26,
+    "date": "28-12-2026 17:34:59",
+    "valueDate": "28-12-2026",
+    "desc": "CHRG: IMPS TRANSACTION DATED ON 03-DEC-2026",
+    "refNo": "",
+    "amount": 5.9,
+    "type": "DR",
+    "balance": 22343.03,
+    "party": "Bank Charges & Taxes",
+    "partyKey": "charges",
+    "partyCategory": "bank_charge",
+    "isProminent": false
+  },
+  {
+    "id": "tx-27",
+    "sl": 27,
+    "date": "28-12-2026 12:54:38",
+    "valueDate": "28-12-2026",
+    "desc": "IB:SENT NEFT VENKATA SIRI SOLAR POWER 120150050800",
+    "refNo": "000575884545",
+    "amount": 460253.0,
+    "type": "DR",
+    "balance": 22348.93,
+    "party": "Venkata Siri Solar",
+    "partyKey": "venkatasiri",
+    "partyCategory": "b2b_channel",
+    "isProminent": true
+  },
+  {
+    "id": "tx-28",
+    "sl": 28,
+    "date": "28-12-2026 12:36:39",
+    "valueDate": "28-12-2026",
+    "desc": "Recd:IMPS/636212283775/DSR SOLAR /KKBK/X0031/IMPS",
+    "refNo": "IMPS-636212435519",
+    "amount": 140000.0,
+    "type": "CR",
+    "balance": 482601.93,
+    "party": "DSR Solar Enterprises",
+    "partyKey": "dsr",
+    "partyCategory": "b2b_channel",
+    "isProminent": true
+  },
+  {
+    "id": "tx-29",
+    "sl": 29,
+    "date": "28-12-2026 12:31:18",
+    "valueDate": "28-12-2026",
+    "desc": "Recd:IMPS/636212409918/DURGA VARA/KKBK/X3304/IMPS",
+    "refNo": "IMPS-636212430535",
+    "amount": 99999.0,
+    "type": "CR",
+    "balance": 342601.93,
+    "party": "Durga Vara Prasad (Director/Partner)",
+    "partyKey": "durgarao",
+    "partyCategory": "operations",
+    "isProminent": false
+  },
+  {
+    "id": "tx-30",
+    "sl": 30,
+    "date": "27-12-2026 18:14:44",
+    "valueDate": "27-12-2026",
+    "desc": "Recd:IMPS/636118580057/ECO WATTS /KKBK/X6604/old b",
+    "refNo": "IMPS-636118022723",
+    "amount": 200000.0,
+    "type": "CR",
+    "balance": 242602.93,
+    "party": "Eco Watts Solar Solutions",
+    "partyKey": "ecowatts",
+    "partyCategory": "b2b_channel",
+    "isProminent": true
+  },
+  {
+    "id": "tx-31",
+    "sl": 31,
+    "date": "26-12-2026 16:26:04",
+    "valueDate": "26-12-2026",
+    "desc": "SentIMPS636016315263GOLLAKOTA /SBINX3728/KKBKTrans",
+    "refNo": "IMPS-636016403708",
+    "amount": 20000.0,
+    "type": "DR",
+    "balance": 42602.93,
+    "party": "Gollakota (Operations)",
+    "partyKey": "gollakota",
+    "partyCategory": "operations",
+    "isProminent": false
+  },
+  {
+    "id": "tx-32",
+    "sl": 32,
+    "date": "24-12-2026 14:19:16",
+    "valueDate": "24-12-2026",
+    "desc": "IB:SENT NEFT SUN RAY  50200121382075 HDFC BANK LTD",
+    "refNo": "000575357316",
+    "amount": 16992.0,
+    "type": "DR",
+    "balance": 62602.93,
+    "party": "PM Surya Ghar Loan Disbursal",
+    "partyKey": "pmsurya",
+    "partyCategory": "loan_tranche",
+    "isProminent": true
+  },
+  {
+    "id": "tx-33",
+    "sl": 33,
+    "date": "24-12-2026 13:04:04",
+    "valueDate": "24-12-2026",
+    "desc": "IB:SENT NEFT VENKATA SIRI SOLAR POWER 120150050800",
+    "refNo": "000575334567",
+    "amount": 75075.0,
+    "type": "DR",
+    "balance": 79594.93,
+    "party": "Venkata Siri Solar",
+    "partyKey": "venkatasiri",
+    "partyCategory": "b2b_channel",
+    "isProminent": true
+  },
+  {
+    "id": "tx-34",
+    "sl": 34,
+    "date": "24-12-2026 12:44:32",
+    "valueDate": "24-12-2026",
+    "desc": "IB:SENT NEFT VENKATA SIRI SOLAR POWER 120150050800",
+    "refNo": "000575328511",
+    "amount": 358628.0,
+    "type": "DR",
+    "balance": 154669.93,
+    "party": "Venkata Siri Solar",
+    "partyKey": "venkatasiri",
+    "partyCategory": "b2b_channel",
+    "isProminent": true
+  },
+  {
+    "id": "tx-35",
+    "sl": 35,
+    "date": "24-12-2026 12:38:48",
+    "valueDate": "24-12-2026",
+    "desc": "Recd:IMPS/635812600132/DURGA VARA/KKBK/X3304/IMPS",
+    "refNo": "IMPS-635812042750",
+    "amount": 95000.0,
+    "type": "CR",
+    "balance": 513297.93,
+    "party": "Durga Vara Prasad (Director/Partner)",
+    "partyKey": "durgarao",
+    "partyCategory": "operations",
+    "isProminent": false
+  },
+  {
+    "id": "tx-36",
+    "sl": 36,
+    "date": "24-12-2026 12:37:14",
+    "valueDate": "24-12-2026",
+    "desc": "NEFT IDIBH35802238996 CHINTALA NAGALAKSHMI IDIB00",
+    "refNo": "NEFTINW-1823810564",
+    "amount": 122400.0,
+    "type": "CR",
+    "balance": 418297.93,
+    "party": "PM Surya Ghar Loan Disbursal",
+    "partyKey": "pmsurya",
+    "partyCategory": "loan_tranche",
+    "isProminent": true
+  },
+  {
+    "id": "tx-37",
+    "sl": 37,
+    "date": "24-12-2026 12:11:22",
+    "valueDate": "24-12-2026",
+    "desc": "Recd:IMPS/635812545406/DURGA VARA/KKBK/X3304/IMPS",
+    "refNo": "IMPS-635812018235",
+    "amount": 125000.0,
+    "type": "CR",
+    "balance": 295897.93,
+    "party": "Durga Vara Prasad (Director/Partner)",
+    "partyKey": "durgarao",
+    "partyCategory": "operations",
+    "isProminent": false
+  },
+  {
+    "id": "tx-38",
+    "sl": 38,
+    "date": "24-12-2026 09:59:59",
+    "valueDate": "24-12-2026",
+    "desc": "UPI/SRI SARVESWARA /635809637074/PaidViaKotakApp",
+    "refNo": "UPI-635864270906",
+    "amount": 8612.0,
+    "type": "DR",
+    "balance": 170897.93,
+    "party": "PM Surya Ghar Loan Disbursal",
+    "partyKey": "pmsurya",
+    "partyCategory": "loan_tranche",
+    "isProminent": true
+  },
+  {
+    "id": "tx-39",
+    "sl": 39,
+    "date": "23-12-2026 18:40:13",
+    "valueDate": "23-12-2026",
+    "desc": "NEFT IOBAN26357191886 MALI JAVAN IOBA0000554",
+    "refNo": "NEFTINW-1823043176",
+    "amount": 59700.0,
+    "type": "CR",
+    "balance": 179509.93,
+    "party": "PM Surya Ghar Loan Disbursal",
+    "partyKey": "pmsurya",
+    "partyCategory": "loan_tranche",
+    "isProminent": true
+  },
+  {
+    "id": "tx-40",
+    "sl": 40,
+    "date": "23-12-2026 14:53:21",
+    "valueDate": "23-12-2026",
+    "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
+    "refNo": "000575159020",
+    "amount": 20000.0,
+    "type": "DR",
+    "balance": 119809.93,
+    "party": "Gollakota (Operations)",
+    "partyKey": "gollakota",
+    "partyCategory": "operations",
+    "isProminent": false
+  },
+  {
+    "id": "tx-41",
+    "sl": 41,
+    "date": "23-12-2026 10:12:06",
+    "valueDate": "23-12-2026",
+    "desc": "SentIMPS635710090179GOLLAKOTA /SBINX3728/IB IMPS S",
+    "refNo": "IMPS-635710152617",
+    "amount": 20000.0,
+    "type": "DR",
+    "balance": 139809.93,
+    "party": "Gollakota (Operations)",
+    "partyKey": "gollakota",
+    "partyCategory": "operations",
+    "isProminent": false
+  },
+  {
+    "id": "tx-42",
+    "sl": 42,
     "date": "23-12-2026 08:13:57",
     "valueDate": "23-12-2026",
     "desc": "IB:SENT NEFT PILLA 45805709961 STATE BANK OF INDIA",
@@ -88,8 +703,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-2",
-    "sl": 2,
+    "id": "tx-43",
+    "sl": 43,
     "date": "22-12-2026 17:39:54",
     "valueDate": "22-12-2026",
     "desc": "IB:SENT MONEY TO PRAGATI AGENCIES 7893903444",
@@ -103,8 +718,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-3",
-    "sl": 3,
+    "id": "tx-44",
+    "sl": 44,
     "date": "22-12-2026 16:40:55",
     "valueDate": "22-12-2026",
     "desc": "IB:SENT NEFT VENKATA SIRI SOLAR POWER 120150050800",
@@ -118,8 +733,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-4",
-    "sl": 4,
+    "id": "tx-45",
+    "sl": 45,
     "date": "22-12-2026 15:12:28",
     "valueDate": "22-12-2026",
     "desc": "IB:SENT NEFT V 010015010000031 UNION BANK OF INDIA",
@@ -133,8 +748,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-5",
-    "sl": 5,
+    "id": "tx-46",
+    "sl": 46,
     "date": "22-12-2026 13:38:14",
     "valueDate": "22-12-2026",
     "desc": "UPI/MASAKAPALLI  S /635613346886/PaidViaKotakApp",
@@ -148,8 +763,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-6",
-    "sl": 6,
+    "id": "tx-47",
+    "sl": 47,
     "date": "21-12-2026 18:28:08",
     "valueDate": "21-12-2026",
     "desc": "IB:SENT NEFT  053001000011562 INDIAN OVERSEAS BANK",
@@ -163,8 +778,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-7",
-    "sl": 7,
+    "id": "tx-48",
+    "sl": 48,
     "date": "21-12-2026 17:07:24",
     "valueDate": "21-12-2026",
     "desc": "RTGS UBINR22026122101694481 INWARD RTGS UBIN080",
@@ -178,8 +793,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-8",
-    "sl": 8,
+    "id": "tx-49",
+    "sl": 49,
     "date": "21-12-2026 12:49:16",
     "valueDate": "21-12-2026",
     "desc": "SentIMPS635512167603Venkat Aku/UBINX5197/KKBKTrans",
@@ -193,8 +808,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-9",
-    "sl": 9,
+    "id": "tx-50",
+    "sl": 50,
     "date": "21-12-2026 12:07:04",
     "valueDate": "21-12-2026",
     "desc": "NEFT SBIN426355164864 VUTA  KANAKALAKSHMI SBIN001",
@@ -208,8 +823,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-10",
-    "sl": 10,
+    "id": "tx-51",
+    "sl": 51,
     "date": "20-12-2026 14:21:12",
     "valueDate": "20-12-2026",
     "desc": "UPI/CHINTHAPALLI SU/635414180193/PaidViaKotakApp",
@@ -223,8 +838,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-11",
-    "sl": 11,
+    "id": "tx-52",
+    "sl": 52,
     "date": "20-12-2026 12:35:24",
     "valueDate": "20-12-2026",
     "desc": "IB:SENT NEFT GUNDRA  SAI 110146429268 CANARA BANK",
@@ -238,8 +853,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-12",
-    "sl": 12,
+    "id": "tx-53",
+    "sl": 53,
     "date": "20-12-2026 08:42:33",
     "valueDate": "20-12-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -253,8 +868,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-13",
-    "sl": 13,
+    "id": "tx-54",
+    "sl": 54,
     "date": "19-12-2026 18:40:25",
     "valueDate": "19-12-2026",
     "desc": "RTGS UBINR22026121901590796 INWARD RTGS UBIN080",
@@ -268,8 +883,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-14",
-    "sl": 14,
+    "id": "tx-55",
+    "sl": 55,
     "date": "19-12-2026 18:39:27",
     "valueDate": "19-12-2026",
     "desc": "RTGS UBINR22026121901590948 INWARD RTGS UBIN080",
@@ -283,8 +898,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-15",
-    "sl": 15,
+    "id": "tx-56",
+    "sl": 56,
     "date": "19-12-2026 09:46:41",
     "valueDate": "19-12-2026",
     "desc": "MB: Sent NEFT/ Jyothsna/ HDFC BA/ 501002228662",
@@ -298,8 +913,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-16",
-    "sl": 16,
+    "id": "tx-57",
+    "sl": 57,
     "date": "18-12-2026 17:39:59",
     "valueDate": "18-12-2026",
     "desc": "NEFT PUNBK26352605631 REDDY ANAND RAO PUNB0993200",
@@ -313,8 +928,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-17",
-    "sl": 17,
+    "id": "tx-58",
+    "sl": 58,
     "date": "18-12-2026 16:37:46",
     "valueDate": "18-12-2026",
     "desc": "NEFT SBIN226352623359 PILLA  D R  PRASAD REDDY SB",
@@ -328,8 +943,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-18",
-    "sl": 18,
+    "id": "tx-59",
+    "sl": 59,
     "date": "18-12-2026 16:18:26",
     "valueDate": "18-12-2026",
     "desc": "MB:SENT TO PRAGATI AGENCIES",
@@ -343,8 +958,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-19",
-    "sl": 19,
+    "id": "tx-60",
+    "sl": 60,
     "date": "18-12-2026 11:50:10",
     "valueDate": "18-12-2026",
     "desc": "MB: Sent NEFT/ Jyothsna/ HDFC BA/ 501002228662",
@@ -358,8 +973,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-20",
-    "sl": 20,
+    "id": "tx-61",
+    "sl": 61,
     "date": "18-12-2026 11:48:30",
     "valueDate": "18-12-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -373,8 +988,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-21",
-    "sl": 21,
+    "id": "tx-62",
+    "sl": 62,
     "date": "17-12-2026 18:06:57",
     "valueDate": "17-12-2026",
     "desc": "NEFT UBINE26351318680 CBS CHEQUE PROCEEDS ACCOUNT",
@@ -388,8 +1003,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-22",
-    "sl": 22,
+    "id": "tx-63",
+    "sl": 63,
     "date": "17-12-2026 17:07:45",
     "valueDate": "17-12-2026",
     "desc": "NEFT CNRBH00183759918 BUDDIGA STAYA PRASAD CNRB00",
@@ -403,8 +1018,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-23",
-    "sl": 23,
+    "id": "tx-64",
+    "sl": 64,
     "date": "17-12-2026 10:32:48",
     "valueDate": "17-12-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -418,8 +1033,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-24",
-    "sl": 24,
+    "id": "tx-65",
+    "sl": 65,
     "date": "16-12-2026 17:38:03",
     "valueDate": "16-12-2026",
     "desc": "NEFT SBIN526350549246 PANTHAM  VENKATA RAMANA SBI",
@@ -433,8 +1048,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-25",
-    "sl": 25,
+    "id": "tx-66",
+    "sl": 66,
     "date": "16-12-2026 12:58:40",
     "valueDate": "16-12-2026",
     "desc": "UPI/CHAPALA NARESH/635012587938/PaidViaKotakApp",
@@ -448,8 +1063,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-26",
-    "sl": 26,
+    "id": "tx-67",
+    "sl": 67,
     "date": "16-12-2026 12:55:45",
     "valueDate": "16-12-2026",
     "desc": "SentIMPS635012955737GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -463,8 +1078,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-27",
-    "sl": 27,
+    "id": "tx-68",
+    "sl": 68,
     "date": "16-12-2026 12:06:41",
     "valueDate": "16-12-2026",
     "desc": "NEFT SBIN526350102699 V  SWATHI SBIN0020937",
@@ -478,8 +1093,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-28",
-    "sl": 28,
+    "id": "tx-69",
+    "sl": 69,
     "date": "15-12-2026 14:53:43",
     "valueDate": "15-12-2026",
     "desc": "MB: Sent NEFT/ VajraSimha/ UCO BAN/ 19050510001",
@@ -493,8 +1108,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-29",
-    "sl": 29,
+    "id": "tx-70",
+    "sl": 70,
     "date": "15-12-2026 14:04:45",
     "valueDate": "15-12-2026",
     "desc": "NEFT SBIN426349194089 NAKKA  SATTIBABU SBIN006139",
@@ -508,8 +1123,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-30",
-    "sl": 30,
+    "id": "tx-71",
+    "sl": 71,
     "date": "15-12-2026 12:04:37",
     "valueDate": "15-12-2026",
     "desc": "NEFT SBIN426349040912 BANDARU  PADMAVATHI SBIN000",
@@ -523,8 +1138,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-31",
-    "sl": 31,
+    "id": "tx-72",
+    "sl": 72,
     "date": "15-12-2026 11:06:19",
     "valueDate": "15-12-2026",
     "desc": "NEFT CNRBH00183114639 ARIGELA SEETHAYYA CNRB00006",
@@ -538,8 +1153,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-32",
-    "sl": 32,
+    "id": "tx-73",
+    "sl": 73,
     "date": "15-12-2026 09:43:19",
     "valueDate": "15-12-2026",
     "desc": "IB:SENT NEFT durga 006901563304 ICICI BANK LIMITED",
@@ -553,8 +1168,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-33",
-    "sl": 33,
+    "id": "tx-74",
+    "sl": 74,
     "date": "14-12-2026 21:28:50",
     "valueDate": "14-12-2026",
     "desc": "SentIMPS634821173152durga vara/ICICX3304/KKBKTrans",
@@ -568,8 +1183,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-34",
-    "sl": 34,
+    "id": "tx-75",
+    "sl": 75,
     "date": "14-12-2026 16:09:24",
     "valueDate": "14-12-2026",
     "desc": "NEFT SBIN326348393702 DASAM  VANI SBIN0012990",
@@ -583,8 +1198,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-35",
-    "sl": 35,
+    "id": "tx-76",
+    "sl": 76,
     "date": "14-12-2026 15:06:09",
     "valueDate": "14-12-2026",
     "desc": "NEFT CNRBH00182953615 GEDDAM POLABABU CNRB0013254",
@@ -598,8 +1213,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-36",
-    "sl": 36,
+    "id": "tx-77",
+    "sl": 77,
     "date": "14-12-2026 12:51:01",
     "valueDate": "14-12-2026",
     "desc": "SentIMPS634812646512Jyothsna/HDFCX6212/KKBKTrans",
@@ -613,8 +1228,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-37",
-    "sl": 37,
+    "id": "tx-78",
+    "sl": 78,
     "date": "14-12-2026 12:48:54",
     "valueDate": "14-12-2026",
     "desc": "UPI/P SATISH/634812192497/PaidViaKotakApp",
@@ -628,8 +1243,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-38",
-    "sl": 38,
+    "id": "tx-79",
+    "sl": 79,
     "date": "14-12-2026 12:48:54",
     "valueDate": "14-12-2026",
     "desc": "REV-UPI/P SATISH/634812192497/PaidViaKotakA",
@@ -643,8 +1258,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-39",
-    "sl": 39,
+    "id": "tx-80",
+    "sl": 80,
     "date": "14-12-2026 12:46:49",
     "valueDate": "14-12-2026",
     "desc": "REV-UPI/P SATISH/634812190080/PaidViaKotakA",
@@ -658,8 +1273,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-40",
-    "sl": 40,
+    "id": "tx-81",
+    "sl": 81,
     "date": "14-12-2026 12:46:48",
     "valueDate": "14-12-2026",
     "desc": "UPI/P SATISH/634812190080/PaidViaKotakApp",
@@ -673,8 +1288,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-41",
-    "sl": 41,
+    "id": "tx-82",
+    "sl": 82,
     "date": "14-12-2026 10:52:09",
     "valueDate": "14-12-2026",
     "desc": "REV-UPI/JYOTHSNA/634810093465/PaidViaKotakA",
@@ -688,8 +1303,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-42",
-    "sl": 42,
+    "id": "tx-83",
+    "sl": 83,
     "date": "14-12-2026 10:52:09",
     "valueDate": "14-12-2026",
     "desc": "UPI/JYOTHSNA/634810093465/PaidViaKotakApp",
@@ -703,8 +1318,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-43",
-    "sl": 43,
+    "id": "tx-84",
+    "sl": 84,
     "date": "12-12-2026 22:30:26",
     "valueDate": "12-12-2026",
     "desc": "MB: Sent NEFT/ Venkat Akula/ UNION B/ 741310000",
@@ -718,8 +1333,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-44",
-    "sl": 44,
+    "id": "tx-85",
+    "sl": 85,
     "date": "12-12-2026 13:10:32",
     "valueDate": "12-12-2026",
     "desc": "IB:SENT NEFT durga 006901563304 ICICI BANK LI/yesu",
@@ -733,8 +1348,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-45",
-    "sl": 45,
+    "id": "tx-86",
+    "sl": 86,
     "date": "11-12-2026 18:39:10",
     "valueDate": "11-12-2026",
     "desc": "NEFT 003141757072 INWARD RTGS UBIN0826596",
@@ -748,8 +1363,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-46",
-    "sl": 46,
+    "id": "tx-87",
+    "sl": 87,
     "date": "11-12-2026 18:10:10",
     "valueDate": "11-12-2026",
     "desc": "NEFT SBIN226345067190 KOTIKALAPUDI  DURGAPRASAD S",
@@ -763,8 +1378,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-47",
-    "sl": 47,
+    "id": "tx-88",
+    "sl": 88,
     "date": "11-12-2026 16:08:25",
     "valueDate": "11-12-2026",
     "desc": "NEFT IOBAN26345420902 UBA  NAGARAJU IOBA0002140",
@@ -778,8 +1393,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-48",
-    "sl": 48,
+    "id": "tx-89",
+    "sl": 89,
     "date": "11-12-2026 15:35:39",
     "valueDate": "11-12-2026",
     "desc": "NEFT IDIBH34500769519 BASVA DEVABABU IDIB000C150",
@@ -793,8 +1408,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-49",
-    "sl": 49,
+    "id": "tx-90",
+    "sl": 90,
     "date": "11-12-2026 14:25:19",
     "valueDate": "11-12-2026",
     "desc": "MB: Sent RTGS/ PUTTA V CHANDRA / HDFC BA/ 50100",
@@ -808,8 +1423,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-50",
-    "sl": 50,
+    "id": "tx-91",
+    "sl": 91,
     "date": "11-12-2026 12:35:43",
     "valueDate": "11-12-2026",
     "desc": "NEFT CNRBH00182416146 E ANIL KUMAR CNRB0013258",
@@ -823,8 +1438,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-51",
-    "sl": 51,
+    "id": "tx-92",
+    "sl": 92,
     "date": "11-12-2026 10:47:53",
     "valueDate": "11-12-2026",
     "desc": "SentIMPS634510330886BOJJA NAVY/BARBX2524/KKBKTrans",
@@ -838,8 +1453,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-52",
-    "sl": 52,
+    "id": "tx-93",
+    "sl": 93,
     "date": "11-12-2026 08:49:12",
     "valueDate": "11-12-2026",
     "desc": "MB: Sent NEFT/ BOJJA NAVYA/ BANK OF/ 5936010000",
@@ -853,8 +1468,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-53",
-    "sl": 53,
+    "id": "tx-94",
+    "sl": 94,
     "date": "11-12-2026 08:47:21",
     "valueDate": "11-12-2026",
     "desc": "MB: Sent NEFT/ BOJJA JAYALAKSHM/ BANK OF/ 59360",
@@ -868,8 +1483,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-54",
-    "sl": 54,
+    "id": "tx-95",
+    "sl": 95,
     "date": "10-12-2026 20:08:26",
     "valueDate": "10-12-2026",
     "desc": "NEFT SBIN126344076841 CHINTAPALLI  SRINIVASAREDDY",
@@ -883,8 +1498,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-55",
-    "sl": 55,
+    "id": "tx-96",
+    "sl": 96,
     "date": "10-12-2026 17:55:36",
     "valueDate": "10-12-2026",
     "desc": "MB: Sent NEFT/ LandTSufin/ AXIS BA/ 44550100239",
@@ -898,8 +1513,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-56",
-    "sl": 56,
+    "id": "tx-97",
+    "sl": 97,
     "date": "10-12-2026 14:20:35",
     "valueDate": "10-12-2026",
     "desc": "IB:SENT NEFT MOHAM 33065843282 STATE BANK OF INDIA",
@@ -913,8 +1528,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-57",
-    "sl": 57,
+    "id": "tx-98",
+    "sl": 98,
     "date": "10-12-2026 14:19:39",
     "valueDate": "10-12-2026",
     "desc": "IB:SENT NEFT Pant 30743672317  STATE BANK OF INDIA",
@@ -928,8 +1543,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-58",
-    "sl": 58,
+    "id": "tx-99",
+    "sl": 99,
     "date": "09-12-2026 17:04:41",
     "valueDate": "09-12-2026",
     "desc": "NEFT IOBAN26343276871 YELUBANDI ANNAPURNA IOBA000",
@@ -943,8 +1558,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-59",
-    "sl": 59,
+    "id": "tx-100",
+    "sl": 100,
     "date": "09-12-2026 15:15:53",
     "valueDate": "09-12-2026",
     "desc": "SentIMPS634315390383Venkat Aku/UBINX5197/KKBKTrans",
@@ -958,8 +1573,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-60",
-    "sl": 60,
+    "id": "tx-101",
+    "sl": 101,
     "date": "09-12-2026 12:05:41",
     "valueDate": "09-12-2026",
     "desc": "NEFT CNRBH00181768754 SIDDA RAMAKRISHNA CNRB00006",
@@ -973,8 +1588,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-61",
-    "sl": 61,
+    "id": "tx-102",
+    "sl": 102,
     "date": "08-12-2026 11:15:46",
     "valueDate": "08-12-2026",
     "desc": "MB: Sent NEFT/ Venkat Akula/ UNION B/ 741310000",
@@ -988,8 +1603,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-62",
-    "sl": 62,
+    "id": "tx-103",
+    "sl": 103,
     "date": "07-12-2026 20:48:47",
     "valueDate": "07-12-2026",
     "desc": "UPI/POOJITHA TAKKO/UBIN/908048421713/Payment from",
@@ -1003,8 +1618,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-63",
-    "sl": 63,
+    "id": "tx-104",
+    "sl": 104,
     "date": "07-12-2026 20:31:42",
     "valueDate": "07-12-2026",
     "desc": "MB: Sent NEFT/ PUTTA V CHANDRA / HDFC BA/ 50100",
@@ -1018,8 +1633,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-64",
-    "sl": 64,
+    "id": "tx-105",
+    "sl": 105,
     "date": "07-12-2026 19:27:43",
     "valueDate": "07-12-2026",
     "desc": "RTGS UBINR22026120701479900 INWARD RTGS UBIN080",
@@ -1033,8 +1648,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-65",
-    "sl": 65,
+    "id": "tx-106",
+    "sl": 106,
     "date": "07-12-2026 19:08:43",
     "valueDate": "07-12-2026",
     "desc": "RTGS UBINR22026120701478677 INWARD RTGS UBIN080",
@@ -1048,8 +1663,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-66",
-    "sl": 66,
+    "id": "tx-107",
+    "sl": 107,
     "date": "07-12-2026 17:43:25",
     "valueDate": "07-12-2026",
     "desc": "RTGS UBINR22026120701466490 INWARD RTGS UBIN080",
@@ -1063,8 +1678,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-67",
-    "sl": 67,
+    "id": "tx-108",
+    "sl": 108,
     "date": "07-12-2026 16:44:41",
     "valueDate": "07-12-2026",
     "desc": "NEFT CNRBH00181171775 KRUPARAO CNRB0013826",
@@ -1078,8 +1693,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-68",
-    "sl": 68,
+    "id": "tx-109",
+    "sl": 109,
     "date": "07-12-2026 15:09:08",
     "valueDate": "07-12-2026",
     "desc": "NEFT SBIN126341998980 N  SUJATHA SBIN0015100",
@@ -1093,8 +1708,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-69",
-    "sl": 69,
+    "id": "tx-110",
+    "sl": 110,
     "date": "07-12-2026 12:26:00",
     "valueDate": "07-12-2026",
     "desc": "IB:SENT NEFT urdwa solar sys 27860200001641 Others",
@@ -1108,8 +1723,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-70",
-    "sl": 70,
+    "id": "tx-111",
+    "sl": 111,
     "date": "07-12-2026 12:24:46",
     "valueDate": "07-12-2026",
     "desc": "IB:SENT MONEY TO PRAGATI AGENCIES 7893903444",
@@ -1123,8 +1738,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-71",
-    "sl": 71,
+    "id": "tx-112",
+    "sl": 112,
     "date": "07-12-2026 10:29:03",
     "valueDate": "07-12-2026",
     "desc": "MB: Sent NEFT/ Jyothsna/ HDFC BA/ 501002228662",
@@ -1138,8 +1753,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-72",
-    "sl": 72,
+    "id": "tx-113",
+    "sl": 113,
     "date": "07-12-2026 09:55:38",
     "valueDate": "07-12-2026",
     "desc": "SentIMPS634109974343Venkat Aku/UBINX5197/KKBKTrans",
@@ -1153,8 +1768,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-73",
-    "sl": 73,
+    "id": "tx-114",
+    "sl": 114,
     "date": "06-12-2026 21:14:46",
     "valueDate": "06-12-2026",
     "desc": "UPI/SAKTHI/634021711548/PaidViaKotakApp",
@@ -1168,8 +1783,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-74",
-    "sl": 74,
+    "id": "tx-115",
+    "sl": 115,
     "date": "05-12-2026 17:14:07",
     "valueDate": "05-12-2026",
     "desc": "NEFT CNRBH00180650449 RASAMSETTY RAMBABU CNRB0013",
@@ -1183,8 +1798,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-75",
-    "sl": 75,
+    "id": "tx-116",
+    "sl": 116,
     "date": "05-12-2026 16:06:38",
     "valueDate": "05-12-2026",
     "desc": "SentIMPS633916369140durga vara/ICICX3304/KKBKTrans",
@@ -1198,8 +1813,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-76",
-    "sl": 76,
+    "id": "tx-117",
+    "sl": 117,
     "date": "05-12-2026 12:39:52",
     "valueDate": "05-12-2026",
     "desc": "NB:DR PG DREAMPLUG PA 0257495868",
@@ -1213,8 +1828,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-77",
-    "sl": 77,
+    "id": "tx-118",
+    "sl": 118,
     "date": "05-12-2026 08:30:30",
     "valueDate": "05-12-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -1228,8 +1843,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-78",
-    "sl": 78,
+    "id": "tx-119",
+    "sl": 119,
     "date": "04-12-2026 19:38:53",
     "valueDate": "04-12-2026",
     "desc": "SentIMPS633819948197BHIMALINGA/KVBLX0198/KKBKTrans",
@@ -1243,8 +1858,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-79",
-    "sl": 79,
+    "id": "tx-120",
+    "sl": 120,
     "date": "04-12-2026 17:25:38",
     "valueDate": "04-12-2026",
     "desc": "NB:DR PG DREAMPLUG PA 0257463802",
@@ -1258,8 +1873,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-80",
-    "sl": 80,
+    "id": "tx-121",
+    "sl": 121,
     "date": "04-12-2026 15:40:12",
     "valueDate": "04-12-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 30-NOV-2026",
@@ -1273,8 +1888,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-81",
-    "sl": 81,
+    "id": "tx-122",
+    "sl": 122,
     "date": "04-12-2026 15:36:24",
     "valueDate": "04-12-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 29-NOV-2026",
@@ -1288,8 +1903,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-82",
-    "sl": 82,
+    "id": "tx-123",
+    "sl": 123,
     "date": "04-12-2026 15:27:05",
     "valueDate": "04-12-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 27-NOV-2026",
@@ -1303,8 +1918,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-83",
-    "sl": 83,
+    "id": "tx-124",
+    "sl": 124,
     "date": "04-12-2026 11:04:51",
     "valueDate": "04-12-2026",
     "desc": "NEFT CNRBH00180206236 KODURU NAGALAXMI CNRB000062",
@@ -1318,8 +1933,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-84",
-    "sl": 84,
+    "id": "tx-125",
+    "sl": 125,
     "date": "03-12-2026 18:23:25",
     "valueDate": "03-12-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -1333,8 +1948,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-85",
-    "sl": 85,
+    "id": "tx-126",
+    "sl": 126,
     "date": "03-12-2026 17:07:32",
     "valueDate": "03-12-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -1348,8 +1963,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-86",
-    "sl": 86,
+    "id": "tx-127",
+    "sl": 127,
     "date": "03-12-2026 14:45:57",
     "valueDate": "03-12-2026",
     "desc": "SentIMPS633714125703GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -1363,8 +1978,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-87",
-    "sl": 87,
+    "id": "tx-128",
+    "sl": 128,
     "date": "02-12-2026 15:37:49",
     "valueDate": "02-12-2026",
     "desc": "NEFT CNRBH00179818936 BUDDIGA RAMMOHAN RAO CNRB00",
@@ -1378,8 +1993,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-88",
-    "sl": 88,
+    "id": "tx-129",
+    "sl": 129,
     "date": "02-12-2026 15:37:30",
     "valueDate": "02-12-2026",
     "desc": "NEFT BKIDY26336967841 KOVVIRI KONDAMMA BKID000868",
@@ -1393,8 +2008,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-89",
-    "sl": 89,
+    "id": "tx-130",
+    "sl": 130,
     "date": "01-12-2026 19:19:55",
     "valueDate": "01-12-2026",
     "desc": "SentIMPS633519060314durga vara/ICICX3304/IB IMPS S",
@@ -1408,8 +2023,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-90",
-    "sl": 90,
+    "id": "tx-131",
+    "sl": 131,
     "date": "01-12-2026 18:38:21",
     "valueDate": "01-12-2026",
     "desc": "NEFT IOBAN26335380389 CHITTORY DIVYA IOBA0000554",
@@ -1423,8 +2038,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-91",
-    "sl": 91,
+    "id": "tx-132",
+    "sl": 132,
     "date": "01-12-2026 18:28:48",
     "valueDate": "01-12-2026",
     "desc": "RTGS UBINR22026120101958408 INWARD RTGS UBIN080",
@@ -1438,8 +2053,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-92",
-    "sl": 92,
+    "id": "tx-133",
+    "sl": 133,
     "date": "01-12-2026 13:53:31",
     "valueDate": "01-12-2026",
     "desc": "RTGS UBINR22026120101899547 INWARD RTGS UBIN090",
@@ -1453,8 +2068,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-93",
-    "sl": 93,
+    "id": "tx-134",
+    "sl": 134,
     "date": "01-12-2026 08:04:12",
     "valueDate": "01-12-2026",
     "desc": "IB:SENT NEFT MOHAM 33065843282 STATE BANK OF INDIA",
@@ -1468,8 +2083,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-94",
-    "sl": 94,
+    "id": "tx-135",
+    "sl": 135,
     "date": "01-12-2026 07:56:27",
     "valueDate": "01-12-2026",
     "desc": "IB:SENT NEFT ADAPA SIVA RA 8375010000032841 Others",
@@ -1483,8 +2098,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-95",
-    "sl": 95,
+    "id": "tx-136",
+    "sl": 136,
     "date": "01-12-2026 07:55:28",
     "valueDate": "01-12-2026",
     "desc": "IB:SENT NEFT G 014110011018551 UNION BANK OF INDIA",
@@ -1498,8 +2113,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-96",
-    "sl": 96,
+    "id": "tx-137",
+    "sl": 137,
     "date": "30-11-2026 21:40:05",
     "valueDate": "30-11-2026",
     "desc": "MB: Sent NEFT/ Gorusupati / STATE/ 42353919418/",
@@ -1513,8 +2128,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-97",
-    "sl": 97,
+    "id": "tx-138",
+    "sl": 138,
     "date": "30-11-2026 21:28:47",
     "valueDate": "30-11-2026",
     "desc": "MB: Sent NEFT/ sweety/ UNION B/ 058210100110",
@@ -1528,8 +2143,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-98",
-    "sl": 98,
+    "id": "tx-139",
+    "sl": 139,
     "date": "30-11-2026 21:28:11",
     "valueDate": "30-11-2026",
     "desc": "MB: Sent NEFT/ BOLISETTI KAVYA/ SOUTH I/ 012605",
@@ -1543,8 +2158,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-99",
-    "sl": 99,
+    "id": "tx-140",
+    "sl": 140,
     "date": "30-11-2026 21:27:17",
     "valueDate": "30-11-2026",
     "desc": "MB: Sent NEFT/ ALLU  NAGALAKSHM/ CANARA / 11018",
@@ -1558,8 +2173,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-100",
-    "sl": 100,
+    "id": "tx-141",
+    "sl": 141,
     "date": "30-11-2026 21:26:44",
     "valueDate": "30-11-2026",
     "desc": "MB: Sent NEFT/ BANDILA ARUN KUM/ STATE B/ 62430",
@@ -1573,8 +2188,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-101",
-    "sl": 101,
+    "id": "tx-142",
+    "sl": 142,
     "date": "30-11-2026 21:25:47",
     "valueDate": "30-11-2026",
     "desc": "MB: Sent NEFT/ PERABATTULA/ STATE/ 42535683407/",
@@ -1588,8 +2203,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-102",
-    "sl": 102,
+    "id": "tx-143",
+    "sl": 143,
     "date": "30-11-2026 17:38:38",
     "valueDate": "30-11-2026",
     "desc": "RTGS UBINR22026113001825515 INWARD RTGS UBIN080",
@@ -1603,8 +2218,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-103",
-    "sl": 103,
+    "id": "tx-144",
+    "sl": 144,
     "date": "30-11-2026 16:13:13",
     "valueDate": "30-11-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 20-NOV-2026",
@@ -1618,8 +2233,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-104",
-    "sl": 104,
+    "id": "tx-145",
+    "sl": 145,
     "date": "30-11-2026 15:46:48",
     "valueDate": "30-11-2026",
     "desc": "MB: Sent NEFT/ Velnati Subrahma/ INDIAN / 64878",
@@ -1633,8 +2248,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-105",
-    "sl": 105,
+    "id": "tx-146",
+    "sl": 146,
     "date": "30-11-2026 15:42:49",
     "valueDate": "30-11-2026",
     "desc": "MB: Sent NEFT/ Vijay Kumar Pill/ STATE B/ 39692",
@@ -1648,8 +2263,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-106",
-    "sl": 106,
+    "id": "tx-147",
+    "sl": 147,
     "date": "30-11-2026 15:41:52",
     "valueDate": "30-11-2026",
     "desc": "MB: Sent NEFT/ Venkata Ram/ STATE/ 32559677739/",
@@ -1663,8 +2278,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-107",
-    "sl": 107,
+    "id": "tx-148",
+    "sl": 148,
     "date": "30-11-2026 15:41:11",
     "valueDate": "30-11-2026",
     "desc": "MB: Sent NEFT/ durga vara prasa/ HDFC BA/ 10421",
@@ -1678,8 +2293,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-108",
-    "sl": 108,
+    "id": "tx-149",
+    "sl": 149,
     "date": "30-11-2026 15:40:32",
     "valueDate": "30-11-2026",
     "desc": "MB: Sent NEFT/ Venkat Akula/ UNION B/ 741310000",
@@ -1693,8 +2308,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-109",
-    "sl": 109,
+    "id": "tx-150",
+    "sl": 150,
     "date": "30-11-2026 15:39:58",
     "valueDate": "30-11-2026",
     "desc": "MB: Sent NEFT/ gollakota n/ STATE/ 20243252044/",
@@ -1708,8 +2323,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-110",
-    "sl": 110,
+    "id": "tx-151",
+    "sl": 151,
     "date": "30-11-2026 15:09:50",
     "valueDate": "30-11-2026",
     "desc": "IB:SENT NEFT  001910325415 INDIA POST PAYMENT BANK",
@@ -1723,8 +2338,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-111",
-    "sl": 111,
+    "id": "tx-152",
+    "sl": 152,
     "date": "30-11-2026 12:07:38",
     "valueDate": "30-11-2026",
     "desc": "NEFT CNRBH00178924007 P SATYA KUMARI CNRB0005935",
@@ -1738,8 +2353,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-112",
-    "sl": 112,
+    "id": "tx-153",
+    "sl": 153,
     "date": "30-11-2026 10:51:18",
     "valueDate": "30-11-2026",
     "desc": "SentIMPS633410936654GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -1753,8 +2368,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-113",
-    "sl": 113,
+    "id": "tx-154",
+    "sl": 154,
     "date": "29-11-2026 21:08:18",
     "valueDate": "29-11-2026",
     "desc": "SentIMPS633321814518durga vara/ICICX3304/KKBKTrans",
@@ -1768,8 +2383,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-114",
-    "sl": 114,
+    "id": "tx-155",
+    "sl": 155,
     "date": "29-11-2026 20:03:49",
     "valueDate": "29-11-2026",
     "desc": "NEFT SBIN226333750973 ECO WATTS SOLAR SOLUTIONS S",
@@ -1783,8 +2398,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-115",
-    "sl": 115,
+    "id": "tx-156",
+    "sl": 156,
     "date": "29-11-2026 18:01:56",
     "valueDate": "29-11-2026",
     "desc": "NB:DR PG DREAMPLUG PA 0257179567",
@@ -1798,8 +2413,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-116",
-    "sl": 116,
+    "id": "tx-157",
+    "sl": 157,
     "date": "27-11-2026 16:58:07",
     "valueDate": "27-11-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 17-NOV-2026",
@@ -1813,8 +2428,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-117",
-    "sl": 117,
+    "id": "tx-158",
+    "sl": 158,
     "date": "27-11-2026 16:34:27",
     "valueDate": "27-11-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 11-NOV-2026",
@@ -1828,8 +2443,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-118",
-    "sl": 118,
+    "id": "tx-159",
+    "sl": 159,
     "date": "27-11-2026 16:34:09",
     "valueDate": "27-11-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 12-NOV-2026",
@@ -1843,8 +2458,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-119",
-    "sl": 119,
+    "id": "tx-160",
+    "sl": 160,
     "date": "27-11-2026 13:15:02",
     "valueDate": "27-11-2026",
     "desc": "SentIMPS633113794063GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -1858,8 +2473,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-120",
-    "sl": 120,
+    "id": "tx-161",
+    "sl": 161,
     "date": "25-11-2026 16:06:01",
     "valueDate": "25-11-2026",
     "desc": "NEFT CBINH26329560869 TERM LOAN DISBURSAL ACCOUNT",
@@ -1873,8 +2488,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-121",
-    "sl": 121,
+    "id": "tx-162",
+    "sl": 162,
     "date": "24-11-2026 11:11:29",
     "valueDate": "24-11-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -1888,8 +2503,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-122",
-    "sl": 122,
+    "id": "tx-163",
+    "sl": 163,
     "date": "23-11-2026 16:37:39",
     "valueDate": "23-11-2026",
     "desc": "NEFT UBINE26327216838 CBS CHEQUE PROCEEDS ACCOUNT",
@@ -1903,8 +2518,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-123",
-    "sl": 123,
+    "id": "tx-164",
+    "sl": 164,
     "date": "23-11-2026 14:24:56",
     "valueDate": "23-11-2026",
     "desc": "IB:SENT NEFT VajraSimha 19050510001165 UCO BANK",
@@ -1918,8 +2533,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-124",
-    "sl": 124,
+    "id": "tx-165",
+    "sl": 165,
     "date": "23-11-2026 11:08:47",
     "valueDate": "23-11-2026",
     "desc": "SentIMPS632711787062durga vara/ICICX3304/IB IMPS S",
@@ -1933,8 +2548,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-125",
-    "sl": 125,
+    "id": "tx-166",
+    "sl": 166,
     "date": "23-11-2026 11:06:30",
     "valueDate": "23-11-2026",
     "desc": "IB:SENT TO PRAGATI AGENCIES 7893903444",
@@ -1948,8 +2563,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-126",
-    "sl": 126,
+    "id": "tx-167",
+    "sl": 167,
     "date": "21-11-2026 17:02:48",
     "valueDate": "21-11-2026",
     "desc": "IB:SENT NEFT Festa S 923030044712445 AXIS BANK LTD",
@@ -1963,8 +2578,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-127",
-    "sl": 127,
+    "id": "tx-168",
+    "sl": 168,
     "date": "21-11-2026 16:57:01",
     "valueDate": "21-11-2026",
     "desc": "IB:SENT NEFT RREnterprises 19060510000830 UCO BANK",
@@ -1978,8 +2593,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-128",
-    "sl": 128,
+    "id": "tx-169",
+    "sl": 169,
     "date": "21-11-2026 16:51:25",
     "valueDate": "21-11-2026",
     "desc": "IB:SENT NEFT VajraSimha 19050510001165 UCO BANK",
@@ -1993,8 +2608,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-129",
-    "sl": 129,
+    "id": "tx-170",
+    "sl": 170,
     "date": "21-11-2026 13:36:04",
     "valueDate": "21-11-2026",
     "desc": "IB:SENT NEFT TruePowerHyd 50200034271482 HDFC BANK",
@@ -2008,8 +2623,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-130",
-    "sl": 130,
+    "id": "tx-171",
+    "sl": 171,
     "date": "21-11-2026 11:55:37",
     "valueDate": "21-11-2026",
     "desc": "UPI/CHINTHAPALLI SU/632511527615/PaidViaKotakApp",
@@ -2023,8 +2638,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-131",
-    "sl": 131,
+    "id": "tx-172",
+    "sl": 172,
     "date": "21-11-2026 11:03:36",
     "valueDate": "21-11-2026",
     "desc": "MB: Sent NEFT/ GOLAKOTI NARASIM/ UNION B/ 00161",
@@ -2038,8 +2653,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-132",
-    "sl": 132,
+    "id": "tx-173",
+    "sl": 173,
     "date": "21-11-2026 10:45:18",
     "valueDate": "21-11-2026",
     "desc": "MB: Sent NEFT/ Koppana Veera Ra/ THE AND/ 80601",
@@ -2053,8 +2668,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-133",
-    "sl": 133,
+    "id": "tx-174",
+    "sl": 174,
     "date": "20-11-2026 20:06:37",
     "valueDate": "20-11-2026",
     "desc": "NEFT SBIN226324006138 KOTIKALAPUDI  DURGAPRASAD S",
@@ -2068,8 +2683,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-134",
-    "sl": 134,
+    "id": "tx-175",
+    "sl": 175,
     "date": "20-11-2026 18:08:58",
     "valueDate": "20-11-2026",
     "desc": "NEFT SBIN126324864887 VENKATARAO  GANNAVARAPU SBI",
@@ -2083,8 +2698,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-135",
-    "sl": 135,
+    "id": "tx-176",
+    "sl": 176,
     "date": "20-11-2026 18:08:46",
     "valueDate": "20-11-2026",
     "desc": "NEFT SBIN126324850083 MATCHA  CHANTI BABU SBIN006",
@@ -2098,8 +2713,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-136",
-    "sl": 136,
+    "id": "tx-177",
+    "sl": 177,
     "date": "20-11-2026 16:35:05",
     "valueDate": "20-11-2026",
     "desc": "SentIMPS632416821831GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -2113,8 +2728,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-137",
-    "sl": 137,
+    "id": "tx-178",
+    "sl": 178,
     "date": "20-11-2026 15:35:35",
     "valueDate": "20-11-2026",
     "desc": "NEFT SBIN126324612751 GANDEPALLI VENKATA SURYANAR",
@@ -2128,8 +2743,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-138",
-    "sl": 138,
+    "id": "tx-179",
+    "sl": 179,
     "date": "19-11-2026 20:53:44",
     "valueDate": "19-11-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 09-NOV-2026",
@@ -2143,8 +2758,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-139",
-    "sl": 139,
+    "id": "tx-180",
+    "sl": 180,
     "date": "19-11-2026 20:52:38",
     "valueDate": "19-11-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 07-NOV-2026",
@@ -2158,8 +2773,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-140",
-    "sl": 140,
+    "id": "tx-181",
+    "sl": 181,
     "date": "19-11-2026 20:52:36",
     "valueDate": "19-11-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 10-NOV-2026",
@@ -2173,8 +2788,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-141",
-    "sl": 141,
+    "id": "tx-182",
+    "sl": 182,
     "date": "19-11-2026 20:41:46",
     "valueDate": "19-11-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 06-NOV-2026",
@@ -2188,8 +2803,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-142",
-    "sl": 142,
+    "id": "tx-183",
+    "sl": 183,
     "date": "19-11-2026 20:17:30",
     "valueDate": "19-11-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 02-NOV-2026",
@@ -2203,8 +2818,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-143",
-    "sl": 143,
+    "id": "tx-184",
+    "sl": 184,
     "date": "19-11-2026 17:07:57",
     "valueDate": "19-11-2026",
     "desc": "NEFT CNRBH00177177428 RASAMSETTY RAMBABU CNRB0013",
@@ -2218,8 +2833,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-144",
-    "sl": 144,
+    "id": "tx-185",
+    "sl": 185,
     "date": "19-11-2026 09:00:43",
     "valueDate": "19-11-2026",
     "desc": "IB:SENT NEFT urdwa solar sys 27860200001641 Others",
@@ -2233,8 +2848,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-145",
-    "sl": 145,
+    "id": "tx-186",
+    "sl": 186,
     "date": "19-11-2026 08:48:00",
     "valueDate": "19-11-2026",
     "desc": "IB:SENT NEFT JAKKULA VENK 50100341570755 HDFC BANK",
@@ -2248,8 +2863,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-146",
-    "sl": 146,
+    "id": "tx-187",
+    "sl": 187,
     "date": "18-11-2026 17:10:18",
     "valueDate": "18-11-2026",
     "desc": "NEFT IOBAN26322608695 AINAVILLI SRINIVASARAO IOBA",
@@ -2263,8 +2878,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-147",
-    "sl": 147,
+    "id": "tx-188",
+    "sl": 188,
     "date": "18-11-2026 17:08:47",
     "valueDate": "18-11-2026",
     "desc": "NEFT IOBAN26322608295 JYOTHI THOTA IOBA0000554",
@@ -2278,8 +2893,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-148",
-    "sl": 148,
+    "id": "tx-189",
+    "sl": 189,
     "date": "18-11-2026 12:32:28",
     "valueDate": "18-11-2026",
     "desc": "IB:SENT NEFT  001910325415 INDIA POST PAYMENT BANK",
@@ -2293,8 +2908,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-149",
-    "sl": 149,
+    "id": "tx-190",
+    "sl": 190,
     "date": "18-11-2026 12:31:35",
     "valueDate": "18-11-2026",
     "desc": "IB:SENT NEFT KENBROOK SOL 50200070942413 HDFC BANK",
@@ -2308,8 +2923,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-150",
-    "sl": 150,
+    "id": "tx-191",
+    "sl": 191,
     "date": "18-11-2026 12:31:08",
     "valueDate": "18-11-2026",
     "desc": "Recd:IMPS/632212930716/DSRSOLAREN/KKBK/X0031/IMPS",
@@ -2323,8 +2938,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-151",
-    "sl": 151,
+    "id": "tx-192",
+    "sl": 192,
     "date": "18-11-2026 12:28:51",
     "valueDate": "18-11-2026",
     "desc": "Recd:IMPS/632212913358/DSR SOLAR /KKBK/X1953/P2A P",
@@ -2338,8 +2953,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-152",
-    "sl": 152,
+    "id": "tx-193",
+    "sl": 193,
     "date": "17-11-2026 21:40:53",
     "valueDate": "17-11-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -2353,8 +2968,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-153",
-    "sl": 153,
+    "id": "tx-194",
+    "sl": 194,
     "date": "17-11-2026 18:13:09",
     "valueDate": "17-11-2026",
     "desc": "SentIMPS632118414228GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -2368,8 +2983,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-154",
-    "sl": 154,
+    "id": "tx-195",
+    "sl": 195,
     "date": "17-11-2026 15:36:36",
     "valueDate": "17-11-2026",
     "desc": "NEFT SBIN326321296047 GOLLAPALLI VEERA  VENKATA S",
@@ -2383,8 +2998,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-155",
-    "sl": 155,
+    "id": "tx-196",
+    "sl": 196,
     "date": "17-11-2026 15:34:52",
     "valueDate": "17-11-2026",
     "desc": "NEFT IOBAN26321548385 MALI JAVAN IOBA0000554",
@@ -2398,8 +3013,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-156",
-    "sl": 156,
+    "id": "tx-197",
+    "sl": 197,
     "date": "17-11-2026 15:34:33",
     "valueDate": "17-11-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -2413,8 +3028,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-157",
-    "sl": 157,
+    "id": "tx-198",
+    "sl": 198,
     "date": "17-11-2026 12:40:42",
     "valueDate": "17-11-2026",
     "desc": "UPI/MANUBOLU  SATIS/632112614437/PaidViaKotakApp",
@@ -2428,8 +3043,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-158",
-    "sl": 158,
+    "id": "tx-199",
+    "sl": 199,
     "date": "17-11-2026 12:05:28",
     "valueDate": "17-11-2026",
     "desc": "NEFT SBIN326321034512 V  SWATHI SBIN0020937",
@@ -2443,8 +3058,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-159",
-    "sl": 159,
+    "id": "tx-200",
+    "sl": 200,
     "date": "15-11-2026 15:58:37",
     "valueDate": "15-11-2026",
     "desc": "UPI/KLM CHANDANAGAR/631915355808/PaidViaKotakApp",
@@ -2458,8 +3073,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-160",
-    "sl": 160,
+    "id": "tx-201",
+    "sl": 201,
     "date": "14-11-2026 18:51:57",
     "valueDate": "14-11-2026",
     "desc": "MB: Sent NEFT/ GORUSUPATI VENKA/ DBS BAN/ 03753",
@@ -2473,8 +3088,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-161",
-    "sl": 161,
+    "id": "tx-202",
+    "sl": 202,
     "date": "14-11-2026 16:46:49",
     "valueDate": "14-11-2026",
     "desc": "IB:SENT TO PRAGATI AGENCIES 7893903444",
@@ -2488,8 +3103,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-162",
-    "sl": 162,
+    "id": "tx-203",
+    "sl": 203,
     "date": "14-11-2026 11:45:04",
     "valueDate": "14-11-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -2503,8 +3118,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-163",
-    "sl": 163,
+    "id": "tx-204",
+    "sl": 204,
     "date": "14-11-2026 11:03:17",
     "valueDate": "14-11-2026",
     "desc": "UPI/Suman Solar En/CNRB/194422995474/Payment from",
@@ -2518,8 +3133,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-164",
-    "sl": 164,
+    "id": "tx-205",
+    "sl": 205,
     "date": "14-11-2026 10:57:12",
     "valueDate": "14-11-2026",
     "desc": "UPI/GORUSUPATI DURG/631810400651/PaidViaKotakApp",
@@ -2533,8 +3148,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-165",
-    "sl": 165,
+    "id": "tx-206",
+    "sl": 206,
     "date": "13-11-2026 17:38:33",
     "valueDate": "13-11-2026",
     "desc": "RTGS UBINR22026111301466325 INWARD RTGS UBIN080",
@@ -2548,8 +3163,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-166",
-    "sl": 166,
+    "id": "tx-207",
+    "sl": 207,
     "date": "13-11-2026 16:07:20",
     "valueDate": "13-11-2026",
     "desc": "UPI/ESHA SONI/631716918623/PaidViaKotakApp",
@@ -2563,8 +3178,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-167",
-    "sl": 167,
+    "id": "tx-208",
+    "sl": 208,
     "date": "13-11-2026 16:01:47",
     "valueDate": "13-11-2026",
     "desc": "REV-UPI/ESHA SONI/631716914796/PaidViaKotakA",
@@ -2578,8 +3193,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-168",
-    "sl": 168,
+    "id": "tx-209",
+    "sl": 209,
     "date": "13-11-2026 16:01:46",
     "valueDate": "13-11-2026",
     "desc": "UPI/ESHA SONI/631716914796/PaidViaKotakApp",
@@ -2593,8 +3208,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-169",
-    "sl": 169,
+    "id": "tx-210",
+    "sl": 210,
     "date": "13-11-2026 16:00:27",
     "valueDate": "13-11-2026",
     "desc": "REV-UPI/ESHA SONI/631716913611/PaidViaKotakA",
@@ -2608,8 +3223,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-170",
-    "sl": 170,
+    "id": "tx-211",
+    "sl": 211,
     "date": "13-11-2026 16:00:26",
     "valueDate": "13-11-2026",
     "desc": "UPI/ESHA SONI/631716913611/PaidViaKotakApp",
@@ -2623,8 +3238,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-171",
-    "sl": 171,
+    "id": "tx-212",
+    "sl": 212,
     "date": "13-11-2026 15:17:22",
     "valueDate": "13-11-2026",
     "desc": "MB: Sent NEFT/ SOLAR SHOPPEE/ CENTRAL/ 52510567",
@@ -2638,8 +3253,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-172",
-    "sl": 172,
+    "id": "tx-213",
+    "sl": 213,
     "date": "13-11-2026 11:10:37",
     "valueDate": "13-11-2026",
     "desc": "MB: Sent NEFT/ Venkat Akula/ UNION B/ 741310000",
@@ -2653,8 +3268,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-173",
-    "sl": 173,
+    "id": "tx-214",
+    "sl": 214,
     "date": "12-11-2026 19:52:15",
     "valueDate": "12-11-2026",
     "desc": "NB:DR PG DREAMPLUG PA 0256439149",
@@ -2668,8 +3283,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-174",
-    "sl": 174,
+    "id": "tx-215",
+    "sl": 215,
     "date": "12-11-2026 19:01:29",
     "valueDate": "12-11-2026",
     "desc": "RTGS UBINR22026111201372115 INWARD RTGS UBIN080",
@@ -2683,8 +3298,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-175",
-    "sl": 175,
+    "id": "tx-216",
+    "sl": 216,
     "date": "12-11-2026 18:15:30",
     "valueDate": "12-11-2026",
     "desc": "RTGS UBINR22026111201368418 INWARD RTGS UBIN080",
@@ -2698,8 +3313,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-176",
-    "sl": 176,
+    "id": "tx-217",
+    "sl": 217,
     "date": "12-11-2026 17:35:02",
     "valueDate": "12-11-2026",
     "desc": "NEFT CNRBH00175845548 SIDDA RAMAKRISHNA CNRB00006",
@@ -2713,8 +3328,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-177",
-    "sl": 177,
+    "id": "tx-218",
+    "sl": 218,
     "date": "12-11-2026 17:05:24",
     "valueDate": "12-11-2026",
     "desc": "NEFT KVBLH00275627289 BAIF INSTITUTE FOR KVBL0001",
@@ -2728,8 +3343,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-178",
-    "sl": 178,
+    "id": "tx-219",
+    "sl": 219,
     "date": "12-11-2026 15:15:00",
     "valueDate": "12-11-2026",
     "desc": "UPI/MUKUNDA JEWELLE/631615100209/PaidViaKotakApp",
@@ -2743,8 +3358,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-179",
-    "sl": 179,
+    "id": "tx-220",
+    "sl": 220,
     "date": "12-11-2026 14:30:27",
     "valueDate": "12-11-2026",
     "desc": "SentIMPS631614158778Jyothsna/HDFCX6212/KKBKTrans",
@@ -2758,8 +3373,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-180",
-    "sl": 180,
+    "id": "tx-221",
+    "sl": 221,
     "date": "12-11-2026 14:27:29",
     "valueDate": "12-11-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 31-OCT-2026",
@@ -2773,8 +3388,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-181",
-    "sl": 181,
+    "id": "tx-222",
+    "sl": 222,
     "date": "12-11-2026 12:06:21",
     "valueDate": "12-11-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -2788,8 +3403,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-182",
-    "sl": 182,
+    "id": "tx-223",
+    "sl": 223,
     "date": "11-11-2026 19:52:59",
     "valueDate": "11-11-2026",
     "desc": "SentIMPS631519846512CHAPALA NA/SBINX9956/IB IMPS S",
@@ -2803,8 +3418,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-183",
-    "sl": 183,
+    "id": "tx-224",
+    "sl": 224,
     "date": "11-11-2026 17:53:10",
     "valueDate": "11-11-2026",
     "desc": "SentIMPS631517791197GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -2818,8 +3433,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-184",
-    "sl": 184,
+    "id": "tx-225",
+    "sl": 225,
     "date": "11-11-2026 17:05:41",
     "valueDate": "11-11-2026",
     "desc": "NEFT CNRBH00175621367 GEDDAM POLABABU CNRB0013254",
@@ -2833,8 +3448,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-185",
-    "sl": 185,
+    "id": "tx-226",
+    "sl": 226,
     "date": "11-11-2026 14:05:45",
     "valueDate": "11-11-2026",
     "desc": "NEFT IOBAN26315351546 VANUM  RAMBABU IOBA0002140",
@@ -2848,8 +3463,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-186",
-    "sl": 186,
+    "id": "tx-227",
+    "sl": 227,
     "date": "11-11-2026 12:35:06",
     "valueDate": "11-11-2026",
     "desc": "NEFT CNRBH00175571997 M SAVITHA CNRB0005935",
@@ -2863,8 +3478,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-187",
-    "sl": 187,
+    "id": "tx-228",
+    "sl": 228,
     "date": "11-11-2026 11:02:40",
     "valueDate": "11-11-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -2878,8 +3493,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-188",
-    "sl": 188,
+    "id": "tx-229",
+    "sl": 229,
     "date": "11-11-2026 07:14:17",
     "valueDate": "11-11-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -2893,8 +3508,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-189",
-    "sl": 189,
+    "id": "tx-230",
+    "sl": 230,
     "date": "10-11-2026 15:33:56",
     "valueDate": "10-11-2026",
     "desc": "SentIMPS631415248045GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -2908,8 +3523,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-190",
-    "sl": 190,
+    "id": "tx-231",
+    "sl": 231,
     "date": "10-11-2026 15:02:22",
     "valueDate": "10-11-2026",
     "desc": "Recd:IMPS/631415456014/DSRSOLAREN/KKBK/X0031/IMPS",
@@ -2923,8 +3538,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-191",
-    "sl": 191,
+    "id": "tx-232",
+    "sl": 232,
     "date": "10-11-2026 14:22:54",
     "valueDate": "10-11-2026",
     "desc": "IB:SENT NEFT VajraSimha 19050510001165 UCO BANK",
@@ -2938,8 +3553,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-192",
-    "sl": 192,
+    "id": "tx-233",
+    "sl": 233,
     "date": "10-11-2026 14:04:12",
     "valueDate": "10-11-2026",
     "desc": "NEFT SBIN326314404678 KANAKA NAGESWARARAO  MOGANT",
@@ -2953,8 +3568,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-193",
-    "sl": 193,
+    "id": "tx-234",
+    "sl": 234,
     "date": "10-11-2026 13:40:24",
     "valueDate": "10-11-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -2968,8 +3583,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-194",
-    "sl": 194,
+    "id": "tx-235",
+    "sl": 235,
     "date": "10-11-2026 12:37:37",
     "valueDate": "10-11-2026",
     "desc": "MB: Sent NEFT/ Pantham Venkatar/ STATE B/ 30743",
@@ -2983,8 +3598,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-195",
-    "sl": 195,
+    "id": "tx-236",
+    "sl": 236,
     "date": "10-11-2026 12:29:35",
     "valueDate": "10-11-2026",
     "desc": "IB:SENT NEFT Festa S 923030044712445 AXIS BANK LTD",
@@ -2998,8 +3613,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-196",
-    "sl": 196,
+    "id": "tx-237",
+    "sl": 237,
     "date": "10-11-2026 10:18:42",
     "valueDate": "10-11-2026",
     "desc": "IB:SENT NEFT Festa S 923030044712445 AXIS BANK LTD",
@@ -3013,8 +3628,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-197",
-    "sl": 197,
+    "id": "tx-238",
+    "sl": 238,
     "date": "09-11-2026 19:38:06",
     "valueDate": "09-11-2026",
     "desc": "NEFT 003083534726 INWARD RTGS UBIN0801445",
@@ -3028,8 +3643,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-198",
-    "sl": 198,
+    "id": "tx-239",
+    "sl": 239,
     "date": "09-11-2026 19:13:31",
     "valueDate": "09-11-2026",
     "desc": "RTGS UBINR22026110901148126 INWARD RTGS UBIN080",
@@ -3043,8 +3658,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-199",
-    "sl": 199,
+    "id": "tx-240",
+    "sl": 240,
     "date": "09-11-2026 18:51:32",
     "valueDate": "09-11-2026",
     "desc": "RTGS UBINR22026110901148045 INWARD RTGS UBIN080",
@@ -3058,8 +3673,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-200",
-    "sl": 200,
+    "id": "tx-241",
+    "sl": 241,
     "date": "09-11-2026 17:40:46",
     "valueDate": "09-11-2026",
     "desc": "SentIMPS631317868841GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -3073,8 +3688,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-201",
-    "sl": 201,
+    "id": "tx-242",
+    "sl": 242,
     "date": "09-11-2026 14:36:18",
     "valueDate": "09-11-2026",
     "desc": "NEFT UBINE26313161286 KARRI RAJU UBIN0CG7197",
@@ -3088,8 +3703,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-202",
-    "sl": 202,
+    "id": "tx-243",
+    "sl": 243,
     "date": "09-11-2026 14:25:24",
     "valueDate": "09-11-2026",
     "desc": "SentIMPS631314758801GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -3103,8 +3718,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-203",
-    "sl": 203,
+    "id": "tx-244",
+    "sl": 244,
     "date": "09-11-2026 10:05:22",
     "valueDate": "09-11-2026",
     "desc": "IB:SENT NEFT ABHIN 631551000054 ICICI BANK LIMITED",
@@ -3118,8 +3733,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-204",
-    "sl": 204,
+    "id": "tx-245",
+    "sl": 245,
     "date": "07-11-2026 19:03:10",
     "valueDate": "07-11-2026",
     "desc": "RTGS UBINR22026110701090714 INWARD RTGS UBIN080",
@@ -3133,8 +3748,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-205",
-    "sl": 205,
+    "id": "tx-246",
+    "sl": 246,
     "date": "07-11-2026 18:37:31",
     "valueDate": "07-11-2026",
     "desc": "RTGS UBINR22026110701089803 INWARD RTGS UBIN080",
@@ -3148,8 +3763,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-206",
-    "sl": 206,
+    "id": "tx-247",
+    "sl": 247,
     "date": "07-11-2026 18:20:30",
     "valueDate": "07-11-2026",
     "desc": "MB: Sent NEFT/ Jyothsna/ HDFC BA/ 501002228662",
@@ -3163,8 +3778,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-207",
-    "sl": 207,
+    "id": "tx-248",
+    "sl": 248,
     "date": "07-11-2026 15:42:27",
     "valueDate": "07-11-2026",
     "desc": "MB: Sent NEFT/ GORUSUPATI VENKA/ DBS BAN/ 03753",
@@ -3178,8 +3793,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-208",
-    "sl": 208,
+    "id": "tx-249",
+    "sl": 249,
     "date": "07-11-2026 15:41:40",
     "valueDate": "07-11-2026",
     "desc": "MB: Sent NEFT/ ADAPA SIVA RAMAK/ DBS BAN/ 83750",
@@ -3193,8 +3808,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-209",
-    "sl": 209,
+    "id": "tx-250",
+    "sl": 250,
     "date": "07-11-2026 15:36:58",
     "valueDate": "07-11-2026",
     "desc": "MB: Sent NEFT/ Venkata Ramana C/ STATE B/ 32559",
@@ -3208,8 +3823,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-210",
-    "sl": 210,
+    "id": "tx-251",
+    "sl": 251,
     "date": "07-11-2026 15:36:04",
     "valueDate": "07-11-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -3223,8 +3838,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-211",
-    "sl": 211,
+    "id": "tx-252",
+    "sl": 252,
     "date": "07-11-2026 15:29:32",
     "valueDate": "07-11-2026",
     "desc": "MB: Sent NEFT/ Venkat Akula/ UNION B/ 741310000",
@@ -3238,8 +3853,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-212",
-    "sl": 212,
+    "id": "tx-253",
+    "sl": 253,
     "date": "07-11-2026 15:28:28",
     "valueDate": "07-11-2026",
     "desc": "MB: Sent NEFT/ durga vara prasa/ HDFC BA/ 10421",
@@ -3253,8 +3868,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-213",
-    "sl": 213,
+    "id": "tx-254",
+    "sl": 254,
     "date": "07-11-2026 15:24:40",
     "valueDate": "07-11-2026",
     "desc": "MB: Sent NEFT/ Vijay Kumar Pill/ STATE B/ 39692",
@@ -3268,8 +3883,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-214",
-    "sl": 214,
+    "id": "tx-255",
+    "sl": 255,
     "date": "07-11-2026 15:21:32",
     "valueDate": "07-11-2026",
     "desc": "MB: Sent NEFT/ Velnati Subrahma/ INDIAN / 64878",
@@ -3283,8 +3898,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-215",
-    "sl": 215,
+    "id": "tx-256",
+    "sl": 256,
     "date": "07-11-2026 15:20:48",
     "valueDate": "07-11-2026",
     "desc": "MB: Sent NEFT/ BOLISETTI KAVYA/ SOUTH I/ 012605",
@@ -3298,8 +3913,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-216",
-    "sl": 216,
+    "id": "tx-257",
+    "sl": 257,
     "date": "07-11-2026 15:19:17",
     "valueDate": "07-11-2026",
     "desc": "MB: Sent NEFT/ PERABATTULA DURG/ STATE B/ 42535",
@@ -3313,8 +3928,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-217",
-    "sl": 217,
+    "id": "tx-258",
+    "sl": 258,
     "date": "07-11-2026 15:18:49",
     "valueDate": "07-11-2026",
     "desc": "MB: Sent NEFT/ sweety/ UNION B/ 058210100110",
@@ -3328,8 +3943,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-218",
-    "sl": 218,
+    "id": "tx-259",
+    "sl": 259,
     "date": "07-11-2026 15:18:19",
     "valueDate": "07-11-2026",
     "desc": "MB: Sent NEFT/ ALLU  NAGAL/ CANAR/ 110188679063",
@@ -3343,8 +3958,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-219",
-    "sl": 219,
+    "id": "tx-260",
+    "sl": 260,
     "date": "07-11-2026 15:17:49",
     "valueDate": "07-11-2026",
     "desc": "MB: Sent NEFT/ Gorusupati / STATE/ 42353919418/",
@@ -3358,8 +3973,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-220",
-    "sl": 220,
+    "id": "tx-261",
+    "sl": 261,
     "date": "07-11-2026 15:17:17",
     "valueDate": "07-11-2026",
     "desc": "MB: Sent NEFT/ BANDILA ARU/ STATE/ 62430568686/",
@@ -3373,8 +3988,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-221",
-    "sl": 221,
+    "id": "tx-262",
+    "sl": 262,
     "date": "07-11-2026 15:16:06",
     "valueDate": "07-11-2026",
     "desc": "SentIMPS631115858890GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -3388,8 +4003,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-222",
-    "sl": 222,
+    "id": "tx-263",
+    "sl": 263,
     "date": "06-11-2026 18:42:31",
     "valueDate": "06-11-2026",
     "desc": "NEFT IOBAN26310138839 GANASALA SATTIBABU IOBA0002",
@@ -3403,8 +4018,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-223",
-    "sl": 223,
+    "id": "tx-264",
+    "sl": 264,
     "date": "06-11-2026 18:06:31",
     "valueDate": "06-11-2026",
     "desc": "RTGS UBINR22026110601985575 INWARD RTGS UBIN090",
@@ -3418,8 +4033,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-224",
-    "sl": 224,
+    "id": "tx-265",
+    "sl": 265,
     "date": "06-11-2026 12:16:47",
     "valueDate": "06-11-2026",
     "desc": "SentIMPS631012974105GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -3433,8 +4048,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-225",
-    "sl": 225,
+    "id": "tx-266",
+    "sl": 266,
     "date": "06-11-2026 10:18:55",
     "valueDate": "06-11-2026",
     "desc": "Recd:IMPS/631010376021/DSR SOLAR /KKBK/X1953/P2A P",
@@ -3448,8 +4063,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-226",
-    "sl": 226,
+    "id": "tx-267",
+    "sl": 267,
     "date": "06-11-2026 10:16:15",
     "valueDate": "06-11-2026",
     "desc": "Recd:IMPS/631010546975/DSRSOLAREN/KKBK/X0031/IMPS",
@@ -3463,8 +4078,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-227",
-    "sl": 227,
+    "id": "tx-268",
+    "sl": 268,
     "date": "05-11-2026 16:43:14",
     "valueDate": "05-11-2026",
     "desc": "IB:SENT NEFT Bhasu E 863730150000009 BANK/ecoflash",
@@ -3478,8 +4093,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-228",
-    "sl": 228,
+    "id": "tx-269",
+    "sl": 269,
     "date": "05-11-2026 15:40:40",
     "valueDate": "05-11-2026",
     "desc": "NEFT SBIN226309379953 ECOFLASH SBIN0014376",
@@ -3493,8 +4108,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-229",
-    "sl": 229,
+    "id": "tx-270",
+    "sl": 270,
     "date": "04-11-2026 21:35:32",
     "valueDate": "04-11-2026",
     "desc": "IB:SENT NEFT SRI L 36225745103 STATE BANK OF INDIA",
@@ -3508,8 +4123,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-230",
-    "sl": 230,
+    "id": "tx-271",
+    "sl": 271,
     "date": "04-11-2026 17:39:33",
     "valueDate": "04-11-2026",
     "desc": "NEFT PUNBZ26308959510 REDDY ANAND RAO PUNB0993200",
@@ -3523,8 +4138,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-231",
-    "sl": 231,
+    "id": "tx-272",
+    "sl": 272,
     "date": "03-11-2026 16:40:21",
     "valueDate": "03-11-2026",
     "desc": "NEFT SBIN426307399015 ADAPA  LAKSHMI PRAKASH SBIN",
@@ -3538,8 +4153,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-232",
-    "sl": 232,
+    "id": "tx-273",
+    "sl": 273,
     "date": "02-11-2026 19:07:50",
     "valueDate": "02-11-2026",
     "desc": "NEFT IOBAN26306189219 POKALA RAMACHANDRA RAO IOBA",
@@ -3553,8 +4168,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-233",
-    "sl": 233,
+    "id": "tx-274",
+    "sl": 274,
     "date": "02-11-2026 17:47:29",
     "valueDate": "02-11-2026",
     "desc": "IB:SENT TO PRAGATI AGENCIES 7893903444",
@@ -3568,8 +4183,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-234",
-    "sl": 234,
+    "id": "tx-275",
+    "sl": 275,
     "date": "02-11-2026 14:57:26",
     "valueDate": "02-11-2026",
     "desc": "SentIMPS630614522281GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -3583,8 +4198,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-235",
-    "sl": 235,
+    "id": "tx-276",
+    "sl": 276,
     "date": "02-11-2026 10:37:04",
     "valueDate": "02-11-2026",
     "desc": "NEFT SBIN226306336267 ECO WATTS SOLAR SOLUTIONS S",
@@ -3598,8 +4213,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-236",
-    "sl": 236,
+    "id": "tx-277",
+    "sl": 277,
     "date": "01-11-2026 20:40:11",
     "valueDate": "01-11-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -3613,8 +4228,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-237",
-    "sl": 237,
+    "id": "tx-278",
+    "sl": 278,
     "date": "01-11-2026 14:59:42",
     "valueDate": "01-11-2026",
     "desc": "MB: Sent NEFT/ BANDILA ARUN KUM/ STATE B/ 62430",
@@ -3628,8 +4243,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-238",
-    "sl": 238,
+    "id": "tx-279",
+    "sl": 279,
     "date": "01-11-2026 09:33:40",
     "valueDate": "01-11-2026",
     "desc": "MB: Sent NEFT/ Gorusupati / STATE/ 42353919418/",
@@ -3643,8 +4258,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-239",
-    "sl": 239,
+    "id": "tx-280",
+    "sl": 280,
     "date": "01-11-2026 08:40:36",
     "valueDate": "01-11-2026",
     "desc": "MB: Sent NEFT/ ALLU  NAGAL/ CANAR/ 110188679063",
@@ -3658,8 +4273,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-240",
-    "sl": 240,
+    "id": "tx-281",
+    "sl": 281,
     "date": "01-11-2026 08:39:53",
     "valueDate": "01-11-2026",
     "desc": "MB: Sent NEFT/ sweety/ UNION/ 058210100110/ Sal",
@@ -3673,8 +4288,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-241",
-    "sl": 241,
+    "id": "tx-282",
+    "sl": 282,
     "date": "01-11-2026 08:39:05",
     "valueDate": "01-11-2026",
     "desc": "MB: Sent NEFT/ PERABATTULA/ STATE/ 42535683407/",
@@ -3688,8 +4303,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-242",
-    "sl": 242,
+    "id": "tx-283",
+    "sl": 283,
     "date": "01-11-2026 08:38:14",
     "valueDate": "01-11-2026",
     "desc": "MB: Sent NEFT/ BOLISETTI K/ SOUTH/ 012605300002",
@@ -3703,8 +4318,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-243",
-    "sl": 243,
+    "id": "tx-284",
+    "sl": 284,
     "date": "01-11-2026 08:37:21",
     "valueDate": "01-11-2026",
     "desc": "MB: Sent NEFT/ BOLISETTI K/ SOUTH/ 012605300002",
@@ -3718,8 +4333,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-244",
-    "sl": 244,
+    "id": "tx-285",
+    "sl": 285,
     "date": "01-11-2026 08:36:29",
     "valueDate": "01-11-2026",
     "desc": "MB: Sent NEFT/ Gorusupati / STATE/ 42353919418/",
@@ -3733,8 +4348,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-245",
-    "sl": 245,
+    "id": "tx-286",
+    "sl": 286,
     "date": "01-11-2026 08:26:30",
     "valueDate": "01-11-2026",
     "desc": "MB: Sent NEFT/ Velnati Sub/ INDIA/ 6487862342/",
@@ -3748,8 +4363,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-246",
-    "sl": 246,
+    "id": "tx-287",
+    "sl": 287,
     "date": "01-11-2026 08:25:52",
     "valueDate": "01-11-2026",
     "desc": "MB: Sent NEFT/ Vijay Kumar/ STATE/ 39692485704/",
@@ -3763,8 +4378,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-247",
-    "sl": 247,
+    "id": "tx-288",
+    "sl": 288,
     "date": "01-11-2026 08:25:10",
     "valueDate": "01-11-2026",
     "desc": "MB: Sent NEFT/ durga vara / HDFC / 104210500332",
@@ -3778,8 +4393,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-248",
-    "sl": 248,
+    "id": "tx-289",
+    "sl": 289,
     "date": "01-11-2026 08:23:38",
     "valueDate": "01-11-2026",
     "desc": "MB: Sent NEFT/ Venkat Akul/ UNION/ 741310000005",
@@ -3793,8 +4408,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-249",
-    "sl": 249,
+    "id": "tx-290",
+    "sl": 290,
     "date": "01-11-2026 08:22:56",
     "valueDate": "01-11-2026",
     "desc": "MB: Sent NEFT/ gollakota n/ STATE/ 20243252044/",
@@ -3808,8 +4423,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-250",
-    "sl": 250,
+    "id": "tx-291",
+    "sl": 291,
     "date": "01-11-2026 08:22:14",
     "valueDate": "01-11-2026",
     "desc": "MB: Sent NEFT/ Venkata Ram/ STATE/ 32559677739/",
@@ -3823,8 +4438,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-251",
-    "sl": 251,
+    "id": "tx-292",
+    "sl": 292,
     "date": "31-10-2026 17:21:52",
     "valueDate": "31-10-2026",
     "desc": "IB:SENT NEFT COSMOVI INTE 99937675800893 HDFC BANK",
@@ -3838,8 +4453,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-252",
-    "sl": 252,
+    "id": "tx-293",
+    "sl": 293,
     "date": "31-10-2026 16:38:14",
     "valueDate": "31-10-2026",
     "desc": "NEFT UBINE26304131163 EERNI ACCHIYYAMMA UBIN0CG71",
@@ -3853,8 +4468,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-253",
-    "sl": 253,
+    "id": "tx-294",
+    "sl": 294,
     "date": "31-10-2026 16:02:09",
     "valueDate": "31-10-2026",
     "desc": "IB:SENT NEFT SKYPARC ENER 120031976000 CANARA BANK",
@@ -3868,8 +4483,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-254",
-    "sl": 254,
+    "id": "tx-295",
+    "sl": 295,
     "date": "31-10-2026 15:39:17",
     "valueDate": "31-10-2026",
     "desc": "NEFT UBINE26304130887 PEKETI YATHIMANI UBIN0CG719",
@@ -3883,8 +4498,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-255",
-    "sl": 255,
+    "id": "tx-296",
+    "sl": 296,
     "date": "31-10-2026 15:39:15",
     "valueDate": "31-10-2026",
     "desc": "NEFT SBIN126304037776 GANTA  SRINU SBIN0008264",
@@ -3898,8 +4513,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-256",
-    "sl": 256,
+    "id": "tx-297",
+    "sl": 297,
     "date": "31-10-2026 15:38:41",
     "valueDate": "31-10-2026",
     "desc": "NEFT SBIN126304052513 DUDA PREMA KUMARI SBIN00082",
@@ -3913,8 +4528,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-257",
-    "sl": 257,
+    "id": "tx-298",
+    "sl": 298,
     "date": "31-10-2026 15:38:29",
     "valueDate": "31-10-2026",
     "desc": "NEFT SBIN126304054738 PIRADHI  MANGA SBIN0008264",
@@ -3928,8 +4543,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-258",
-    "sl": 258,
+    "id": "tx-299",
+    "sl": 299,
     "date": "31-10-2026 14:21:08",
     "valueDate": "31-10-2026",
     "desc": "SentIMPS630414522919GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -3943,8 +4558,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-259",
-    "sl": 259,
+    "id": "tx-300",
+    "sl": 300,
     "date": "30-10-2026 17:38:58",
     "valueDate": "30-10-2026",
     "desc": "NEFT UBINE26303126898 CBS CHEQUE PROCEEDS ACCOUNT",
@@ -3958,8 +4573,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-260",
-    "sl": 260,
+    "id": "tx-301",
+    "sl": 301,
     "date": "30-10-2026 17:13:36",
     "valueDate": "30-10-2026",
     "desc": "NEFT UBINE26303126848 ANKAM SIVA NARAYANA UBIN0CG",
@@ -3973,8 +4588,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-261",
-    "sl": 261,
+    "id": "tx-302",
+    "sl": 302,
     "date": "30-10-2026 15:07:20",
     "valueDate": "30-10-2026",
     "desc": "IB:SENT NEFT Festa S 923030044712445 AXIS BANK LTD",
@@ -3988,8 +4603,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-262",
-    "sl": 262,
+    "id": "tx-303",
+    "sl": 303,
     "date": "30-10-2026 13:53:57",
     "valueDate": "30-10-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -4003,8 +4618,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-263",
-    "sl": 263,
+    "id": "tx-304",
+    "sl": 304,
     "date": "30-10-2026 11:06:05",
     "valueDate": "30-10-2026",
     "desc": "NEFT UBINE26303123037 GANASALA  VARALAXMI UBIN0CG",
@@ -4018,8 +4633,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-264",
-    "sl": 264,
+    "id": "tx-305",
+    "sl": 305,
     "date": "30-10-2026 09:34:43",
     "valueDate": "30-10-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -4033,8 +4648,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-265",
-    "sl": 265,
+    "id": "tx-306",
+    "sl": 306,
     "date": "29-10-2026 23:49:50",
     "valueDate": "29-10-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 20-OCT-2026",
@@ -4048,8 +4663,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-266",
-    "sl": 266,
+    "id": "tx-307",
+    "sl": 307,
     "date": "29-10-2026 20:24:12",
     "valueDate": "29-10-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -4063,8 +4678,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-267",
-    "sl": 267,
+    "id": "tx-308",
+    "sl": 308,
     "date": "28-10-2026 17:07:40",
     "valueDate": "28-10-2026",
     "desc": "NEFT SBIN526301628615 SRINIVASA RAO  BANDARU SBIN",
@@ -4078,8 +4693,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-268",
-    "sl": 268,
+    "id": "tx-309",
+    "sl": 309,
     "date": "28-10-2026 13:25:01",
     "valueDate": "28-10-2026",
     "desc": "RTGS UBINR22026102801003591 INWARD RTGS UBIN080",
@@ -4093,8 +4708,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-269",
-    "sl": 269,
+    "id": "tx-310",
+    "sl": 310,
     "date": "28-10-2026 12:01:51",
     "valueDate": "28-10-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 19-OCT-2026",
@@ -4108,8 +4723,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-270",
-    "sl": 270,
+    "id": "tx-311",
+    "sl": 311,
     "date": "28-10-2026 11:48:28",
     "valueDate": "28-10-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 16-OCT-2026",
@@ -4123,8 +4738,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-271",
-    "sl": 271,
+    "id": "tx-312",
+    "sl": 312,
     "date": "28-10-2026 10:45:16",
     "valueDate": "28-10-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 05-OCT-2026",
@@ -4138,8 +4753,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-272",
-    "sl": 272,
+    "id": "tx-313",
+    "sl": 313,
     "date": "27-10-2026 13:38:13",
     "valueDate": "27-10-2026",
     "desc": "IB:SENT NEFT urdwa solar sys 27860200001641 Others",
@@ -4153,8 +4768,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-273",
-    "sl": 273,
+    "id": "tx-314",
+    "sl": 314,
     "date": "26-10-2026 16:37:33",
     "valueDate": "26-10-2026",
     "desc": "NEFT SBIN326299559313 RAMBABU  OSIPILLI SBIN00613",
@@ -4168,8 +4783,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-274",
-    "sl": 274,
+    "id": "tx-315",
+    "sl": 315,
     "date": "23-10-2026 19:36:44",
     "valueDate": "23-10-2026",
     "desc": "NEFT SBIN226296236714 ELUGANTI  LAKSHMI GANESH SB",
@@ -4183,8 +4798,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-275",
-    "sl": 275,
+    "id": "tx-316",
+    "sl": 316,
     "date": "22-10-2026 10:56:16",
     "valueDate": "22-10-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -4198,8 +4813,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-276",
-    "sl": 276,
+    "id": "tx-317",
+    "sl": 317,
     "date": "21-10-2026 20:07:03",
     "valueDate": "21-10-2026",
     "desc": "NEFT SBIN526294485874 KARRI  VEERA VENKATA SRINIV",
@@ -4213,8 +4828,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-277",
-    "sl": 277,
+    "id": "tx-318",
+    "sl": 318,
     "date": "21-10-2026 12:36:17",
     "valueDate": "21-10-2026",
     "desc": "IB:SENT NEFT COSMOVI INTE 99937675800893 HDFC BANK",
@@ -4228,8 +4843,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-278",
-    "sl": 278,
+    "id": "tx-319",
+    "sl": 319,
     "date": "21-10-2026 11:35:26",
     "valueDate": "21-10-2026",
     "desc": "Recd:IMPS/629411883807/DURGA VARA/KKBK/X3304/IMPS",
@@ -4243,8 +4858,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-279",
-    "sl": 279,
+    "id": "tx-320",
+    "sl": 320,
     "date": "20-10-2026 20:41:11",
     "valueDate": "20-10-2026",
     "desc": "SentIMPS629320341931Jyothsna/HDFCX6212/IB IMPS S",
@@ -4258,8 +4873,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-280",
-    "sl": 280,
+    "id": "tx-321",
+    "sl": 321,
     "date": "20-10-2026 16:18:36",
     "valueDate": "20-10-2026",
     "desc": "SentIMPS629316250202Jyothsna/HDFCX6212/KKBKTrans",
@@ -4273,8 +4888,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-281",
-    "sl": 281,
+    "id": "tx-322",
+    "sl": 322,
     "date": "20-10-2026 16:17:36",
     "valueDate": "20-10-2026",
     "desc": "SentIMPS629316249847Jyothsna/HDFCX6212/KKBKTrans",
@@ -4288,8 +4903,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-282",
-    "sl": 282,
+    "id": "tx-323",
+    "sl": 323,
     "date": "19-10-2026 22:44:04",
     "valueDate": "19-10-2026",
     "desc": "SentIMPS629222024563Jyothsna/HDFCX6212/KKBKTrans",
@@ -4303,8 +4918,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-283",
-    "sl": 283,
+    "id": "tx-324",
+    "sl": 324,
     "date": "19-10-2026 22:37:33",
     "valueDate": "19-10-2026",
     "desc": "SentIMPS629222023154durga vara/ICICX3304/KKBKTrans",
@@ -4318,8 +4933,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-284",
-    "sl": 284,
+    "id": "tx-325",
+    "sl": 325,
     "date": "19-10-2026 22:23:51",
     "valueDate": "19-10-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -4333,8 +4948,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-285",
-    "sl": 285,
+    "id": "tx-326",
+    "sl": 326,
     "date": "19-10-2026 22:20:02",
     "valueDate": "19-10-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -4348,8 +4963,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-286",
-    "sl": 286,
+    "id": "tx-327",
+    "sl": 327,
     "date": "19-10-2026 22:16:29",
     "valueDate": "19-10-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -4363,8 +4978,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-287",
-    "sl": 287,
+    "id": "tx-328",
+    "sl": 328,
     "date": "19-10-2026 22:12:00",
     "valueDate": "19-10-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -4378,8 +4993,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-288",
-    "sl": 288,
+    "id": "tx-329",
+    "sl": 329,
     "date": "19-10-2026 22:07:31",
     "valueDate": "19-10-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -4393,8 +5008,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-289",
-    "sl": 289,
+    "id": "tx-330",
+    "sl": 330,
     "date": "19-10-2026 22:04:42",
     "valueDate": "19-10-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -4408,8 +5023,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-290",
-    "sl": 290,
+    "id": "tx-331",
+    "sl": 331,
     "date": "19-10-2026 22:01:25",
     "valueDate": "19-10-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -4423,8 +5038,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-291",
-    "sl": 291,
+    "id": "tx-332",
+    "sl": 332,
     "date": "19-10-2026 21:54:42",
     "valueDate": "19-10-2026",
     "desc": "PCD/5389/WWW AMAZON IN/1243054000191026/21:54",
@@ -4438,8 +5053,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-292",
-    "sl": 292,
+    "id": "tx-333",
+    "sl": 333,
     "date": "19-10-2026 20:06:49",
     "valueDate": "19-10-2026",
     "desc": "NEFT IOBAN26292269877 AINAVILLI SRINIVASARAO IOBA",
@@ -4453,8 +5068,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-293",
-    "sl": 293,
+    "id": "tx-334",
+    "sl": 334,
     "date": "19-10-2026 18:45:23",
     "valueDate": "19-10-2026",
     "desc": "MB: Sent NEFT/ SKY ENERGY / STATE/ 44603897746/",
@@ -4468,8 +5083,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-294",
-    "sl": 294,
+    "id": "tx-335",
+    "sl": 335,
     "date": "19-10-2026 13:39:02",
     "valueDate": "19-10-2026",
     "desc": "NEFT SBIN326292890064 ADAPA  LAKSHMI PRAKASH SBIN",
@@ -4483,8 +5098,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-295",
-    "sl": 295,
+    "id": "tx-336",
+    "sl": 336,
     "date": "19-10-2026 12:03:55",
     "valueDate": "19-10-2026",
     "desc": "Recd:IMPS/629212746655/DSRSOLAREN/KKBK/X0031/IMPS",
@@ -4498,8 +5113,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-296",
-    "sl": 296,
+    "id": "tx-337",
+    "sl": 337,
     "date": "19-10-2026 12:01:10",
     "valueDate": "19-10-2026",
     "desc": "Recd:IMPS/629212510962/DSR SOLAR /KKBK/X1953/P2A P",
@@ -4513,8 +5128,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-297",
-    "sl": 297,
+    "id": "tx-338",
+    "sl": 338,
     "date": "19-10-2026 06:42:26",
     "valueDate": "19-10-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -4528,8 +5143,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-298",
-    "sl": 298,
+    "id": "tx-339",
+    "sl": 339,
     "date": "17-10-2026 17:13:01",
     "valueDate": "17-10-2026",
     "desc": "NEFT AXISCN1504608934 SUFIN LIMITED UTIB0000004",
@@ -4543,8 +5158,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-299",
-    "sl": 299,
+    "id": "tx-340",
+    "sl": 340,
     "date": "17-10-2026 16:36:43",
     "valueDate": "17-10-2026",
     "desc": "Recd:IMPS/629008754206/API Bankin/KKBK/X1444/Payou",
@@ -4558,8 +5173,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-300",
-    "sl": 300,
+    "id": "tx-341",
+    "sl": 341,
     "date": "16-10-2026 15:36:19",
     "valueDate": "16-10-2026",
     "desc": "NEFT CBINH26289218670 TERM LOAN DISBURSAL ACCOUNT",
@@ -4573,8 +5188,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-301",
-    "sl": 301,
+    "id": "tx-342",
+    "sl": 342,
     "date": "16-10-2026 15:11:01",
     "valueDate": "16-10-2026",
     "desc": "RTGS UBINR22026101601098776 INWARD RTGS UBIN080",
@@ -4588,8 +5203,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-302",
-    "sl": 302,
+    "id": "tx-343",
+    "sl": 343,
     "date": "16-10-2026 14:46:53",
     "valueDate": "16-10-2026",
     "desc": "RTGS UBINR22026101601099005 INWARD RTGS UBIN080",
@@ -4603,8 +5218,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-303",
-    "sl": 303,
+    "id": "tx-344",
+    "sl": 344,
     "date": "16-10-2026 12:44:28",
     "valueDate": "16-10-2026",
     "desc": "MB: Sent NEFT/ Venkat Akula/ UNION B/ 741310000",
@@ -4618,8 +5233,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-304",
-    "sl": 304,
+    "id": "tx-345",
+    "sl": 345,
     "date": "16-10-2026 12:41:39",
     "valueDate": "16-10-2026",
     "desc": "SentIMPS628912264479GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -4633,8 +5248,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-305",
-    "sl": 305,
+    "id": "tx-346",
+    "sl": 346,
     "date": "16-10-2026 12:37:41",
     "valueDate": "16-10-2026",
     "desc": "NEFT CNRBH00168827307 VELNATI CHAKRARAO CNRB00006",
@@ -4648,8 +5263,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-306",
-    "sl": 306,
+    "id": "tx-347",
+    "sl": 347,
     "date": "16-10-2026 12:37:16",
     "valueDate": "16-10-2026",
     "desc": "NEFT CNRBH00168826619 NELLIPUDI SRINU CNRB0000623",
@@ -4663,8 +5278,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-307",
-    "sl": 307,
+    "id": "tx-348",
+    "sl": 348,
     "date": "16-10-2026 11:59:23",
     "valueDate": "16-10-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -4678,8 +5293,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-308",
-    "sl": 308,
+    "id": "tx-349",
+    "sl": 349,
     "date": "15-10-2026 21:40:34",
     "valueDate": "15-10-2026",
     "desc": "IB:SENT NEFT CHINT 39373966662 STATE BANK OF INDIA",
@@ -4693,8 +5308,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-309",
-    "sl": 309,
+    "id": "tx-350",
+    "sl": 350,
     "date": "15-10-2026 17:10:50",
     "valueDate": "15-10-2026",
     "desc": "NEFT 003034530685 INWARD RTGS UBIN0801194",
@@ -4708,8 +5323,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-310",
-    "sl": 310,
+    "id": "tx-351",
+    "sl": 351,
     "date": "15-10-2026 14:05:58",
     "valueDate": "15-10-2026",
     "desc": "NEFT UBINE26288064329 ANKAM BABJI UBIN0CG7197",
@@ -4723,8 +5338,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-311",
-    "sl": 311,
+    "id": "tx-352",
+    "sl": 352,
     "date": "15-10-2026 14:04:36",
     "valueDate": "15-10-2026",
     "desc": "NEFT SBIN526288345168 ECOFLASH SBIN0014376",
@@ -4738,8 +5353,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-312",
-    "sl": 312,
+    "id": "tx-353",
+    "sl": 353,
     "date": "15-10-2026 13:56:01",
     "valueDate": "15-10-2026",
     "desc": "IB:SENT NEFT MOHAM 33065843282 STATE BANK OF INDIA",
@@ -4753,8 +5368,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-313",
-    "sl": 313,
+    "id": "tx-354",
+    "sl": 354,
     "date": "15-10-2026 13:23:26",
     "valueDate": "15-10-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 29-SEP-2026",
@@ -4768,8 +5383,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-314",
-    "sl": 314,
+    "id": "tx-355",
+    "sl": 355,
     "date": "15-10-2026 13:13:29",
     "valueDate": "15-10-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 26-SEP-2026",
@@ -4783,8 +5398,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-315",
-    "sl": 315,
+    "id": "tx-356",
+    "sl": 356,
     "date": "15-10-2026 12:37:12",
     "valueDate": "15-10-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -4798,8 +5413,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-316",
-    "sl": 316,
+    "id": "tx-357",
+    "sl": 357,
     "date": "14-10-2026 19:15:55",
     "valueDate": "14-10-2026",
     "desc": "Recd:IMPS/628752266878/LEELA ADIT/KKBK/X6673/panel",
@@ -4813,8 +5428,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-317",
-    "sl": 317,
+    "id": "tx-358",
+    "sl": 358,
     "date": "14-10-2026 18:37:46",
     "valueDate": "14-10-2026",
     "desc": "NEFT SBIN426287694736 VAGDHAN2828 SBIN0011101",
@@ -4828,8 +5443,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-318",
-    "sl": 318,
+    "id": "tx-359",
+    "sl": 359,
     "date": "14-10-2026 16:09:54",
     "valueDate": "14-10-2026",
     "desc": "RTGS UBINR22026101401898932 INWARD RTGS UBIN082",
@@ -4843,8 +5458,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-319",
-    "sl": 319,
+    "id": "tx-360",
+    "sl": 360,
     "date": "14-10-2026 13:01:28",
     "valueDate": "14-10-2026",
     "desc": "RTGS SBINR52026101446142977 VENKATA SIRI SOLAR",
@@ -4858,8 +5473,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-320",
-    "sl": 320,
+    "id": "tx-361",
+    "sl": 361,
     "date": "13-10-2026 18:05:48",
     "valueDate": "13-10-2026",
     "desc": "NEFT IOBAN26286002883 JYOTHI THOTA IOBA0000554",
@@ -4873,8 +5488,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-321",
-    "sl": 321,
+    "id": "tx-362",
+    "sl": 362,
     "date": "13-10-2026 15:57:42",
     "valueDate": "13-10-2026",
     "desc": "IB:SENT NEFT Festa S 923030044712445 AXIS BANK LTD",
@@ -4888,8 +5503,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-322",
-    "sl": 322,
+    "id": "tx-363",
+    "sl": 363,
     "date": "13-10-2026 14:00:54",
     "valueDate": "13-10-2026",
     "desc": "MB: Sent NEFT/ Jyothsna/ HDFC BA/ 501002228662",
@@ -4903,8 +5518,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-323",
-    "sl": 323,
+    "id": "tx-364",
+    "sl": 364,
     "date": "13-10-2026 13:36:26",
     "valueDate": "13-10-2026",
     "desc": "NEFT SBIN326286114965 MAHENDRADA  SRINU SBIN00147",
@@ -4918,8 +5533,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-324",
-    "sl": 324,
+    "id": "tx-365",
+    "sl": 365,
     "date": "12-10-2026 20:16:28",
     "valueDate": "12-10-2026",
     "desc": "UPI/SUNRAY SOLAR G/BARB/592404896167/Payment from",
@@ -4933,8 +5548,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-325",
-    "sl": 325,
+    "id": "tx-366",
+    "sl": 366,
     "date": "12-10-2026 15:37:10",
     "valueDate": "12-10-2026",
     "desc": "NEFT SBIN226285149501 MOHAN  SIMHALA SBIN0015894",
@@ -4948,8 +5563,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-326",
-    "sl": 326,
+    "id": "tx-367",
+    "sl": 367,
     "date": "11-10-2026 19:13:49",
     "valueDate": "11-10-2026",
     "desc": "MB: Sent NEFT/ Venkat Akula/ UNION B/ 741310000",
@@ -4963,8 +5578,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-327",
-    "sl": 327,
+    "id": "tx-368",
+    "sl": 368,
     "date": "11-10-2026 19:12:58",
     "valueDate": "11-10-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -4978,8 +5593,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-328",
-    "sl": 328,
+    "id": "tx-369",
+    "sl": 369,
     "date": "10-10-2026 14:56:43",
     "valueDate": "10-10-2026",
     "desc": "IB:SENT NEFT Pant 30743672317  STATE BANK OF INDIA",
@@ -4993,8 +5608,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-329",
-    "sl": 329,
+    "id": "tx-370",
+    "sl": 370,
     "date": "10-10-2026 13:52:38",
     "valueDate": "10-10-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -5008,8 +5623,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-330",
-    "sl": 330,
+    "id": "tx-371",
+    "sl": 371,
     "date": "09-10-2026 17:12:51",
     "valueDate": "09-10-2026",
     "desc": "NEFT UBINE26282042633 CBS UBIN0CG7078",
@@ -5023,8 +5638,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-331",
-    "sl": 331,
+    "id": "tx-372",
+    "sl": 372,
     "date": "09-10-2026 17:11:20",
     "valueDate": "09-10-2026",
     "desc": "NEFT UBINE26282042836 CBS UBIN0CG7078",
@@ -5038,8 +5653,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-332",
-    "sl": 332,
+    "id": "tx-373",
+    "sl": 373,
     "date": "09-10-2026 10:17:25",
     "valueDate": "09-10-2026",
     "desc": "MB: Sent NEFT/ COSMOVI INTERNAT/ HDFC BA/ 99937",
@@ -5053,8 +5668,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-333",
-    "sl": 333,
+    "id": "tx-374",
+    "sl": 374,
     "date": "08-10-2026 20:52:31",
     "valueDate": "08-10-2026",
     "desc": "IB:SENT NEFT urdwa solar sys 27860200001641 Others",
@@ -5068,8 +5683,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-334",
-    "sl": 334,
+    "id": "tx-375",
+    "sl": 375,
     "date": "08-10-2026 17:37:34",
     "valueDate": "08-10-2026",
     "desc": "NEFT UBINE26281037890 GORAKAPUDI PAVANI UBIN0CG71",
@@ -5083,8 +5698,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-335",
-    "sl": 335,
+    "id": "tx-376",
+    "sl": 376,
     "date": "08-10-2026 12:13:10",
     "valueDate": "08-10-2026",
     "desc": "SentIMPS628112801171GOLLAKOTA /SBINX3728/IB IMPS S",
@@ -5098,8 +5713,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-336",
-    "sl": 336,
+    "id": "tx-377",
+    "sl": 377,
     "date": "08-10-2026 12:08:30",
     "valueDate": "08-10-2026",
     "desc": "SentIMPS628112797165CHINTAPALL/SBINX6662/IB IMPS S",
@@ -5113,8 +5728,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-337",
-    "sl": 337,
+    "id": "tx-378",
+    "sl": 378,
     "date": "08-10-2026 11:47:42",
     "valueDate": "08-10-2026",
     "desc": "IB:SENT NEFT LandTSufin 44550100239185 Others",
@@ -5128,8 +5743,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-338",
-    "sl": 338,
+    "id": "tx-379",
+    "sl": 379,
     "date": "08-10-2026 11:45:01",
     "valueDate": "08-10-2026",
     "desc": "Recd:IMPS/628111732641/DURGA VARA/KKBK/X3304/IMPS",
@@ -5143,8 +5758,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-339",
-    "sl": 339,
+    "id": "tx-380",
+    "sl": 380,
     "date": "08-10-2026 11:41:41",
     "valueDate": "08-10-2026",
     "desc": "Recd:IMPS/628111725620/DURGA VARA/KKBK/X3304/IMPS",
@@ -5158,8 +5773,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-340",
-    "sl": 340,
+    "id": "tx-381",
+    "sl": 381,
     "date": "07-10-2026 10:16:04",
     "valueDate": "07-10-2026",
     "desc": "IB:SENT NEFT Koppana Veera Raghava Rao 80601382147",
@@ -5173,8 +5788,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-341",
-    "sl": 341,
+    "id": "tx-382",
+    "sl": 382,
     "date": "06-10-2026 22:25:12",
     "valueDate": "06-10-2026",
     "desc": "UPI/SUNRAY SOLAR G/BARB/919050264201/Payment from",
@@ -5188,8 +5803,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-342",
-    "sl": 342,
+    "id": "tx-383",
+    "sl": 383,
     "date": "06-10-2026 22:04:14",
     "valueDate": "06-10-2026",
     "desc": "IB:Sent RTGS LandTSufin 44550100239185 AXIS BANK",
@@ -5203,8 +5818,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-343",
-    "sl": 343,
+    "id": "tx-384",
+    "sl": 384,
     "date": "06-10-2026 18:56:31",
     "valueDate": "06-10-2026",
     "desc": "IB:Sent RTGS LandTSufin 44550100239185 Others",
@@ -5218,8 +5833,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-344",
-    "sl": 344,
+    "id": "tx-385",
+    "sl": 385,
     "date": "06-10-2026 18:07:58",
     "valueDate": "06-10-2026",
     "desc": "NEFT UBINE26279027355 SAKHUNALA VENKATA SATYANARA",
@@ -5233,8 +5848,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-345",
-    "sl": 345,
+    "id": "tx-386",
+    "sl": 386,
     "date": "06-10-2026 17:04:59",
     "valueDate": "06-10-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -5248,8 +5863,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-346",
-    "sl": 346,
+    "id": "tx-387",
+    "sl": 387,
     "date": "06-10-2026 16:39:10",
     "valueDate": "06-10-2026",
     "desc": "NEFT CNRBH00166037926 G LOVAKUAMRI CNRB0013262",
@@ -5263,8 +5878,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-347",
-    "sl": 347,
+    "id": "tx-388",
+    "sl": 388,
     "date": "06-10-2026 15:05:26",
     "valueDate": "06-10-2026",
     "desc": "NEFT SBIN126279046516 ECO WATTS SOLAR SOLUTIONS S",
@@ -5278,8 +5893,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-348",
-    "sl": 348,
+    "id": "tx-389",
+    "sl": 389,
     "date": "06-10-2026 11:28:27",
     "valueDate": "06-10-2026",
     "desc": "IB:SENT NEFT Festa S 923030044712445 AXIS BANK LTD",
@@ -5293,8 +5908,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-349",
-    "sl": 349,
+    "id": "tx-390",
+    "sl": 390,
     "date": "06-10-2026 08:31:12",
     "valueDate": "06-10-2026",
     "desc": "IB:Sent RTGS LandTSufin 44550100239185 AXIS BANK",
@@ -5308,8 +5923,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-350",
-    "sl": 350,
+    "id": "tx-391",
+    "sl": 391,
     "date": "05-10-2026 23:38:07",
     "valueDate": "05-10-2026",
     "desc": "SentIMPS627823329860Jyothsna/HDFCX6212/KKBKTrans",
@@ -5323,8 +5938,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-351",
-    "sl": 351,
+    "id": "tx-392",
+    "sl": 392,
     "date": "05-10-2026 23:37:35",
     "valueDate": "05-10-2026",
     "desc": "SentIMPS627823329664LandTSufin/UTIBX9185/IB IMPS S",
@@ -5338,8 +5953,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-352",
-    "sl": 352,
+    "id": "tx-393",
+    "sl": 393,
     "date": "05-10-2026 23:36:56",
     "valueDate": "05-10-2026",
     "desc": "SentIMPS627823329583LandTSufin/UTIBX9185/IB IMPS S",
@@ -5353,8 +5968,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-353",
-    "sl": 353,
+    "id": "tx-394",
+    "sl": 394,
     "date": "05-10-2026 21:49:44",
     "valueDate": "05-10-2026",
     "desc": "IB:Sent RTGS LandTSufin 44550100239185 Others",
@@ -5368,8 +5983,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-354",
-    "sl": 354,
+    "id": "tx-395",
+    "sl": 395,
     "date": "05-10-2026 16:08:04",
     "valueDate": "05-10-2026",
     "desc": "NEFT IDIBH27861020612 KANCHARLA ADILAKSHMI IDIB00",
@@ -5383,8 +5998,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-355",
-    "sl": 355,
+    "id": "tx-396",
+    "sl": 396,
     "date": "05-10-2026 09:18:13",
     "valueDate": "05-10-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -5398,8 +6013,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-356",
-    "sl": 356,
+    "id": "tx-397",
+    "sl": 397,
     "date": "05-10-2026 07:34:18",
     "valueDate": "05-10-2026",
     "desc": "NEFT SBIN426278280073 ECO WATTS SOLAR SOLUTIONS S",
@@ -5413,8 +6028,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-357",
-    "sl": 357,
+    "id": "tx-398",
+    "sl": 398,
     "date": "04-10-2026 10:23:46",
     "valueDate": "04-10-2026",
     "desc": "MB: Sent NEFT/ Gorusupati Durga/ STATE B/ 42353",
@@ -5428,8 +6043,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-358",
-    "sl": 358,
+    "id": "tx-399",
+    "sl": 399,
     "date": "03-10-2026 16:12:12",
     "valueDate": "03-10-2026",
     "desc": "MB: Sent NEFT/ PERABATTULA DURG/ STATE B/ 42535",
@@ -5443,8 +6058,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-359",
-    "sl": 359,
+    "id": "tx-400",
+    "sl": 400,
     "date": "01-10-2026 17:13:46",
     "valueDate": "01-10-2026",
     "desc": "NEFT SBIN126274170740 THATHAJI  NADIKATLA SBIN002",
@@ -5458,8 +6073,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-360",
-    "sl": 360,
+    "id": "tx-401",
+    "sl": 401,
     "date": "01-10-2026 11:34:40",
     "valueDate": "01-10-2026",
     "desc": "MB: Sent NEFT/ Anisetti Ganesh / STATE B/ 44196",
@@ -5473,8 +6088,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-361",
-    "sl": 361,
+    "id": "tx-402",
+    "sl": 402,
     "date": "01-10-2026 11:34:13",
     "valueDate": "01-10-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -5488,8 +6103,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-362",
-    "sl": 362,
+    "id": "tx-403",
+    "sl": 403,
     "date": "01-10-2026 08:07:06",
     "valueDate": "01-10-2026",
     "desc": "NEFT SBIN426274898942 ECO WATTS SOLAR SOLUTIONS S",
@@ -5503,8 +6118,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-363",
-    "sl": 363,
+    "id": "tx-404",
+    "sl": 404,
     "date": "30-09-2026 22:35:56",
     "valueDate": "30-09-2026",
     "desc": "IB:Sent RTGS LandTSufin 44550100239185 Others",
@@ -5518,8 +6133,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-364",
-    "sl": 364,
+    "id": "tx-405",
+    "sl": 405,
     "date": "30-09-2026 22:27:32",
     "valueDate": "30-09-2026",
     "desc": "PG BILL DREAMPLUG PAYTECH SO",
@@ -5533,8 +6148,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-365",
-    "sl": 365,
+    "id": "tx-406",
+    "sl": 406,
     "date": "30-09-2026 21:40:10",
     "valueDate": "30-09-2026",
     "desc": "Recd:IMPS/627321778931/SKY ENERGY/KKBK/X7746/ReqPa",
@@ -5548,8 +6163,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-366",
-    "sl": 366,
+    "id": "tx-407",
+    "sl": 407,
     "date": "30-09-2026 19:05:11",
     "valueDate": "30-09-2026",
     "desc": "RTGS UBINR22026093001764535 INWARD RTGS UBIN080",
@@ -5563,8 +6178,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-367",
-    "sl": 367,
+    "id": "tx-408",
+    "sl": 408,
     "date": "30-09-2026 17:41:04",
     "valueDate": "30-09-2026",
     "desc": "NEFT CNRBH00164531804 VELNATI CHAKRARAO CNRB00006",
@@ -5578,8 +6193,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-368",
-    "sl": 368,
+    "id": "tx-409",
+    "sl": 409,
     "date": "30-09-2026 16:32:51",
     "valueDate": "30-09-2026",
     "desc": "MB: Sent NEFT/ durga vara / HDFC / 104210500332",
@@ -5593,8 +6208,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-369",
-    "sl": 369,
+    "id": "tx-410",
+    "sl": 410,
     "date": "30-09-2026 16:32:08",
     "valueDate": "30-09-2026",
     "desc": "MB: Sent NEFT/ Velnati Subrahma/ INDIAN / 64878",
@@ -5608,8 +6223,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-370",
-    "sl": 370,
+    "id": "tx-411",
+    "sl": 411,
     "date": "30-09-2026 16:31:34",
     "valueDate": "30-09-2026",
     "desc": "MB: Sent NEFT/ Vijay Kumar Pill/ STATE B/ 39692",
@@ -5623,8 +6238,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-371",
-    "sl": 371,
+    "id": "tx-412",
+    "sl": 412,
     "date": "30-09-2026 16:31:00",
     "valueDate": "30-09-2026",
     "desc": "MB: Sent NEFT/ Venkat Akula/ UNION B/ 741310000",
@@ -5638,8 +6253,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-372",
-    "sl": 372,
+    "id": "tx-413",
+    "sl": 413,
     "date": "30-09-2026 16:30:34",
     "valueDate": "30-09-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -5653,8 +6268,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-373",
-    "sl": 373,
+    "id": "tx-414",
+    "sl": 414,
     "date": "30-09-2026 16:29:39",
     "valueDate": "30-09-2026",
     "desc": "MB: Sent NEFT/ Venkata Ramana C/ STATE B/ 32559",
@@ -5668,8 +6283,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-374",
-    "sl": 374,
+    "id": "tx-415",
+    "sl": 415,
     "date": "30-09-2026 16:25:43",
     "valueDate": "30-09-2026",
     "desc": "MB: Sent NEFT/ sweety/ UNION B/ 058210100110",
@@ -5683,8 +6298,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-375",
-    "sl": 375,
+    "id": "tx-416",
+    "sl": 416,
     "date": "30-09-2026 16:25:15",
     "valueDate": "30-09-2026",
     "desc": "MB: Sent NEFT/ PERABATTULA DURG/ STATE B/ 42535",
@@ -5698,8 +6313,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-376",
-    "sl": 376,
+    "id": "tx-417",
+    "sl": 417,
     "date": "30-09-2026 16:24:17",
     "valueDate": "30-09-2026",
     "desc": "MB: Sent NEFT/ BOLISETTI KAVYA/ SOUTH I/ 012605",
@@ -5713,8 +6328,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-377",
-    "sl": 377,
+    "id": "tx-418",
+    "sl": 418,
     "date": "30-09-2026 16:23:29",
     "valueDate": "30-09-2026",
     "desc": "MB: Sent NEFT/ ALLU  NAGALAKSHM/ CANARA / 11018",
@@ -5728,8 +6343,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-378",
-    "sl": 378,
+    "id": "tx-419",
+    "sl": 419,
     "date": "30-09-2026 15:53:10",
     "valueDate": "30-09-2026",
     "desc": "Recd:IMPS/627315751483/DSRSOLAREN/KKBK/X0031/IMPS",
@@ -5743,8 +6358,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-379",
-    "sl": 379,
+    "id": "tx-420",
+    "sl": 420,
     "date": "30-09-2026 14:54:55",
     "valueDate": "30-09-2026",
     "desc": "NEFT SBIN426273036342 VENKATARAO  GANNAVARAPU SBI",
@@ -5758,8 +6373,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-380",
-    "sl": 380,
+    "id": "tx-421",
+    "sl": 421,
     "date": "29-09-2026 18:53:41",
     "valueDate": "29-09-2026",
     "desc": "SentIMPS627218744124GOLLAKOTA /SBINX3728/KKBKTrans",
@@ -5773,8 +6388,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-381",
-    "sl": 381,
+    "id": "tx-422",
+    "sl": 422,
     "date": "29-09-2026 18:53:09",
     "valueDate": "29-09-2026",
     "desc": "RTGS UBINR22026092901662606 INWARD RTGS UBIN080",
@@ -5788,8 +6403,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-382",
-    "sl": 382,
+    "id": "tx-423",
+    "sl": 423,
     "date": "29-09-2026 18:39:32",
     "valueDate": "29-09-2026",
     "desc": "NEFT CNRBH00164312918 NELLIPUDI SRINU CNRB0000623",
@@ -5803,8 +6418,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-383",
-    "sl": 383,
+    "id": "tx-424",
+    "sl": 424,
     "date": "29-09-2026 16:39:53",
     "valueDate": "29-09-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -5818,8 +6433,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-384",
-    "sl": 384,
+    "id": "tx-425",
+    "sl": 425,
     "date": "29-09-2026 14:23:47",
     "valueDate": "29-09-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -5833,8 +6448,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-385",
-    "sl": 385,
+    "id": "tx-426",
+    "sl": 426,
     "date": "28-09-2026 19:44:05",
     "valueDate": "28-09-2026",
     "desc": "NEFT SBIN226271502960 BETHA  VENKATALAKSHMI SBIN0",
@@ -5848,8 +6463,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-386",
-    "sl": 386,
+    "id": "tx-427",
+    "sl": 427,
     "date": "28-09-2026 16:50:59",
     "valueDate": "28-09-2026",
     "desc": "MB: Sent NEFT/ Festa Solar/ AXIS BA/ 9230300447",
@@ -5863,8 +6478,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-387",
-    "sl": 387,
+    "id": "tx-428",
+    "sl": 428,
     "date": "28-09-2026 16:36:13",
     "valueDate": "28-09-2026",
     "desc": "NEFT UBINE26271988073 KATIKIREDDY SUBBARAO UBIN0C",
@@ -5878,8 +6493,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-388",
-    "sl": 388,
+    "id": "tx-429",
+    "sl": 429,
     "date": "28-09-2026 14:41:46",
     "valueDate": "28-09-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -5893,8 +6508,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-389",
-    "sl": 389,
+    "id": "tx-430",
+    "sl": 430,
     "date": "27-09-2026 21:09:31",
     "valueDate": "27-09-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -5908,8 +6523,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-390",
-    "sl": 390,
+    "id": "tx-431",
+    "sl": 431,
     "date": "27-09-2026 13:35:42",
     "valueDate": "27-09-2026",
     "desc": "NEFT CNRBH00163886344 M RAMAVATHI CNRB0001574",
@@ -5923,8 +6538,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-391",
-    "sl": 391,
+    "id": "tx-432",
+    "sl": 432,
     "date": "26-09-2026 16:04:41",
     "valueDate": "26-09-2026",
     "desc": "UPI/MUKUNDA JEWELLE/626916260263/PaidViaKotakApp",
@@ -5938,8 +6553,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-392",
-    "sl": 392,
+    "id": "tx-433",
+    "sl": 433,
     "date": "26-09-2026 16:04:15",
     "valueDate": "26-09-2026",
     "desc": "SentIMPS626916354742Jyothsna/HDFCX6212/KKBKTrans",
@@ -5953,8 +6568,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-393",
-    "sl": 393,
+    "id": "tx-434",
+    "sl": 434,
     "date": "26-09-2026 16:02:51",
     "valueDate": "26-09-2026",
     "desc": "UPI/MUKUNDA JEWELLE/626916259113/PaidViaKotakApp",
@@ -5968,8 +6583,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-394",
-    "sl": 394,
+    "id": "tx-435",
+    "sl": 435,
     "date": "25-09-2026 19:14:07",
     "valueDate": "25-09-2026",
     "desc": "NEFT IOBAN26268275409 RAVULA  GANGA BHAVANI IOBA0",
@@ -5983,8 +6598,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-395",
-    "sl": 395,
+    "id": "tx-436",
+    "sl": 436,
     "date": "25-09-2026 13:08:31",
     "valueDate": "25-09-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -5998,8 +6613,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-396",
-    "sl": 396,
+    "id": "tx-437",
+    "sl": 437,
     "date": "24-09-2026 14:08:55",
     "valueDate": "24-09-2026",
     "desc": "NEFT CNRBH00163252095 P SATYA KUMARI CNRB0005935",
@@ -6013,8 +6628,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-397",
-    "sl": 397,
+    "id": "tx-438",
+    "sl": 438,
     "date": "24-09-2026 11:55:04",
     "valueDate": "24-09-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -6028,8 +6643,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-398",
-    "sl": 398,
+    "id": "tx-439",
+    "sl": 439,
     "date": "23-09-2026 15:37:56",
     "valueDate": "23-09-2026",
     "desc": "NEFT SBIN126266460323 RAMAKURTHI  SANDEEP SBIN000",
@@ -6043,8 +6658,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-399",
-    "sl": 399,
+    "id": "tx-440",
+    "sl": 440,
     "date": "23-09-2026 15:34:10",
     "valueDate": "23-09-2026",
     "desc": "NEFT SBIN126266458848 RAMAKURTHI  SANDEEP SBIN000",
@@ -6058,8 +6673,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-400",
-    "sl": 400,
+    "id": "tx-441",
+    "sl": 441,
     "date": "23-09-2026 14:08:05",
     "valueDate": "23-09-2026",
     "desc": "NEFT UBINE26266964172 DIVILI SURYANARAYANA UBIN0C",
@@ -6073,8 +6688,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-401",
-    "sl": 401,
+    "id": "tx-442",
+    "sl": 442,
     "date": "23-09-2026 13:27:36",
     "valueDate": "23-09-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -6088,8 +6703,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-402",
-    "sl": 402,
+    "id": "tx-443",
+    "sl": 443,
     "date": "22-09-2026 19:39:58",
     "valueDate": "22-09-2026",
     "desc": "NEFT IOBAN26265053030 PULAPA SUVARNA KUMARI PULAP",
@@ -6103,8 +6718,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-403",
-    "sl": 403,
+    "id": "tx-444",
+    "sl": 444,
     "date": "22-09-2026 18:06:54",
     "valueDate": "22-09-2026",
     "desc": "NEFT UBINE26265960924 APGB UBIN0CG7402",
@@ -6118,8 +6733,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-404",
-    "sl": 404,
+    "id": "tx-445",
+    "sl": 445,
     "date": "22-09-2026 13:47:59",
     "valueDate": "22-09-2026",
     "desc": "Recd:IMPS/626513220482/DSR SOLAR /KKBK/X1953/P2A P",
@@ -6133,8 +6748,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-405",
-    "sl": 405,
+    "id": "tx-446",
+    "sl": 446,
     "date": "22-09-2026 12:12:46",
     "valueDate": "22-09-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -6148,8 +6763,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-406",
-    "sl": 406,
+    "id": "tx-447",
+    "sl": 447,
     "date": "21-09-2026 13:54:35",
     "valueDate": "21-09-2026",
     "desc": "MB: Sent NEFT/ VajraSimha/ UCO BAN/ 19050510001",
@@ -6163,8 +6778,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-407",
-    "sl": 407,
+    "id": "tx-448",
+    "sl": 448,
     "date": "21-09-2026 10:32:47",
     "valueDate": "21-09-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -6178,8 +6793,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-408",
-    "sl": 408,
+    "id": "tx-449",
+    "sl": 449,
     "date": "19-09-2026 21:02:42",
     "valueDate": "19-09-2026",
     "desc": "MB: Sent NEFT/ Jyothsna/ HDFC BA/ 501002228662",
@@ -6193,8 +6808,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-409",
-    "sl": 409,
+    "id": "tx-450",
+    "sl": 450,
     "date": "19-09-2026 19:34:19",
     "valueDate": "19-09-2026",
     "desc": "NEFT BKIDP26262676747 KOVVIRI KONDAMMA BKID000868",
@@ -6208,8 +6823,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-410",
-    "sl": 410,
+    "id": "tx-451",
+    "sl": 451,
     "date": "19-09-2026 17:05:26",
     "valueDate": "19-09-2026",
     "desc": "NEFT UBINE26262947967 GOLLAPALLI BULLIYYA ANE SAR",
@@ -6223,8 +6838,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-411",
-    "sl": 411,
+    "id": "tx-452",
+    "sl": 452,
     "date": "18-09-2026 15:05:20",
     "valueDate": "18-09-2026",
     "desc": "NEFT UBINE26261941991 APGB UBIN0CG7402",
@@ -6238,8 +6853,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-412",
-    "sl": 412,
+    "id": "tx-453",
+    "sl": 453,
     "date": "18-09-2026 14:17:50",
     "valueDate": "18-09-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -6253,8 +6868,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-413",
-    "sl": 413,
+    "id": "tx-454",
+    "sl": 454,
     "date": "18-09-2026 13:07:53",
     "valueDate": "18-09-2026",
     "desc": "NEFT IDIBH26158952232 PEERNEEDI RAJU IDIB000C150",
@@ -6268,8 +6883,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-414",
-    "sl": 414,
+    "id": "tx-455",
+    "sl": 455,
     "date": "17-09-2026 19:01:44",
     "valueDate": "17-09-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -6283,8 +6898,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-415",
-    "sl": 415,
+    "id": "tx-456",
+    "sl": 456,
     "date": "17-09-2026 18:57:22",
     "valueDate": "17-09-2026",
     "desc": "RTGS UBINR22026091701665231 INWARD RTGS UBIN080",
@@ -6298,8 +6913,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-416",
-    "sl": 416,
+    "id": "tx-457",
+    "sl": 457,
     "date": "17-09-2026 18:39:52",
     "valueDate": "17-09-2026",
     "desc": "RTGS UBINR22026091701662986 INWARD RTGS UBIN080",
@@ -6313,8 +6928,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-417",
-    "sl": 417,
+    "id": "tx-458",
+    "sl": 458,
     "date": "17-09-2026 13:41:53",
     "valueDate": "17-09-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -6328,8 +6943,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-418",
-    "sl": 418,
+    "id": "tx-459",
+    "sl": 459,
     "date": "16-09-2026 21:12:26",
     "valueDate": "16-09-2026",
     "desc": "MB: Sent NEFT/ MERUGU THABITHA/ BANK OF/ 868211",
@@ -6343,8 +6958,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-419",
-    "sl": 419,
+    "id": "tx-460",
+    "sl": 460,
     "date": "15-09-2026 17:02:58",
     "valueDate": "15-09-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 28-AUG-2026",
@@ -6358,8 +6973,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-420",
-    "sl": 420,
+    "id": "tx-461",
+    "sl": 461,
     "date": "14-09-2026 21:05:34",
     "valueDate": "14-09-2026",
     "desc": "UPI/MAHESH UMMIDI/HDFC/511700114568/Payment from",
@@ -6373,8 +6988,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-421",
-    "sl": 421,
+    "id": "tx-462",
+    "sl": 462,
     "date": "14-09-2026 05:04:02",
     "valueDate": "14-09-2026",
     "desc": "IB:Sent NEFT KKBKH26257671687/NAGABOYINA VEERABA",
@@ -6388,8 +7003,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-422",
-    "sl": 422,
+    "id": "tx-463",
+    "sl": 463,
     "date": "13-09-2026 19:43:07",
     "valueDate": "13-09-2026",
     "desc": "IB:SENT NEFT Sri Vaaraa 04361020000/for sarath gar",
@@ -6403,8 +7018,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-423",
-    "sl": 423,
+    "id": "tx-464",
+    "sl": 464,
     "date": "12-09-2026 13:20:25",
     "valueDate": "12-09-2026",
     "desc": "MB: Sent NEFT/ Festa Solar/ AXIS BA/ 9230300447",
@@ -6418,8 +7033,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-424",
-    "sl": 424,
+    "id": "tx-465",
+    "sl": 465,
     "date": "11-09-2026 14:58:13",
     "valueDate": "11-09-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -6433,8 +7048,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-425",
-    "sl": 425,
+    "id": "tx-466",
+    "sl": 466,
     "date": "11-09-2026 12:12:18",
     "valueDate": "11-09-2026",
     "desc": "IB:SENT NEFT Festa S 923030044712445 AXIS BANK LTD",
@@ -6448,8 +7063,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-426",
-    "sl": 426,
+    "id": "tx-467",
+    "sl": 467,
     "date": "11-09-2026 11:53:10",
     "valueDate": "11-09-2026",
     "desc": "IB:SENT NEFT Gorus 42353919418 STATE BANK OF INDIA",
@@ -6463,8 +7078,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-427",
-    "sl": 427,
+    "id": "tx-468",
+    "sl": 468,
     "date": "10-09-2026 20:54:48",
     "valueDate": "10-09-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -6478,8 +7093,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-428",
-    "sl": 428,
+    "id": "tx-469",
+    "sl": 469,
     "date": "10-09-2026 15:39:36",
     "valueDate": "10-09-2026",
     "desc": "UPI/DIVISHA ENTERP/IDFB/670759198717/Payment from",
@@ -6493,8 +7108,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-429",
-    "sl": 429,
+    "id": "tx-470",
+    "sl": 470,
     "date": "10-09-2026 14:24:50",
     "valueDate": "10-09-2026",
     "desc": "MB: Sent NEFT/ GOLLAKOTA VEERAM/ STATE B/ 37149",
@@ -6508,8 +7123,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-430",
-    "sl": 430,
+    "id": "tx-471",
+    "sl": 471,
     "date": "10-09-2026 11:25:08",
     "valueDate": "10-09-2026",
     "desc": "MB: Sent NEFT/ urdwa solar syst/ BANK OF/ 27860",
@@ -6523,8 +7138,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-431",
-    "sl": 431,
+    "id": "tx-472",
+    "sl": 472,
     "date": "10-09-2026 11:06:59",
     "valueDate": "10-09-2026",
     "desc": "NEFT SBIN426253768715 PSK SOLAR ENERGY LLP SBIN00",
@@ -6538,8 +7153,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-432",
-    "sl": 432,
+    "id": "tx-473",
+    "sl": 473,
     "date": "09-09-2026 22:42:28",
     "valueDate": "09-09-2026",
     "desc": "MB: Sent NEFT/ Pantham Ven/ STATE/ 30743672317/",
@@ -6553,8 +7168,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-433",
-    "sl": 433,
+    "id": "tx-474",
+    "sl": 474,
     "date": "09-09-2026 22:41:01",
     "valueDate": "09-09-2026",
     "desc": "MB: Sent NEFT/ CHINTAPALLI SUND/ STATE B/ 39373",
@@ -6568,8 +7183,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-434",
-    "sl": 434,
+    "id": "tx-475",
+    "sl": 475,
     "date": "09-09-2026 16:38:36",
     "valueDate": "09-09-2026",
     "desc": "NEFT UBINE26252909318 KUMMARI GANGA ESWARUDU UBIN",
@@ -6583,8 +7198,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-435",
-    "sl": 435,
+    "id": "tx-476",
+    "sl": 476,
     "date": "09-09-2026 14:08:27",
     "valueDate": "09-09-2026",
     "desc": "NEFT SBIN326252856062 DASAM  VANI SBIN0012990",
@@ -6598,8 +7213,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-436",
-    "sl": 436,
+    "id": "tx-477",
+    "sl": 477,
     "date": "09-09-2026 12:15:00",
     "valueDate": "09-09-2026",
     "desc": "MB: Sent NEFT/ Venkat Akul/ UNION/ 741310000005",
@@ -6613,8 +7228,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-437",
-    "sl": 437,
+    "id": "tx-478",
+    "sl": 478,
     "date": "08-09-2026 18:39:44",
     "valueDate": "08-09-2026",
     "desc": "NEFT SBIN326251253123 UPPULURI  SRINIVAS SBIN0002",
@@ -6628,8 +7243,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-438",
-    "sl": 438,
+    "id": "tx-479",
+    "sl": 479,
     "date": "08-09-2026 18:09:37",
     "valueDate": "08-09-2026",
     "desc": "NEFT SBIN326251242303 GANDEPALLI VENKATA SURYANAR",
@@ -6643,8 +7258,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-439",
-    "sl": 439,
+    "id": "tx-480",
+    "sl": 480,
     "date": "08-09-2026 16:33:50",
     "valueDate": "08-09-2026",
     "desc": "MB: Sent NEFT/ Gollakota Varala/ STATE B/ 41087",
@@ -6658,8 +7273,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-440",
-    "sl": 440,
+    "id": "tx-481",
+    "sl": 481,
     "date": "08-09-2026 15:06:22",
     "valueDate": "08-09-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -6673,8 +7288,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-441",
-    "sl": 441,
+    "id": "tx-482",
+    "sl": 482,
     "date": "07-09-2026 18:54:16",
     "valueDate": "07-09-2026",
     "desc": "RTGS UBINR22026090701868289 INWARD RTGS UBIN080",
@@ -6688,8 +7303,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-442",
-    "sl": 442,
+    "id": "tx-483",
+    "sl": 483,
     "date": "07-09-2026 15:59:25",
     "valueDate": "07-09-2026",
     "desc": "UPI/ESHA SONI/625015153521/PaidViaKotakApp",
@@ -6703,8 +7318,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-443",
-    "sl": 443,
+    "id": "tx-484",
+    "sl": 484,
     "date": "07-09-2026 14:06:17",
     "valueDate": "07-09-2026",
     "desc": "NEFT IDIBH25057407596 PEERNEEDI RAJU IDIB000C150",
@@ -6718,8 +7333,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-444",
-    "sl": 444,
+    "id": "tx-485",
+    "sl": 485,
     "date": "07-09-2026 10:54:29",
     "valueDate": "07-09-2026",
     "desc": "MB: Sent NEFT/ ManoharNaidu/ UNION B/ 600010000",
@@ -6733,8 +7348,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-445",
-    "sl": 445,
+    "id": "tx-486",
+    "sl": 486,
     "date": "07-09-2026 10:53:13",
     "valueDate": "07-09-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -6748,8 +7363,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-446",
-    "sl": 446,
+    "id": "tx-487",
+    "sl": 487,
     "date": "06-09-2026 19:50:48",
     "valueDate": "06-09-2026",
     "desc": "MB: Sent NEFT/ PUTTA V CHANDRA / HDFC BA/ 50100",
@@ -6763,8 +7378,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-447",
-    "sl": 447,
+    "id": "tx-488",
+    "sl": 488,
     "date": "06-09-2026 19:40:35",
     "valueDate": "06-09-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -6778,8 +7393,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-448",
-    "sl": 448,
+    "id": "tx-489",
+    "sl": 489,
     "date": "06-09-2026 09:35:21",
     "valueDate": "06-09-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -6793,8 +7408,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-449",
-    "sl": 449,
+    "id": "tx-490",
+    "sl": 490,
     "date": "05-09-2026 17:36:55",
     "valueDate": "05-09-2026",
     "desc": "NEFT CNRBH00158929346 M SATYANANDAM CNRB0000623",
@@ -6808,8 +7423,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-450",
-    "sl": 450,
+    "id": "tx-491",
+    "sl": 491,
     "date": "04-09-2026 12:13:40",
     "valueDate": "04-09-2026",
     "desc": "MB: Sent NEFT/ Anisetti Ganesh / STATE B/ 44196",
@@ -6823,8 +7438,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-451",
-    "sl": 451,
+    "id": "tx-492",
+    "sl": 492,
     "date": "03-09-2026 18:37:28",
     "valueDate": "03-09-2026",
     "desc": "NEFT CNRBH00158470394 SINGANA VENKATARAMAM CNRB00",
@@ -6838,8 +7453,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-452",
-    "sl": 452,
+    "id": "tx-493",
+    "sl": 493,
     "date": "03-09-2026 15:32:40",
     "valueDate": "03-09-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -6853,8 +7468,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-453",
-    "sl": 453,
+    "id": "tx-494",
+    "sl": 494,
     "date": "03-09-2026 14:02:06",
     "valueDate": "03-09-2026",
     "desc": "MB: Sent NEFT/ VRM STRUCTURES I/ HDFC BA/ 50200",
@@ -6868,8 +7483,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-454",
-    "sl": 454,
+    "id": "tx-495",
+    "sl": 495,
     "date": "03-09-2026 11:17:32",
     "valueDate": "03-09-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -6883,8 +7498,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-455",
-    "sl": 455,
+    "id": "tx-496",
+    "sl": 496,
     "date": "02-09-2026 20:07:20",
     "valueDate": "02-09-2026",
     "desc": "NEFT IOBAN26245224730 RAVULA  GANGA BHAVANI IOBA0",
@@ -6898,8 +7513,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-456",
-    "sl": 456,
+    "id": "tx-497",
+    "sl": 497,
     "date": "02-09-2026 16:10:02",
     "valueDate": "02-09-2026",
     "desc": "MB: Sent NEFT/ Festa Solar/ AXIS BA/ 9230300447",
@@ -6913,8 +7528,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-457",
-    "sl": 457,
+    "id": "tx-498",
+    "sl": 498,
     "date": "01-09-2026 12:10:16",
     "valueDate": "01-09-2026",
     "desc": "MB: Sent NEFT/ Vijay Kumar Pill/ STATE B/ 39692",
@@ -6928,8 +7543,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-458",
-    "sl": 458,
+    "id": "tx-499",
+    "sl": 499,
     "date": "31-08-2026 22:14:44",
     "valueDate": "31-08-2026",
     "desc": "MB: Sent NEFT/ MERUGU THABITHA/ BANK OF/ 868211",
@@ -6943,8 +7558,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-459",
-    "sl": 459,
+    "id": "tx-500",
+    "sl": 500,
     "date": "31-08-2026 22:09:49",
     "valueDate": "31-08-2026",
     "desc": "MB: Sent NEFT/ urdwa solar syst/ BANK OF/ 27860",
@@ -6958,8 +7573,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-460",
-    "sl": 460,
+    "id": "tx-501",
+    "sl": 501,
     "date": "31-08-2026 22:08:32",
     "valueDate": "31-08-2026",
     "desc": "UPI/Mrs GORUSUPATI /624322055007/Tejo bharat",
@@ -6973,8 +7588,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-461",
-    "sl": 461,
+    "id": "tx-502",
+    "sl": 502,
     "date": "31-08-2026 22:00:03",
     "valueDate": "31-08-2026",
     "desc": "MB: Sent NEFT/ durga vara prasa/ HDFC BA/ 10421",
@@ -6988,8 +7603,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-462",
-    "sl": 462,
+    "id": "tx-503",
+    "sl": 503,
     "date": "31-08-2026 21:57:00",
     "valueDate": "31-08-2026",
     "desc": "MB: Sent NEFT/ Vijay Kumar Pill/ STATE B/ 39692",
@@ -7003,8 +7618,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-463",
-    "sl": 463,
+    "id": "tx-504",
+    "sl": 504,
     "date": "31-08-2026 21:55:42",
     "valueDate": "31-08-2026",
     "desc": "MB: Sent NEFT/ Velnati Subrahma/ INDIAN / 64878",
@@ -7018,8 +7633,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-464",
-    "sl": 464,
+    "id": "tx-505",
+    "sl": 505,
     "date": "31-08-2026 21:54:45",
     "valueDate": "31-08-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -7033,8 +7648,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-465",
-    "sl": 465,
+    "id": "tx-506",
+    "sl": 506,
     "date": "31-08-2026 21:53:57",
     "valueDate": "31-08-2026",
     "desc": "MB: Sent NEFT/ Venkat Akula/ UNION B/ 741310000",
@@ -7048,8 +7663,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-466",
-    "sl": 466,
+    "id": "tx-507",
+    "sl": 507,
     "date": "31-08-2026 21:52:50",
     "valueDate": "31-08-2026",
     "desc": "MB: Sent NEFT/ Venkata Ramana C/ STATE B/ 32559",
@@ -7063,8 +7678,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-467",
-    "sl": 467,
+    "id": "tx-508",
+    "sl": 508,
     "date": "31-08-2026 20:07:19",
     "valueDate": "31-08-2026",
     "desc": "NEFT BKIDP26243454025 BOI BKID0008658",
@@ -7078,8 +7693,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-468",
-    "sl": 468,
+    "id": "tx-509",
+    "sl": 509,
     "date": "31-08-2026 17:42:56",
     "valueDate": "31-08-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 20-AUG-2026",
@@ -7093,8 +7708,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-469",
-    "sl": 469,
+    "id": "tx-510",
+    "sl": 510,
     "date": "31-08-2026 17:29:13",
     "valueDate": "31-08-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 17-AUG-2026",
@@ -7108,8 +7723,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-470",
-    "sl": 470,
+    "id": "tx-511",
+    "sl": 511,
     "date": "31-08-2026 17:12:40",
     "valueDate": "31-08-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 14-AUG-2026",
@@ -7123,8 +7738,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-471",
-    "sl": 471,
+    "id": "tx-512",
+    "sl": 512,
     "date": "31-08-2026 16:37:06",
     "valueDate": "31-08-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 10-AUG-2026",
@@ -7138,8 +7753,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-472",
-    "sl": 472,
+    "id": "tx-513",
+    "sl": 513,
     "date": "30-08-2026 16:12:18",
     "valueDate": "30-08-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -7153,8 +7768,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-473",
-    "sl": 473,
+    "id": "tx-514",
+    "sl": 514,
     "date": "29-08-2026 17:06:03",
     "valueDate": "29-08-2026",
     "desc": "NEFT UBINE26241854662 YAMANA SIVAKUMAR UBIN0CG719",
@@ -7168,8 +7783,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-474",
-    "sl": 474,
+    "id": "tx-515",
+    "sl": 515,
     "date": "29-08-2026 16:45:03",
     "valueDate": "29-08-2026",
     "desc": "RTGS UBINR22026082901166879 INWARD RTGS UBIN080",
@@ -7183,8 +7798,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-475",
-    "sl": 475,
+    "id": "tx-516",
+    "sl": 516,
     "date": "29-08-2026 15:53:21",
     "valueDate": "29-08-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -7198,8 +7813,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-476",
-    "sl": 476,
+    "id": "tx-517",
+    "sl": 517,
     "date": "29-08-2026 14:37:07",
     "valueDate": "29-08-2026",
     "desc": "NEFT IDIBH24156064999 BALLA RAM KUMAR IDIB000K808",
@@ -7213,8 +7828,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-477",
-    "sl": 477,
+    "id": "tx-518",
+    "sl": 518,
     "date": "28-08-2026 18:03:19",
     "valueDate": "28-08-2026",
     "desc": "SentIMPS624018524389Jyothsna/HDFCX6212/KKBKTrans",
@@ -7228,8 +7843,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-478",
-    "sl": 478,
+    "id": "tx-519",
+    "sl": 519,
     "date": "28-08-2026 17:38:50",
     "valueDate": "28-08-2026",
     "desc": "NEFT SBIN526240755685 GOLLAKOTA  VARALAKSHMI SBIN",
@@ -7243,8 +7858,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-479",
-    "sl": 479,
+    "id": "tx-520",
+    "sl": 520,
     "date": "28-08-2026 15:09:24",
     "valueDate": "28-08-2026",
     "desc": "NEFT SBIN526240506067 POSINA  VENKATA RAMANA SBIN",
@@ -7258,8 +7873,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-480",
-    "sl": 480,
+    "id": "tx-521",
+    "sl": 521,
     "date": "28-08-2026 12:34:35",
     "valueDate": "28-08-2026",
     "desc": "MB: Sent NEFT/ PUTTA V CHANDRA / HDFC BA/ 50100",
@@ -7273,8 +7888,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-481",
-    "sl": 481,
+    "id": "tx-522",
+    "sl": 522,
     "date": "28-08-2026 12:06:35",
     "valueDate": "28-08-2026",
     "desc": "NEFT 002941783258 INWARD RTGS UBIN0804321",
@@ -7288,8 +7903,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-482",
-    "sl": 482,
+    "id": "tx-523",
+    "sl": 523,
     "date": "27-08-2026 17:11:08",
     "valueDate": "27-08-2026",
     "desc": "NEFT SBIN426239412316 DUDA PREMA KUMARI SBIN00082",
@@ -7303,8 +7918,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-483",
-    "sl": 483,
+    "id": "tx-524",
+    "sl": 524,
     "date": "26-08-2026 22:19:41",
     "valueDate": "26-08-2026",
     "desc": "IB:SENT NEFT PUTTA V CHAN 50100009185808 HDFC BANK",
@@ -7318,8 +7933,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-484",
-    "sl": 484,
+    "id": "tx-525",
+    "sl": 525,
     "date": "25-08-2026 19:36:29",
     "valueDate": "25-08-2026",
     "desc": "NEFT UBINE26237832853 RAMAKURTHI SANDEEP UBIN0CG7",
@@ -7333,8 +7948,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-485",
-    "sl": 485,
+    "id": "tx-526",
+    "sl": 526,
     "date": "25-08-2026 13:01:23",
     "valueDate": "25-08-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -7348,8 +7963,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-486",
-    "sl": 486,
+    "id": "tx-527",
+    "sl": 527,
     "date": "25-08-2026 09:04:13",
     "valueDate": "25-08-2026",
     "desc": "MB: Sent NEFT/ durga vara prasa/ ICICI B/ 00690",
@@ -7363,8 +7978,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-487",
-    "sl": 487,
+    "id": "tx-528",
+    "sl": 528,
     "date": "25-08-2026 09:03:24",
     "valueDate": "25-08-2026",
     "desc": "MB: Sent NEFT/ JAKKULA VENKATES/ HDFC BA/ 50100",
@@ -7378,8 +7993,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-488",
-    "sl": 488,
+    "id": "tx-529",
+    "sl": 529,
     "date": "24-08-2026 21:04:12",
     "valueDate": "24-08-2026",
     "desc": "NEFT IOBAN26236500648 PULAPA SUVARNA KUMARI PULAP",
@@ -7393,8 +8008,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-489",
-    "sl": 489,
+    "id": "tx-530",
+    "sl": 530,
     "date": "23-08-2026 12:08:32",
     "valueDate": "23-08-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -7408,8 +8023,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-490",
-    "sl": 490,
+    "id": "tx-531",
+    "sl": 531,
     "date": "21-08-2026 14:34:06",
     "valueDate": "21-08-2026",
     "desc": "MB: Sent NEFT/ KALYAN CHAKRAVAR/ IDBI BA/ 00931",
@@ -7423,8 +8038,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-491",
-    "sl": 491,
+    "id": "tx-532",
+    "sl": 532,
     "date": "20-08-2026 21:07:48",
     "valueDate": "20-08-2026",
     "desc": "SentIMPS623221008038KALYAN CHA/IBKLX6257/KKBKTrans",
@@ -7438,8 +8053,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-492",
-    "sl": 492,
+    "id": "tx-533",
+    "sl": 533,
     "date": "20-08-2026 13:06:25",
     "valueDate": "20-08-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -7453,8 +8068,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-493",
-    "sl": 493,
+    "id": "tx-534",
+    "sl": 534,
     "date": "20-08-2026 13:05:55",
     "valueDate": "20-08-2026",
     "desc": "MB: Sent NEFT/ MERUGU THABITHA/ BANK OF/ 868211",
@@ -7468,8 +8083,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-494",
-    "sl": 494,
+    "id": "tx-535",
+    "sl": 535,
     "date": "18-08-2026 20:06:08",
     "valueDate": "18-08-2026",
     "desc": "NEFT SBIN426230493370 ELUGANTI  LAKSHMI GANESH SB",
@@ -7483,8 +8098,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-495",
-    "sl": 495,
+    "id": "tx-536",
+    "sl": 536,
     "date": "18-08-2026 13:36:30",
     "valueDate": "18-08-2026",
     "desc": "NEFT SBIN326230756863 ANISETTI  VARALAKSHMI SBIN0",
@@ -7498,8 +8113,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-496",
-    "sl": 496,
+    "id": "tx-537",
+    "sl": 537,
     "date": "18-08-2026 12:47:17",
     "valueDate": "18-08-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -7513,8 +8128,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-497",
-    "sl": 497,
+    "id": "tx-538",
+    "sl": 538,
     "date": "18-08-2026 12:35:23",
     "valueDate": "18-08-2026",
     "desc": "NEFT SBIN326230662325 MAROTHU  CHAKRAM SBIN000317",
@@ -7528,8 +8143,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-498",
-    "sl": 498,
+    "id": "tx-539",
+    "sl": 539,
     "date": "18-08-2026 12:35:18",
     "valueDate": "18-08-2026",
     "desc": "NEFT SBIN326230663170 BYRA  UPPARAO SBIN0003174",
@@ -7543,8 +8158,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-499",
-    "sl": 499,
+    "id": "tx-540",
+    "sl": 540,
     "date": "18-08-2026 10:33:54",
     "valueDate": "18-08-2026",
     "desc": "NEFT IDIBH23054800592 BALLA RAM KUMAR IDIB000K808",
@@ -7558,8 +8173,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-500",
-    "sl": 500,
+    "id": "tx-541",
+    "sl": 541,
     "date": "18-08-2026 07:26:54",
     "valueDate": "18-08-2026",
     "desc": "MB: Sent NEFT/ ManoharNaidu/ UNION B/ 600010000",
@@ -7573,8 +8188,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-501",
-    "sl": 501,
+    "id": "tx-542",
+    "sl": 542,
     "date": "17-08-2026 18:04:18",
     "valueDate": "17-08-2026",
     "desc": "NEFT SBIN326229165475 NAKKA DHAYA MANI SBIN006139",
@@ -7588,8 +8203,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-502",
-    "sl": 502,
+    "id": "tx-543",
+    "sl": 543,
     "date": "17-08-2026 16:34:01",
     "valueDate": "17-08-2026",
     "desc": "SentIMPS622916278609gollakota /SBINX2044/KKBKTrans",
@@ -7603,8 +8218,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-503",
-    "sl": 503,
+    "id": "tx-544",
+    "sl": 544,
     "date": "17-08-2026 14:31:48",
     "valueDate": "17-08-2026",
     "desc": "UPI/SUNRAY SOLAR G/BARB/453960742309/Payment from",
@@ -7618,8 +8233,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-504",
-    "sl": 504,
+    "id": "tx-545",
+    "sl": 545,
     "date": "14-08-2026 19:07:15",
     "valueDate": "14-08-2026",
     "desc": "NEFT CNRBH00154294430 CHALLA SUJATHA CNRB0006162",
@@ -7633,8 +8248,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-505",
-    "sl": 505,
+    "id": "tx-546",
+    "sl": 546,
     "date": "14-08-2026 10:24:43",
     "valueDate": "14-08-2026",
     "desc": "SentIMPS622610001947gollakota /SBINX2044/KKBKTrans",
@@ -7648,8 +8263,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-506",
-    "sl": 506,
+    "id": "tx-547",
+    "sl": 547,
     "date": "13-08-2026 21:46:16",
     "valueDate": "13-08-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -7663,8 +8278,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-507",
-    "sl": 507,
+    "id": "tx-548",
+    "sl": 548,
     "date": "13-08-2026 18:38:56",
     "valueDate": "13-08-2026",
     "desc": "NEFT SBIN526225618750 DEVARAPU  CHAKRAMMA SBIN001",
@@ -7678,8 +8293,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-508",
-    "sl": 508,
+    "id": "tx-549",
+    "sl": 549,
     "date": "13-08-2026 17:37:20",
     "valueDate": "13-08-2026",
     "desc": "NEFT SBIN526225533758 J HARI  BABU SBIN0010311",
@@ -7693,8 +8308,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-509",
-    "sl": 509,
+    "id": "tx-550",
+    "sl": 550,
     "date": "13-08-2026 04:11:50",
     "valueDate": "12-08-2026",
     "desc": "CHRG: DEBIT CARD ANNUAL FEE X5389 FOR 2026(Value Date: 12-08-2026)",
@@ -7708,8 +8323,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-510",
-    "sl": 510,
+    "id": "tx-551",
+    "sl": 551,
     "date": "12-08-2026 14:07:10",
     "valueDate": "12-08-2026",
     "desc": "MB: Sent NEFT/ Festa Solar/ AXIS BA/ 9230300447",
@@ -7723,8 +8338,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-511",
-    "sl": 511,
+    "id": "tx-552",
+    "sl": 552,
     "date": "12-08-2026 14:05:19",
     "valueDate": "12-08-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -7738,8 +8353,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-512",
-    "sl": 512,
+    "id": "tx-553",
+    "sl": 553,
     "date": "11-08-2026 18:38:10",
     "valueDate": "11-08-2026",
     "desc": "NEFT SBIN326223674198 SATYANANDAM  JUVVALA SBIN00",
@@ -7753,8 +8368,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-513",
-    "sl": 513,
+    "id": "tx-554",
+    "sl": 554,
     "date": "11-08-2026 15:57:39",
     "valueDate": "11-08-2026",
     "desc": "UPI/BIJA RAM S O DH/622315389827/PaidViaKotakApp",
@@ -7768,8 +8383,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-514",
-    "sl": 514,
+    "id": "tx-555",
+    "sl": 555,
     "date": "10-08-2026 19:58:25",
     "valueDate": "10-08-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -7783,8 +8398,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-515",
-    "sl": 515,
+    "id": "tx-556",
+    "sl": 556,
     "date": "10-08-2026 19:39:18",
     "valueDate": "10-08-2026",
     "desc": "NEFT SBIN226222461469 SUBHASHINI  ACHANNAGARI SBI",
@@ -7798,8 +8413,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-516",
-    "sl": 516,
+    "id": "tx-557",
+    "sl": 557,
     "date": "10-08-2026 18:14:27",
     "valueDate": "10-08-2026",
     "desc": "NEFT SBIN226222181474 PENUMALLU  SUBBI REDDY SBIN",
@@ -7813,8 +8428,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-517",
-    "sl": 517,
+    "id": "tx-558",
+    "sl": 558,
     "date": "10-08-2026 18:13:49",
     "valueDate": "10-08-2026",
     "desc": "NEFT IOBAN26222530365 ANGA TULASI CHAITANYA IOBA0",
@@ -7828,8 +8443,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-518",
-    "sl": 518,
+    "id": "tx-559",
+    "sl": 559,
     "date": "10-08-2026 17:46:39",
     "valueDate": "10-08-2026",
     "desc": "SentIMPS622217217383ManoharNai/UBINX0666/KKBKTrans",
@@ -7843,8 +8458,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-519",
-    "sl": 519,
+    "id": "tx-560",
+    "sl": 560,
     "date": "10-08-2026 17:44:30",
     "valueDate": "10-08-2026",
     "desc": "NEFT SBIN226222169213 VENKATA RAMANAREDDY  KUTHA",
@@ -7858,8 +8473,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-520",
-    "sl": 520,
+    "id": "tx-561",
+    "sl": 561,
     "date": "10-08-2026 15:54:45",
     "valueDate": "10-08-2026",
     "desc": "Recd:IMPS/622215040564/GANNEBOINA/KKBK/X9586/GANNE",
@@ -7873,8 +8488,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-521",
-    "sl": 521,
+    "id": "tx-562",
+    "sl": 562,
     "date": "10-08-2026 12:59:26",
     "valueDate": "10-08-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -7888,8 +8503,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-522",
-    "sl": 522,
+    "id": "tx-563",
+    "sl": 563,
     "date": "10-08-2026 12:07:34",
     "valueDate": "10-08-2026",
     "desc": "NEFT SBIN126222458316 THEEDA  DHAMODHARARAO SBIN0",
@@ -7903,8 +8518,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-523",
-    "sl": 523,
+    "id": "tx-564",
+    "sl": 564,
     "date": "10-08-2026 08:33:38",
     "valueDate": "10-08-2026",
     "desc": "MB: Sent NEFT/ Sri Vaaraaahi En/ IDBI BA/ 04361",
@@ -7918,8 +8533,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-524",
-    "sl": 524,
+    "id": "tx-565",
+    "sl": 565,
     "date": "09-08-2026 14:26:58",
     "valueDate": "09-08-2026",
     "desc": "MB: Sent NEFT/ Pantham Venkatar/ STATE B/ 30743",
@@ -7933,8 +8548,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-525",
-    "sl": 525,
+    "id": "tx-566",
+    "sl": 566,
     "date": "09-08-2026 14:26:19",
     "valueDate": "09-08-2026",
     "desc": "MB: Sent NEFT/ GOLAKOTI NARASIM/ UNION B/ 00161",
@@ -7948,8 +8563,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-526",
-    "sl": 526,
+    "id": "tx-567",
+    "sl": 567,
     "date": "09-08-2026 14:25:30",
     "valueDate": "09-08-2026",
     "desc": "MB: Sent NEFT/ CHINTAPALLI/ STATE/ 39373966662/",
@@ -7963,8 +8578,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-527",
-    "sl": 527,
+    "id": "tx-568",
+    "sl": 568,
     "date": "08-08-2026 18:09:31",
     "valueDate": "08-08-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -7978,8 +8593,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-528",
-    "sl": 528,
+    "id": "tx-569",
+    "sl": 569,
     "date": "07-08-2026 20:07:29",
     "valueDate": "07-08-2026",
     "desc": "NEFT SBIN426219572410 PIRADHI  MANGA SBIN0008264",
@@ -7993,8 +8608,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-529",
-    "sl": 529,
+    "id": "tx-570",
+    "sl": 570,
     "date": "07-08-2026 09:42:21",
     "valueDate": "07-08-2026",
     "desc": "MB: Sent NEFT/ EmpRamarajsbi/ STATE B/ 30167670",
@@ -8008,8 +8623,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-530",
-    "sl": 530,
+    "id": "tx-571",
+    "sl": 571,
     "date": "06-08-2026 19:38:56",
     "valueDate": "06-08-2026",
     "desc": "NEFT SBIN226218842458 NANDHI  BHAKTHULA SUJATHA S",
@@ -8023,8 +8638,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-531",
-    "sl": 531,
+    "id": "tx-572",
+    "sl": 572,
     "date": "06-08-2026 14:27:11",
     "valueDate": "06-08-2026",
     "desc": "MB: Sent NEFT/ VajraSimha/ UCO BAN/ 19050510001",
@@ -8038,8 +8653,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-532",
-    "sl": 532,
+    "id": "tx-573",
+    "sl": 573,
     "date": "06-08-2026 10:48:39",
     "valueDate": "06-08-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -8053,8 +8668,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-533",
-    "sl": 533,
+    "id": "tx-574",
+    "sl": 574,
     "date": "05-08-2026 22:14:19",
     "valueDate": "05-08-2026",
     "desc": "UPI/CHAPALA NARESH/621722631286/PaidViaKotakApp",
@@ -8068,8 +8683,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-534",
-    "sl": 534,
+    "id": "tx-575",
+    "sl": 575,
     "date": "05-08-2026 17:58:44",
     "valueDate": "05-08-2026",
     "desc": "MB: Sent NEFT/ Koppana Veera Ra/ THE AND/ 80601",
@@ -8083,8 +8698,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-535",
-    "sl": 535,
+    "id": "tx-576",
+    "sl": 576,
     "date": "05-08-2026 17:48:36",
     "valueDate": "05-08-2026",
     "desc": "UPI/GANJAI  SRINIVA/621717361885/PaidViaKotakApp",
@@ -8098,8 +8713,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-536",
-    "sl": 536,
+    "id": "tx-577",
+    "sl": 577,
     "date": "05-08-2026 17:28:30",
     "valueDate": "05-08-2026",
     "desc": "RTGS UCBAR52026080500610043 UCO BANK RTGS NEFT",
@@ -8113,8 +8728,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-537",
-    "sl": 537,
+    "id": "tx-578",
+    "sl": 578,
     "date": "05-08-2026 14:36:42",
     "valueDate": "05-08-2026",
     "desc": "Recd:IMPS/621714089928/NIKHIL ENT/KKBK/X1226/TEJOB",
@@ -8128,8 +8743,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-538",
-    "sl": 538,
+    "id": "tx-579",
+    "sl": 579,
     "date": "04-08-2026 18:28:29",
     "valueDate": "04-08-2026",
     "desc": "IB:SENT NEFT ECO W 44419196604 STATE BANK OF INDIA",
@@ -8143,8 +8758,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-539",
-    "sl": 539,
+    "id": "tx-580",
+    "sl": 580,
     "date": "04-08-2026 16:37:06",
     "valueDate": "04-08-2026",
     "desc": "IB:SENT NEFT VENKATA SIRI SOLAR POWER 120150050800",
@@ -8158,8 +8773,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-540",
-    "sl": 540,
+    "id": "tx-581",
+    "sl": 581,
     "date": "04-08-2026 16:33:39",
     "valueDate": "04-08-2026",
     "desc": "IB:SENT NEFT VajraSimha 19050510001165 UCO BANK",
@@ -8173,8 +8788,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-541",
-    "sl": 541,
+    "id": "tx-582",
+    "sl": 582,
     "date": "04-08-2026 14:24:21",
     "valueDate": "04-08-2026",
     "desc": "IB:SENT NEFT VajraSimha 19050510001165 UCO BANK",
@@ -8188,8 +8803,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-542",
-    "sl": 542,
+    "id": "tx-583",
+    "sl": 583,
     "date": "04-08-2026 10:05:09",
     "valueDate": "04-08-2026",
     "desc": "NEFT SBIN326216393539 DEVARAPU  CHAKRAMMA SBIN001",
@@ -8203,8 +8818,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-543",
-    "sl": 543,
+    "id": "tx-584",
+    "sl": 584,
     "date": "03-08-2026 18:45:10",
     "valueDate": "03-08-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -8218,8 +8833,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-544",
-    "sl": 544,
+    "id": "tx-585",
+    "sl": 585,
     "date": "03-08-2026 15:39:02",
     "valueDate": "03-08-2026",
     "desc": "NEFT BKIDY26215263005 DANDUPROLU DURGA BKID000865",
@@ -8233,8 +8848,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-545",
-    "sl": 545,
+    "id": "tx-586",
+    "sl": 586,
     "date": "01-08-2026 19:35:07",
     "valueDate": "01-08-2026",
     "desc": "NEFT CNRBH00150715454 SAMINEEDI PARVATHI CNRB0001",
@@ -8248,8 +8863,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-546",
-    "sl": 546,
+    "id": "tx-587",
+    "sl": 587,
     "date": "01-08-2026 18:42:11",
     "valueDate": "01-08-2026",
     "desc": "IB:SENT NEFT eco p 42726584375 STATE BANK OF INDIA",
@@ -8263,8 +8878,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-547",
-    "sl": 547,
+    "id": "tx-588",
+    "sl": 588,
     "date": "01-08-2026 16:14:42",
     "valueDate": "01-08-2026",
     "desc": "MB: Sent NEFT/ Jyothsna/ HDFC BA/ 501002228662",
@@ -8278,8 +8893,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-548",
-    "sl": 548,
+    "id": "tx-589",
+    "sl": 589,
     "date": "01-08-2026 13:59:43",
     "valueDate": "01-08-2026",
     "desc": "IB:SENT NEFT TruePowerHyd 50200034271482 HDFC BANK",
@@ -8293,8 +8908,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-549",
-    "sl": 549,
+    "id": "tx-590",
+    "sl": 590,
     "date": "01-08-2026 12:06:47",
     "valueDate": "01-08-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -8308,8 +8923,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-550",
-    "sl": 550,
+    "id": "tx-591",
+    "sl": 591,
     "date": "31-07-2026 23:10:47",
     "valueDate": "31-07-2026",
     "desc": "IB:SENT NEFT Vijay 39692485704 STATE BANK OF INDIA",
@@ -8323,8 +8938,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-551",
-    "sl": 551,
+    "id": "tx-592",
+    "sl": 592,
     "date": "31-07-2026 23:08:51",
     "valueDate": "31-07-2026",
     "desc": "IB:SENT NEFT Velnati Subrahmanya 6487862342 Others",
@@ -8338,8 +8953,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-552",
-    "sl": 552,
+    "id": "tx-593",
+    "sl": 593,
     "date": "31-07-2026 23:05:09",
     "valueDate": "31-07-2026",
     "desc": "IB:SENT NEFT Venka 32559677739 STATE BANK OF INDIA",
@@ -8353,8 +8968,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-553",
-    "sl": 553,
+    "id": "tx-594",
+    "sl": 594,
     "date": "31-07-2026 23:03:04",
     "valueDate": "31-07-2026",
     "desc": "IB:SENT NEFT golla 20243252044 STATE BANK OF INDIA",
@@ -8368,8 +8983,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-554",
-    "sl": 554,
+    "id": "tx-595",
+    "sl": 595,
     "date": "31-07-2026 23:02:10",
     "valueDate": "31-07-2026",
     "desc": "IB:SENT NEFT Venkat Akula 741310000005197 Others",
@@ -8383,8 +8998,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-555",
-    "sl": 555,
+    "id": "tx-596",
+    "sl": 596,
     "date": "31-07-2026 23:01:07",
     "valueDate": "31-07-2026",
     "desc": "IB:SENT NEFT durga vara p 10421050033255 HDFC BANK",
@@ -8398,8 +9013,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-556",
-    "sl": 556,
+    "id": "tx-597",
+    "sl": 597,
     "date": "31-07-2026 15:40:40",
     "valueDate": "31-07-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 27-JUL-2026",
@@ -8413,8 +9028,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-557",
-    "sl": 557,
+    "id": "tx-598",
+    "sl": 598,
     "date": "31-07-2026 15:24:55",
     "valueDate": "31-07-2026",
     "desc": "IB:SENT NEFT SOLAR 259510756696 INDUSIND BANK LTD",
@@ -8428,8 +9043,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-558",
-    "sl": 558,
+    "id": "tx-599",
+    "sl": 599,
     "date": "30-07-2026 20:13:48",
     "valueDate": "30-07-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -8443,8 +9058,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-559",
-    "sl": 559,
+    "id": "tx-600",
+    "sl": 600,
     "date": "30-07-2026 19:08:30",
     "valueDate": "30-07-2026",
     "desc": "NEFT IOBAN26211557094 R V V SATYANARAYANA IOBA000",
@@ -8458,8 +9073,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-560",
-    "sl": 560,
+    "id": "tx-601",
+    "sl": 601,
     "date": "30-07-2026 18:37:33",
     "valueDate": "30-07-2026",
     "desc": "NEFT IOBAN26211556884 KOKA SATYA MOHAN RAO K RAMA",
@@ -8473,8 +9088,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-561",
-    "sl": 561,
+    "id": "tx-602",
+    "sl": 602,
     "date": "30-07-2026 17:16:54",
     "valueDate": "30-07-2026",
     "desc": "IB:SENT NEFT Festa S 923030044712445 AXIS BANK LTD",
@@ -8488,8 +9103,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-562",
-    "sl": 562,
+    "id": "tx-603",
+    "sl": 603,
     "date": "30-07-2026 17:06:24",
     "valueDate": "30-07-2026",
     "desc": "NEFT SBIN126211864271 VALLI RAMAKRISHNA  AMARADI",
@@ -8503,8 +9118,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-563",
-    "sl": 563,
+    "id": "tx-604",
+    "sl": 604,
     "date": "30-07-2026 17:05:12",
     "valueDate": "30-07-2026",
     "desc": "NEFT SBIN126211866024 YALLA  LAKSHMI SBIN0012990",
@@ -8518,8 +9133,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-564",
-    "sl": 564,
+    "id": "tx-605",
+    "sl": 605,
     "date": "30-07-2026 16:08:36",
     "valueDate": "30-07-2026",
     "desc": "NEFT SBIN126211735776 MAROTHU  CHAKRAM SBIN000317",
@@ -8533,8 +9148,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-565",
-    "sl": 565,
+    "id": "tx-606",
+    "sl": 606,
     "date": "30-07-2026 09:45:10",
     "valueDate": "30-07-2026",
     "desc": "IB:SENT NEFT durga 006901563304 ICICI BANK LIMITED",
@@ -8548,8 +9163,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-566",
-    "sl": 566,
+    "id": "tx-607",
+    "sl": 607,
     "date": "29-07-2026 16:32:28",
     "valueDate": "29-07-2026",
     "desc": "UPI/SRI SARVESWARA /621016468168/PaidViaKotakApp",
@@ -8563,8 +9178,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-567",
-    "sl": 567,
+    "id": "tx-608",
+    "sl": 608,
     "date": "29-07-2026 14:07:32",
     "valueDate": "29-07-2026",
     "desc": "NEFT SBIN526210733890 NAZANEEN  MOHAMMED SBIN0001",
@@ -8578,8 +9193,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-568",
-    "sl": 568,
+    "id": "tx-609",
+    "sl": 609,
     "date": "29-07-2026 13:50:47",
     "valueDate": "29-07-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -8593,8 +9208,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-569",
-    "sl": 569,
+    "id": "tx-610",
+    "sl": 610,
     "date": "28-07-2026 13:45:26",
     "valueDate": "28-07-2026",
     "desc": "MB: Sent NEFT/ ManoharNaidu/ UNION B/ 600010000",
@@ -8608,8 +9223,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-570",
-    "sl": 570,
+    "id": "tx-611",
+    "sl": 611,
     "date": "28-07-2026 13:43:22",
     "valueDate": "28-07-2026",
     "desc": "MB: Sent NEFT/ urdwa solar syst/ BANK OF/ 27860",
@@ -8623,8 +9238,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-571",
-    "sl": 571,
+    "id": "tx-612",
+    "sl": 612,
     "date": "27-07-2026 21:55:00",
     "valueDate": "27-07-2026",
     "desc": "SentIMPS620821309564Jyothsna/HDFCX6212/KKBKTrans",
@@ -8638,8 +9253,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-572",
-    "sl": 572,
+    "id": "tx-613",
+    "sl": 613,
     "date": "27-07-2026 20:35:18",
     "valueDate": "27-07-2026",
     "desc": "NEFT IOBAN26208425419 REDDIPILLI  KONDALARAO IOBA",
@@ -8653,8 +9268,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-573",
-    "sl": 573,
+    "id": "tx-614",
+    "sl": 614,
     "date": "27-07-2026 16:01:00",
     "valueDate": "27-07-2026",
     "desc": "MB: Sent NEFT/ Festa Solar/ AXIS BA/ 9230300447",
@@ -8668,8 +9283,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-574",
-    "sl": 574,
+    "id": "tx-615",
+    "sl": 615,
     "date": "27-07-2026 14:38:43",
     "valueDate": "27-07-2026",
     "desc": "NEFT SBIN326208730024 ANISETTI  RAMACHANDRA RATNA",
@@ -8683,8 +9298,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-575",
-    "sl": 575,
+    "id": "tx-616",
+    "sl": 616,
     "date": "27-07-2026 14:04:53",
     "valueDate": "27-07-2026",
     "desc": "NEFT SBIN326208725935 ANISETTI  VENKATAREDDY SBIN",
@@ -8698,8 +9313,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-576",
-    "sl": 576,
+    "id": "tx-617",
+    "sl": 617,
     "date": "27-07-2026 14:04:34",
     "valueDate": "27-07-2026",
     "desc": "NEFT SBIN326208726707 NARAYANA RAO  KADIMISETTI S",
@@ -8713,8 +9328,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-577",
-    "sl": 577,
+    "id": "tx-618",
+    "sl": 618,
     "date": "27-07-2026 13:35:41",
     "valueDate": "27-07-2026",
     "desc": "NEFT CNRBH00149262211 CHALLA SUJATHA CNRB0006162",
@@ -8728,8 +9343,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-578",
-    "sl": 578,
+    "id": "tx-619",
+    "sl": 619,
     "date": "27-07-2026 12:37:21",
     "valueDate": "27-07-2026",
     "desc": "NEFT SBIN326208580887 GURALA  NERELLU REDDY SBIN0",
@@ -8743,8 +9358,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-579",
-    "sl": 579,
+    "id": "tx-620",
+    "sl": 620,
     "date": "27-07-2026 12:37:05",
     "valueDate": "27-07-2026",
     "desc": "NEFT SBIN326208575040 KANDEPALLI  SUBRAHMANYAM SB",
@@ -8758,8 +9373,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-580",
-    "sl": 580,
+    "id": "tx-621",
+    "sl": 621,
     "date": "26-07-2026 09:19:58",
     "valueDate": "26-07-2026",
     "desc": "UPI/CELEBRITY RESOR/620709898523/PaidViaKotakApp",
@@ -8773,8 +9388,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-581",
-    "sl": 581,
+    "id": "tx-622",
+    "sl": 622,
     "date": "24-07-2026 18:06:44",
     "valueDate": "24-07-2026",
     "desc": "NEFT SBIN226205076105 THATHAJI  NADIKATLA SBIN002",
@@ -8788,8 +9403,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-582",
-    "sl": 582,
+    "id": "tx-623",
+    "sl": 623,
     "date": "24-07-2026 13:12:43",
     "valueDate": "24-07-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 14-JUL-2026",
@@ -8803,8 +9418,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-583",
-    "sl": 583,
+    "id": "tx-624",
+    "sl": 624,
     "date": "24-07-2026 13:10:41",
     "valueDate": "24-07-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 15-JUL-2026",
@@ -8818,8 +9433,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-584",
-    "sl": 584,
+    "id": "tx-625",
+    "sl": 625,
     "date": "24-07-2026 13:04:15",
     "valueDate": "24-07-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 13-JUL-2026",
@@ -8833,8 +9448,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-585",
-    "sl": 585,
+    "id": "tx-626",
+    "sl": 626,
     "date": "24-07-2026 12:40:12",
     "valueDate": "24-07-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 07-JUL-2026",
@@ -8848,8 +9463,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-586",
-    "sl": 586,
+    "id": "tx-627",
+    "sl": 627,
     "date": "24-07-2026 12:30:40",
     "valueDate": "24-07-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 05-JUL-2026",
@@ -8863,8 +9478,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-587",
-    "sl": 587,
+    "id": "tx-628",
+    "sl": 628,
     "date": "24-07-2026 12:30:18",
     "valueDate": "24-07-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 04-JUL-2026",
@@ -8878,8 +9493,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-588",
-    "sl": 588,
+    "id": "tx-629",
+    "sl": 629,
     "date": "24-07-2026 12:04:22",
     "valueDate": "24-07-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 01-JUL-2026",
@@ -8893,8 +9508,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-589",
-    "sl": 589,
+    "id": "tx-630",
+    "sl": 630,
     "date": "23-07-2026 18:37:46",
     "valueDate": "23-07-2026",
     "desc": "NEFT CNRBH00148773825 M RAMAVATHI CNRB0001574",
@@ -8908,8 +9523,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-590",
-    "sl": 590,
+    "id": "tx-631",
+    "sl": 631,
     "date": "23-07-2026 16:05:26",
     "valueDate": "23-07-2026",
     "desc": "NEFT SBIN526204649294 YALLA  LAKSHMI SBIN0012990",
@@ -8923,8 +9538,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-591",
-    "sl": 591,
+    "id": "tx-632",
+    "sl": 632,
     "date": "22-07-2026 19:07:30",
     "valueDate": "22-07-2026",
     "desc": "NEFT SBIN526203020945 BAVISETTI  RAMBABU SBIN0014",
@@ -8938,8 +9553,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-592",
-    "sl": 592,
+    "id": "tx-633",
+    "sl": 633,
     "date": "22-07-2026 14:34:44",
     "valueDate": "22-07-2026",
     "desc": "NEFT SBIN426203686630 BYRA  UPPARAO SBIN0003174",
@@ -8953,8 +9568,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-593",
-    "sl": 593,
+    "id": "tx-634",
+    "sl": 634,
     "date": "21-07-2026 18:08:46",
     "valueDate": "21-07-2026",
     "desc": "NEFT SBIN426202160221 GONELA  SRINIVAS SBIN001299",
@@ -8968,8 +9583,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-594",
-    "sl": 594,
+    "id": "tx-635",
+    "sl": 635,
     "date": "21-07-2026 18:06:51",
     "valueDate": "21-07-2026",
     "desc": "NEFT SBIN426202160810 SURYA PRAKASH RAO  GONELA S",
@@ -8983,8 +9598,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-595",
-    "sl": 595,
+    "id": "tx-636",
+    "sl": 636,
     "date": "21-07-2026 16:41:29",
     "valueDate": "21-07-2026",
     "desc": "NEFT CNRBH00148308505 A KONDA BABU CNRB0003652",
@@ -8998,8 +9613,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-596",
-    "sl": 596,
+    "id": "tx-637",
+    "sl": 637,
     "date": "21-07-2026 16:07:48",
     "valueDate": "21-07-2026",
     "desc": "NEFT BKIDY26202811182 DANDUPROLU DURGA BKID000865",
@@ -9013,8 +9628,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-597",
-    "sl": 597,
+    "id": "tx-638",
+    "sl": 638,
     "date": "21-07-2026 12:40:06",
     "valueDate": "21-07-2026",
     "desc": "NEFT SBIN326202699260 JATLA  SOMESWARARAO SBIN000",
@@ -9028,8 +9643,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-598",
-    "sl": 598,
+    "id": "tx-639",
+    "sl": 639,
     "date": "20-07-2026 18:04:59",
     "valueDate": "20-07-2026",
     "desc": "NEFT 002869417180 INWARD RTGS UBIN0590517",
@@ -9043,8 +9658,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-599",
-    "sl": 599,
+    "id": "tx-640",
+    "sl": 640,
     "date": "20-07-2026 17:36:55",
     "valueDate": "20-07-2026",
     "desc": "NEFT SBIN326201201960 SUVARNA KUMAR  PAMU SBIN000",
@@ -9058,8 +9673,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-600",
-    "sl": 600,
+    "id": "tx-641",
+    "sl": 641,
     "date": "20-07-2026 17:07:22",
     "valueDate": "20-07-2026",
     "desc": "NEFT UBINE26201658739 TALLURI VENKATESWARLU UBIN0",
@@ -9073,8 +9688,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-601",
-    "sl": 601,
+    "id": "tx-642",
+    "sl": 642,
     "date": "20-07-2026 15:19:50",
     "valueDate": "20-07-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -9088,8 +9703,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-602",
-    "sl": 602,
+    "id": "tx-643",
+    "sl": 643,
     "date": "20-07-2026 08:27:21",
     "valueDate": "20-07-2026",
     "desc": "MB: Sent NEFT/ PremierEnergies/ AXIS BA/ 921030",
@@ -9103,8 +9718,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-603",
-    "sl": 603,
+    "id": "tx-644",
+    "sl": 644,
     "date": "20-07-2026 08:25:41",
     "valueDate": "20-07-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -9118,8 +9733,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-604",
-    "sl": 604,
+    "id": "tx-645",
+    "sl": 645,
     "date": "18-07-2026 16:36:57",
     "valueDate": "18-07-2026",
     "desc": "NEFT SBIN126199981256 NUNNA  LOVA RAJU SBIN001477",
@@ -9133,8 +9748,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-605",
-    "sl": 605,
+    "id": "tx-646",
+    "sl": 646,
     "date": "18-07-2026 12:57:09",
     "valueDate": "18-07-2026",
     "desc": "IB:Sent NEFT KKBKH26199781327/PREMIERENERGIES/AX",
@@ -9148,8 +9763,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-606",
-    "sl": 606,
+    "id": "tx-647",
+    "sl": 647,
     "date": "18-07-2026 12:37:08",
     "valueDate": "18-07-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -9163,8 +9778,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-607",
-    "sl": 607,
+    "id": "tx-648",
+    "sl": 648,
     "date": "18-07-2026 12:18:18",
     "valueDate": "18-07-2026",
     "desc": "RTGS HDFCR52026071884768494 PUTTA V CHANDRA SEK",
@@ -9178,8 +9793,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-608",
-    "sl": 608,
+    "id": "tx-649",
+    "sl": 649,
     "date": "18-07-2026 12:10:50",
     "valueDate": "18-07-2026",
     "desc": "Recd:IMPS/619947922725/PUTTA V CH/KKBK/X5808/Test",
@@ -9193,8 +9808,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-609",
-    "sl": 609,
+    "id": "tx-650",
+    "sl": 650,
     "date": "18-07-2026 08:34:47",
     "valueDate": "18-07-2026",
     "desc": "NEFT SBIN126199425513 ECO WATTS SOLAR SOLUTIONS S",
@@ -9208,8 +9823,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-610",
-    "sl": 610,
+    "id": "tx-651",
+    "sl": 651,
     "date": "17-07-2026 21:32:58",
     "valueDate": "17-07-2026",
     "desc": "IB:Sent NEFT KKBKH26198712392/PREMIERENERGIES/AX",
@@ -9223,8 +9838,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-611",
-    "sl": 611,
+    "id": "tx-652",
+    "sl": 652,
     "date": "17-07-2026 21:21:41",
     "valueDate": "17-07-2026",
     "desc": "Recd:IMPS/619821661526/DURGA VARA/KKBK/X3304/IMPS",
@@ -9238,8 +9853,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-612",
-    "sl": 612,
+    "id": "tx-653",
+    "sl": 653,
     "date": "17-07-2026 17:29:56",
     "valueDate": "17-07-2026",
     "desc": "RTGS ICICR12026071711790121 DURGA VARA PRASAD G",
@@ -9253,8 +9868,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-613",
-    "sl": 613,
+    "id": "tx-654",
+    "sl": 654,
     "date": "16-07-2026 19:28:47",
     "valueDate": "16-07-2026",
     "desc": "RTGS UBINR22026071601709947 INWARD RTGS UBIN080",
@@ -9268,8 +9883,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-614",
-    "sl": 614,
+    "id": "tx-655",
+    "sl": 655,
     "date": "16-07-2026 18:39:28",
     "valueDate": "16-07-2026",
     "desc": "NEFT CNRBH00147449596 M SATYANANDAM CNRB0000623",
@@ -9283,8 +9898,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-615",
-    "sl": 615,
+    "id": "tx-656",
+    "sl": 656,
     "date": "16-07-2026 12:15:28",
     "valueDate": "16-07-2026",
     "desc": "IB:Sent NEFT KKBKH26197784415/VISWAMITRA SOLAR S",
@@ -9298,8 +9913,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-616",
-    "sl": 616,
+    "id": "tx-657",
+    "sl": 657,
     "date": "16-07-2026 12:14:00",
     "valueDate": "16-07-2026",
     "desc": "IB:Sent NEFT KKBKH26197784022/PREMIERENERGIES/AX",
@@ -9313,8 +9928,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-617",
-    "sl": 617,
+    "id": "tx-658",
+    "sl": 658,
     "date": "15-07-2026 19:45:12",
     "valueDate": "15-07-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -9328,8 +9943,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-618",
-    "sl": 618,
+    "id": "tx-659",
+    "sl": 659,
     "date": "15-07-2026 19:44:28",
     "valueDate": "15-07-2026",
     "desc": "SentIMPS619619342837Venkata Ra/SBINX7739/KKBKTrans",
@@ -9343,8 +9958,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-619",
-    "sl": 619,
+    "id": "tx-660",
+    "sl": 660,
     "date": "15-07-2026 17:27:18",
     "valueDate": "15-07-2026",
     "desc": "IB:Sent RTGS KKBKR52026071500670094/PREMIERENERG",
@@ -9358,8 +9973,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-620",
-    "sl": 620,
+    "id": "tx-661",
+    "sl": 661,
     "date": "15-07-2026 12:58:02",
     "valueDate": "15-07-2026",
     "desc": "Cash Deposit by JYOTHSNA at SARPAVARAM",
@@ -9373,8 +9988,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-621",
-    "sl": 621,
+    "id": "tx-662",
+    "sl": 662,
     "date": "14-07-2026 16:07:38",
     "valueDate": "14-07-2026",
     "desc": "RTGS CNRBR52026071491193468 GUNDRA SIVA CHAKRAM",
@@ -9388,8 +10003,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-622",
-    "sl": 622,
+    "id": "tx-663",
+    "sl": 663,
     "date": "14-07-2026 15:07:38",
     "valueDate": "14-07-2026",
     "desc": "RTGS UBINR22026071401467476 INWARD RTGS UBIN080",
@@ -9403,8 +10018,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-623",
-    "sl": 623,
+    "id": "tx-664",
+    "sl": 664,
     "date": "14-07-2026 12:37:15",
     "valueDate": "14-07-2026",
     "desc": "NEFT SBIN226195398783 NAGARJUNA  GOLLAKOTA SBIN00",
@@ -9418,8 +10033,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-624",
-    "sl": 624,
+    "id": "tx-665",
+    "sl": 665,
     "date": "14-07-2026 08:40:54",
     "valueDate": "14-07-2026",
     "desc": "SentIMPS619508484681ManoharNai/UBINX0666/KKBKTrans",
@@ -9433,8 +10048,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-625",
-    "sl": 625,
+    "id": "tx-666",
+    "sl": 666,
     "date": "13-07-2026 22:49:49",
     "valueDate": "13-07-2026",
     "desc": "IB:Sent NEFT KKBKH26194690820/NAGABOYINA VEERABA",
@@ -9448,8 +10063,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-626",
-    "sl": 626,
+    "id": "tx-667",
+    "sl": 667,
     "date": "13-07-2026 19:08:51",
     "valueDate": "13-07-2026",
     "desc": "NEFT SBIN126194917121 J HARI  BABU SBIN0010311",
@@ -9463,8 +10078,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-627",
-    "sl": 627,
+    "id": "tx-668",
+    "sl": 668,
     "date": "13-07-2026 16:39:40",
     "valueDate": "13-07-2026",
     "desc": "NEFT SBIN126194561053 SATYANANDAM  JUVVALA SBIN00",
@@ -9478,8 +10093,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-628",
-    "sl": 628,
+    "id": "tx-669",
+    "sl": 669,
     "date": "13-07-2026 14:06:37",
     "valueDate": "13-07-2026",
     "desc": "SentIMPS619414168567eco power /SBINX4375/KKBKTrans",
@@ -9493,8 +10108,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-629",
-    "sl": 629,
+    "id": "tx-670",
+    "sl": 670,
     "date": "13-07-2026 13:22:57",
     "valueDate": "13-07-2026",
     "desc": "IB:Sent NEFT KKBKH26194936774/ECO POWER SOLUTION",
@@ -9508,8 +10123,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-630",
-    "sl": 630,
+    "id": "tx-671",
+    "sl": 671,
     "date": "13-07-2026 13:21:11",
     "valueDate": "13-07-2026",
     "desc": "Recd:IMPS/619413779650/DURGA VARA/KKBK/X3304/IMPS",
@@ -9523,8 +10138,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-631",
-    "sl": 631,
+    "id": "tx-672",
+    "sl": 672,
     "date": "13-07-2026 11:53:37",
     "valueDate": "13-07-2026",
     "desc": "RTGS UBINR22026071301313969 INWARD RTGS UBIN080",
@@ -9538,8 +10153,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-632",
-    "sl": 632,
+    "id": "tx-673",
+    "sl": 673,
     "date": "11-07-2026 15:59:16",
     "valueDate": "11-07-2026",
     "desc": "MB: Sent NEFT/ urdwa solar syst/ BANK OF/ 27860",
@@ -9553,8 +10168,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-633",
-    "sl": 633,
+    "id": "tx-674",
+    "sl": 674,
     "date": "10-07-2026 16:36:26",
     "valueDate": "10-07-2026",
     "desc": "NEFT UBINE26191616447 MULUKURI VENKATA KANAKA RAJ",
@@ -9568,8 +10183,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-634",
-    "sl": 634,
+    "id": "tx-675",
+    "sl": 675,
     "date": "10-07-2026 12:00:33",
     "valueDate": "10-07-2026",
     "desc": "IB:Sent NEFT KKBKH26191829189/ECO POWER SOLUTION",
@@ -9583,8 +10198,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-635",
-    "sl": 635,
+    "id": "tx-676",
+    "sl": 676,
     "date": "10-07-2026 11:57:37",
     "valueDate": "10-07-2026",
     "desc": "IB:Sent NEFT KKBKH26191828171/ECO POWER SOLUTION",
@@ -9598,8 +10213,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-636",
-    "sl": 636,
+    "id": "tx-677",
+    "sl": 677,
     "date": "09-07-2026 12:37:20",
     "valueDate": "09-07-2026",
     "desc": "NEFT SBIN226190741628 NAKKA DHAYA MANI SBIN006139",
@@ -9613,8 +10228,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-637",
-    "sl": 637,
+    "id": "tx-678",
+    "sl": 678,
     "date": "09-07-2026 12:04:34",
     "valueDate": "09-07-2026",
     "desc": "NEFT SBIN226190656302 JATLA  SOMESWARARAO SBIN000",
@@ -9628,8 +10243,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-638",
-    "sl": 638,
+    "id": "tx-679",
+    "sl": 679,
     "date": "09-07-2026 08:57:43",
     "valueDate": "09-07-2026",
     "desc": "UPI/CHINTAPALLI SUN/619008687626/PaidViaKotakApp",
@@ -9643,8 +10258,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-639",
-    "sl": 639,
+    "id": "tx-680",
+    "sl": 680,
     "date": "09-07-2026 08:55:12",
     "valueDate": "09-07-2026",
     "desc": "MB: Sent NEFT/ Pantham Venkatar/ STATE B/ 30743",
@@ -9658,8 +10273,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-640",
-    "sl": 640,
+    "id": "tx-681",
+    "sl": 681,
     "date": "08-07-2026 18:58:20",
     "valueDate": "08-07-2026",
     "desc": "MB: Sent NEFT/ SathireddySurend/ STATE B/ 38600",
@@ -9673,8 +10288,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-641",
-    "sl": 641,
+    "id": "tx-682",
+    "sl": 682,
     "date": "08-07-2026 15:06:29",
     "valueDate": "08-07-2026",
     "desc": "NEFT 002847290679 INWARD RTGS UBIN0804321",
@@ -9688,8 +10303,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-642",
-    "sl": 642,
+    "id": "tx-683",
+    "sl": 683,
     "date": "08-07-2026 12:33:35",
     "valueDate": "08-07-2026",
     "desc": "UPI/BHIMALINGAM DOR/618912028596/PaidViaKotakApp",
@@ -9703,8 +10318,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-643",
-    "sl": 643,
+    "id": "tx-684",
+    "sl": 684,
     "date": "07-07-2026 21:33:58",
     "valueDate": "07-07-2026",
     "desc": "SentIMPS618821628884Jyothsna/HDFCX6212/KKBKTrans",
@@ -9718,8 +10333,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-644",
-    "sl": 644,
+    "id": "tx-685",
+    "sl": 685,
     "date": "07-07-2026 19:37:02",
     "valueDate": "07-07-2026",
     "desc": "NEFT SBIN126188125598 CHINTAPALLI  SRINIVASAREDDY",
@@ -9733,8 +10348,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-645",
-    "sl": 645,
+    "id": "tx-686",
+    "sl": 686,
     "date": "07-07-2026 18:19:57",
     "valueDate": "07-07-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -9748,8 +10363,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-646",
-    "sl": 646,
+    "id": "tx-687",
+    "sl": 687,
     "date": "07-07-2026 18:12:52",
     "valueDate": "07-07-2026",
     "desc": "NEFT UBINE26188600203 APGB UBIN0CG7196",
@@ -9763,8 +10378,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-647",
-    "sl": 647,
+    "id": "tx-688",
+    "sl": 688,
     "date": "07-07-2026 13:09:36",
     "valueDate": "07-07-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 30-JUN-2026",
@@ -9778,8 +10393,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-648",
-    "sl": 648,
+    "id": "tx-689",
+    "sl": 689,
     "date": "07-07-2026 12:12:12",
     "valueDate": "07-07-2026",
     "desc": "UPI/SATYA  SURYA PR/618812253679/PaidViaKotakApp",
@@ -9793,8 +10408,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-649",
-    "sl": 649,
+    "id": "tx-690",
+    "sl": 690,
     "date": "07-07-2026 11:27:30",
     "valueDate": "07-07-2026",
     "desc": "UPI/Mr SURIBABU BAN/618811218648/PaidViaKotakApp",
@@ -9808,8 +10423,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-650",
-    "sl": 650,
+    "id": "tx-691",
+    "sl": 691,
     "date": "06-07-2026 18:59:09",
     "valueDate": "06-07-2026",
     "desc": "UPI/SHARMA  KARTHIK/618718701767/PaidViaKotakApp",
@@ -9823,8 +10438,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-651",
-    "sl": 651,
+    "id": "tx-692",
+    "sl": 692,
     "date": "06-07-2026 16:10:09",
     "valueDate": "06-07-2026",
     "desc": "MB: Sent NEFT/ Festa Solar/ AXIS / 923030044712",
@@ -9838,8 +10453,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-652",
-    "sl": 652,
+    "id": "tx-693",
+    "sl": 693,
     "date": "06-07-2026 11:30:13",
     "valueDate": "06-07-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -9853,8 +10468,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-653",
-    "sl": 653,
+    "id": "tx-694",
+    "sl": 694,
     "date": "05-07-2026 11:41:17",
     "valueDate": "05-07-2026",
     "desc": "SentIMPS618611401999Venkat Aku/UBINX5197/KKBKTrans",
@@ -9868,8 +10483,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-654",
-    "sl": 654,
+    "id": "tx-695",
+    "sl": 695,
     "date": "05-07-2026 08:13:09",
     "valueDate": "05-07-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -9883,8 +10498,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-655",
-    "sl": 655,
+    "id": "tx-696",
+    "sl": 696,
     "date": "04-07-2026 22:51:07",
     "valueDate": "04-07-2026",
     "desc": "SentIMPS618522285543Jyothsna/HDFCX6212/KKBKTrans",
@@ -9898,8 +10513,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-656",
-    "sl": 656,
+    "id": "tx-697",
+    "sl": 697,
     "date": "03-07-2026 17:06:57",
     "valueDate": "03-07-2026",
     "desc": "NEFT SBIN126184547019 KANDEPALLI  SUBRAHMANYAM SB",
@@ -9913,8 +10528,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-657",
-    "sl": 657,
+    "id": "tx-698",
+    "sl": 698,
     "date": "03-07-2026 15:45:11",
     "valueDate": "03-07-2026",
     "desc": "NEFT SBIN126184372922 POSINA  VENKATA RAMANA SBIN",
@@ -9928,8 +10543,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-658",
-    "sl": 658,
+    "id": "tx-699",
+    "sl": 699,
     "date": "03-07-2026 15:12:01",
     "valueDate": "03-07-2026",
     "desc": "MB: Sent NEFT/ Venkat Akula/ UNION B/ 741310000",
@@ -9943,8 +10558,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-659",
-    "sl": 659,
+    "id": "tx-700",
+    "sl": 700,
     "date": "02-07-2026 16:09:43",
     "valueDate": "02-07-2026",
     "desc": "NEFT SBIN526183277617 GURALA  NERELLU REDDY SBIN0",
@@ -9958,8 +10573,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-660",
-    "sl": 660,
+    "id": "tx-701",
+    "sl": 701,
     "date": "02-07-2026 15:10:22",
     "valueDate": "02-07-2026",
     "desc": "UPI-REMI-FAILED-618219495590-01-JUL-2026",
@@ -9973,8 +10588,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-661",
-    "sl": 661,
+    "id": "tx-702",
+    "sl": 702,
     "date": "02-07-2026 15:10:08",
     "valueDate": "02-07-2026",
     "desc": "UPI-REMI-FAILED-618219493631-01-JUL-2026",
@@ -9988,8 +10603,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-662",
-    "sl": 662,
+    "id": "tx-703",
+    "sl": 703,
     "date": "02-07-2026 12:06:43",
     "valueDate": "02-07-2026",
     "desc": "NEFT SBIN426183996712 ANISETTI  VARALAKSHMI SBIN0",
@@ -10003,8 +10618,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-663",
-    "sl": 663,
+    "id": "tx-704",
+    "sl": 704,
     "date": "01-07-2026 19:39:43",
     "valueDate": "01-07-2026",
     "desc": "UPI/SHARMA  KARTHIK/618219495590/PaidViaKotakApp",
@@ -10018,8 +10633,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-664",
-    "sl": 664,
+    "id": "tx-705",
+    "sl": 705,
     "date": "01-07-2026 19:38:18",
     "valueDate": "01-07-2026",
     "desc": "UPI/SHARMA  KARTHIK/618219493631/PaidViaKotakApp",
@@ -10033,8 +10648,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-665",
-    "sl": 665,
+    "id": "tx-706",
+    "sl": 706,
     "date": "01-07-2026 18:31:51",
     "valueDate": "01-07-2026",
     "desc": "UPI/GIDUTURI VEERAB/618218388122/Baby corn  GGH",
@@ -10048,8 +10663,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-666",
-    "sl": 666,
+    "id": "tx-707",
+    "sl": 707,
     "date": "01-07-2026 18:08:49",
     "valueDate": "01-07-2026",
     "desc": "NEFT SBIN426182302369 SATYA NARAYANA  SUNKARA SBI",
@@ -10063,8 +10678,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-667",
-    "sl": 667,
+    "id": "tx-708",
+    "sl": 708,
     "date": "01-07-2026 18:06:24",
     "valueDate": "01-07-2026",
     "desc": "NEFT SBIN426182298246 VISHNU  MALIREDDY SBIN00028",
@@ -10078,8 +10693,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-668",
-    "sl": 668,
+    "id": "tx-709",
+    "sl": 709,
     "date": "01-07-2026 13:09:51",
     "valueDate": "01-07-2026",
     "desc": "Recd:IMPS/618213621099/SKYENERGY2/KKBK/X7746/ReqPa",
@@ -10093,8 +10708,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-669",
-    "sl": 669,
+    "id": "tx-710",
+    "sl": 710,
     "date": "01-07-2026 11:11:35",
     "valueDate": "01-07-2026",
     "desc": "SentIMPS618211348004Jyothsna/HDFCX6212/KKBKTrans",
@@ -10108,8 +10723,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-670",
-    "sl": 670,
+    "id": "tx-711",
+    "sl": 711,
     "date": "01-07-2026 11:10:48",
     "valueDate": "01-07-2026",
     "desc": "MB: Sent NEFT/ durga vara / HDFC / 104210500332",
@@ -10123,8 +10738,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-671",
-    "sl": 671,
+    "id": "tx-712",
+    "sl": 712,
     "date": "01-07-2026 11:09:48",
     "valueDate": "01-07-2026",
     "desc": "MB: Sent NEFT/ Velnati Sub/ INDIA/ 6487862342/",
@@ -10138,8 +10753,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-672",
-    "sl": 672,
+    "id": "tx-713",
+    "sl": 713,
     "date": "30-06-2026 22:50:30",
     "valueDate": "30-06-2026",
     "desc": "MB: Sent NEFT/ gollakota n/ STATE/ 20243252044/",
@@ -10153,8 +10768,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-673",
-    "sl": 673,
+    "id": "tx-714",
+    "sl": 714,
     "date": "30-06-2026 22:49:45",
     "valueDate": "30-06-2026",
     "desc": "MB: Sent NEFT/ Venkat Akul/ UNION/ 741310000005",
@@ -10168,8 +10783,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-674",
-    "sl": 674,
+    "id": "tx-715",
+    "sl": 715,
     "date": "30-06-2026 22:48:51",
     "valueDate": "30-06-2026",
     "desc": "MB: Sent NEFT/ Venkata Ramana C/ STATE B/ 32559",
@@ -10183,8 +10798,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-675",
-    "sl": 675,
+    "id": "tx-716",
+    "sl": 716,
     "date": "30-06-2026 19:03:36",
     "valueDate": "30-06-2026",
     "desc": "RTGS UBINR22026063001394019 INWARD RTGS UBIN080",
@@ -10198,8 +10813,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-676",
-    "sl": 676,
+    "id": "tx-717",
+    "sl": 717,
     "date": "30-06-2026 18:05:38",
     "valueDate": "30-06-2026",
     "desc": "SentIMPS618118042915Vijay Kuma/SBINX5704/KKBKTrans",
@@ -10213,8 +10828,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-677",
-    "sl": 677,
+    "id": "tx-718",
+    "sl": 718,
     "date": "30-06-2026 17:37:47",
     "valueDate": "30-06-2026",
     "desc": "MB: Sent NEFT/ Jyothsna/ HDFC BA/ 501002228662",
@@ -10228,8 +10843,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-678",
-    "sl": 678,
+    "id": "tx-719",
+    "sl": 719,
     "date": "30-06-2026 16:48:32",
     "valueDate": "30-06-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 27-JUN-2026",
@@ -10243,8 +10858,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-679",
-    "sl": 679,
+    "id": "tx-720",
+    "sl": 720,
     "date": "30-06-2026 16:37:00",
     "valueDate": "30-06-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 24-JUN-2026",
@@ -10258,8 +10873,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-680",
-    "sl": 680,
+    "id": "tx-721",
+    "sl": 721,
     "date": "30-06-2026 16:36:51",
     "valueDate": "30-06-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 26-JUN-2026",
@@ -10273,8 +10888,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-681",
-    "sl": 681,
+    "id": "tx-722",
+    "sl": 722,
     "date": "30-06-2026 16:25:54",
     "valueDate": "30-06-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 23-JUN-2026",
@@ -10288,8 +10903,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-682",
-    "sl": 682,
+    "id": "tx-723",
+    "sl": 723,
     "date": "30-06-2026 16:09:48",
     "valueDate": "30-06-2026",
     "desc": "NEFT SBIN226181284633 VALLI RAMAKRISHNA  AMARADI",
@@ -10303,8 +10918,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-683",
-    "sl": 683,
+    "id": "tx-724",
+    "sl": 724,
     "date": "30-06-2026 12:27:54",
     "valueDate": "30-06-2026",
     "desc": "SentIMPS618112808200Jyothsna/HDFCX6212/KKBKTrans",
@@ -10318,8 +10933,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-684",
-    "sl": 684,
+    "id": "tx-725",
+    "sl": 725,
     "date": "30-06-2026 11:58:23",
     "valueDate": "30-06-2026",
     "desc": "UPI/SHARMA  KARTHIK/618111212774/PaidViaKotakApp",
@@ -10333,8 +10948,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-685",
-    "sl": 685,
+    "id": "tx-726",
+    "sl": 726,
     "date": "29-06-2026 15:35:37",
     "valueDate": "29-06-2026",
     "desc": "NEFT UBINE26180547383 APGB UBIN0CG7413",
@@ -10348,8 +10963,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-686",
-    "sl": 686,
+    "id": "tx-727",
+    "sl": 727,
     "date": "29-06-2026 10:33:25",
     "valueDate": "29-06-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -10363,8 +10978,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-687",
-    "sl": 687,
+    "id": "tx-728",
+    "sl": 728,
     "date": "29-06-2026 09:29:28",
     "valueDate": "29-06-2026",
     "desc": "MB: Sent NEFT/ eco power soluti/ STATE B/ 42726",
@@ -10378,8 +10993,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-688",
-    "sl": 688,
+    "id": "tx-729",
+    "sl": 729,
     "date": "27-06-2026 12:18:19",
     "valueDate": "27-06-2026",
     "desc": "SentIMPS617812684212Jyothsna/HDFCX6212/KKBKTrans",
@@ -10393,8 +11008,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-689",
-    "sl": 689,
+    "id": "tx-730",
+    "sl": 730,
     "date": "26-06-2026 19:29:43",
     "valueDate": "26-06-2026",
     "desc": "UPI/SHARMA  KARTHIK/617719511919/PaidViaKotakApp",
@@ -10408,8 +11023,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-690",
-    "sl": 690,
+    "id": "tx-731",
+    "sl": 731,
     "date": "26-06-2026 18:45:27",
     "valueDate": "26-06-2026",
     "desc": "UPI/SHARMA  KARTHIK/617718467277/PaidViaKotakApp",
@@ -10423,8 +11038,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-691",
-    "sl": 691,
+    "id": "tx-732",
+    "sl": 732,
     "date": "26-06-2026 18:08:53",
     "valueDate": "26-06-2026",
     "desc": "MB: Sent NEFT/ SolarTechRjy/ HDFC BA/ 502000936",
@@ -10438,8 +11053,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-692",
-    "sl": 692,
+    "id": "tx-733",
+    "sl": 733,
     "date": "26-06-2026 15:32:53",
     "valueDate": "26-06-2026",
     "desc": "UPI/PEDIREDLA VEERE/617715323396/PaidViaKotakApp",
@@ -10453,8 +11068,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-693",
-    "sl": 693,
+    "id": "tx-734",
+    "sl": 734,
     "date": "26-06-2026 13:07:10",
     "valueDate": "26-06-2026",
     "desc": "SentIMPS617713344227SVPKH ENTE/ICICX1119/KKBKTrans",
@@ -10468,8 +11083,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-694",
-    "sl": 694,
+    "id": "tx-735",
+    "sl": 735,
     "date": "26-06-2026 10:53:13",
     "valueDate": "26-06-2026",
     "desc": "SentIMPS617710280694Jyothsna/HDFCX6212/KKBKTrans",
@@ -10483,8 +11098,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-695",
-    "sl": 695,
+    "id": "tx-736",
+    "sl": 736,
     "date": "25-06-2026 16:47:08",
     "valueDate": "25-06-2026",
     "desc": "MB: Sent NEFT/ SVPKH ENTERPRISE/ ICICI B/ 77770",
@@ -10498,8 +11113,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-696",
-    "sl": 696,
+    "id": "tx-737",
+    "sl": 737,
     "date": "25-06-2026 16:27:01",
     "valueDate": "25-06-2026",
     "desc": "IB:Sent NEFT KKBKH26176659052/SOLARTECHRJY/HDFC",
@@ -10513,8 +11128,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-697",
-    "sl": 697,
+    "id": "tx-738",
+    "sl": 738,
     "date": "25-06-2026 13:36:10",
     "valueDate": "25-06-2026",
     "desc": "NEFT SBIN226176250635 PENUMALLU  SRINIVASA REDDY",
@@ -10528,8 +11143,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-698",
-    "sl": 698,
+    "id": "tx-739",
+    "sl": 739,
     "date": "24-06-2026 21:39:02",
     "valueDate": "24-06-2026",
     "desc": "MB: Sent NEFT/ EmpRamarajsbi/ STATE B/ 30167670",
@@ -10543,8 +11158,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-699",
-    "sl": 699,
+    "id": "tx-740",
+    "sl": 740,
     "date": "24-06-2026 19:18:33",
     "valueDate": "24-06-2026",
     "desc": "RTGS UBINR22026062401953175 INWARD RTGS UBIN080",
@@ -10558,8 +11173,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-700",
-    "sl": 700,
+    "id": "tx-741",
+    "sl": 741,
     "date": "24-06-2026 18:06:34",
     "valueDate": "24-06-2026",
     "desc": "NEFT CNRBH00141689154 A KONDA BABU CNRB0003652",
@@ -10573,8 +11188,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-701",
-    "sl": 701,
+    "id": "tx-742",
+    "sl": 742,
     "date": "24-06-2026 16:04:56",
     "valueDate": "24-06-2026",
     "desc": "SentIMPS617516528528Jyothsna/HDFCX6212/KKBKTrans",
@@ -10588,8 +11203,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-702",
-    "sl": 702,
+    "id": "tx-743",
+    "sl": 743,
     "date": "24-06-2026 13:17:34",
     "valueDate": "24-06-2026",
     "desc": "SentIMPS617513376035gollakota /SBINX2044/KKBKTrans",
@@ -10603,8 +11218,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-703",
-    "sl": 703,
+    "id": "tx-744",
+    "sl": 744,
     "date": "23-06-2026 21:49:06",
     "valueDate": "23-06-2026",
     "desc": "MB: Sent NEFT/ SolarTechRjy/ HDFC BA/ 502000936",
@@ -10618,8 +11233,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-704",
-    "sl": 704,
+    "id": "tx-745",
+    "sl": 745,
     "date": "23-06-2026 21:46:20",
     "valueDate": "23-06-2026",
     "desc": "MB: Sent RTGS/ SolarTechRjy/ HDFC BA/ 502000936",
@@ -10633,8 +11248,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-705",
-    "sl": 705,
+    "id": "tx-746",
+    "sl": 746,
     "date": "23-06-2026 16:17:08",
     "valueDate": "23-06-2026",
     "desc": "SentIMPS617416046704Velnati Su/IDIBX2342/KKBKTrans",
@@ -10648,8 +11263,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-706",
-    "sl": 706,
+    "id": "tx-747",
+    "sl": 747,
     "date": "23-06-2026 11:37:04",
     "valueDate": "23-06-2026",
     "desc": "NEFT UBINE26174518428 APGB UBIN0CG7413",
@@ -10663,8 +11278,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-707",
-    "sl": 707,
+    "id": "tx-748",
+    "sl": 748,
     "date": "22-06-2026 21:05:37",
     "valueDate": "22-06-2026",
     "desc": "NEFT IOBAN26173650347 REDDIPILLI  KONDALARAO IOBA",
@@ -10678,8 +11293,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-708",
-    "sl": 708,
+    "id": "tx-749",
+    "sl": 749,
     "date": "22-06-2026 16:38:05",
     "valueDate": "22-06-2026",
     "desc": "NEFT 002814591470 INWARD RTGS UBIN0800821",
@@ -10693,8 +11308,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-709",
-    "sl": 709,
+    "id": "tx-750",
+    "sl": 750,
     "date": "22-06-2026 15:29:00",
     "valueDate": "22-06-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 15-JUN-2026",
@@ -10708,8 +11323,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-710",
-    "sl": 710,
+    "id": "tx-751",
+    "sl": 751,
     "date": "22-06-2026 15:23:52",
     "valueDate": "22-06-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 12-JUN-2026",
@@ -10723,8 +11338,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-711",
-    "sl": 711,
+    "id": "tx-752",
+    "sl": 752,
     "date": "22-06-2026 15:11:05",
     "valueDate": "22-06-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 10-JUN-2026",
@@ -10738,8 +11353,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-712",
-    "sl": 712,
+    "id": "tx-753",
+    "sl": 753,
     "date": "22-06-2026 14:53:04",
     "valueDate": "22-06-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 07-JUN-2026",
@@ -10753,8 +11368,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-713",
-    "sl": 713,
+    "id": "tx-754",
+    "sl": 754,
     "date": "22-06-2026 14:43:17",
     "valueDate": "22-06-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 04-JUN-2026",
@@ -10768,8 +11383,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-714",
-    "sl": 714,
+    "id": "tx-755",
+    "sl": 755,
     "date": "20-06-2026 17:29:52",
     "valueDate": "20-06-2026",
     "desc": "UPI/THOTA SATYAVENI/617117871380/PaidViaKotakApp",
@@ -10783,8 +11398,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-715",
-    "sl": 715,
+    "id": "tx-756",
+    "sl": 756,
     "date": "20-06-2026 17:28:32",
     "valueDate": "20-06-2026",
     "desc": "MB: Sent NEFT/ Koppana Veera Ra/ THE AND/ 80601",
@@ -10798,8 +11413,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-716",
-    "sl": 716,
+    "id": "tx-757",
+    "sl": 757,
     "date": "20-06-2026 17:20:56",
     "valueDate": "20-06-2026",
     "desc": "MB: Sent NEFT/ SolarTechRjy/ HDFC BA/ 502000936",
@@ -10813,8 +11428,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-717",
-    "sl": 717,
+    "id": "tx-758",
+    "sl": 758,
     "date": "19-06-2026 22:13:01",
     "valueDate": "19-06-2026",
     "desc": "UPI/GALAKOTI VEERA /617022355654/PaidViaKotakApp",
@@ -10828,8 +11443,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-718",
-    "sl": 718,
+    "id": "tx-759",
+    "sl": 759,
     "date": "19-06-2026 19:04:38",
     "valueDate": "19-06-2026",
     "desc": "NEFT UBINE26170504168 APGB UBIN0CG7197",
@@ -10843,8 +11458,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-719",
-    "sl": 719,
+    "id": "tx-760",
+    "sl": 760,
     "date": "19-06-2026 13:13:42",
     "valueDate": "19-06-2026",
     "desc": "RTGS UBINR22026061901507577 INWARD RTGS UBIN080",
@@ -10858,8 +11473,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-720",
-    "sl": 720,
+    "id": "tx-761",
+    "sl": 761,
     "date": "18-06-2026 17:37:00",
     "valueDate": "18-06-2026",
     "desc": "NEFT SBIN526169696966 GONELA  SRINIVAS SBIN001299",
@@ -10873,8 +11488,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-721",
-    "sl": 721,
+    "id": "tx-762",
+    "sl": 762,
     "date": "18-06-2026 16:48:44",
     "valueDate": "18-06-2026",
     "desc": "RTGS UBINR22026061801454003 INWARD RTGS UBIN080",
@@ -10888,8 +11503,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-722",
-    "sl": 722,
+    "id": "tx-763",
+    "sl": 763,
     "date": "18-06-2026 13:10:55",
     "valueDate": "18-06-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -10903,8 +11518,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-723",
-    "sl": 723,
+    "id": "tx-764",
+    "sl": 764,
     "date": "17-06-2026 20:53:17",
     "valueDate": "17-06-2026",
     "desc": "MB: Sent NEFT/ EmpRamarajsbi/ STATE B/ 30167670",
@@ -10918,8 +11533,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-724",
-    "sl": 724,
+    "id": "tx-765",
+    "sl": 765,
     "date": "16-06-2026 11:27:11",
     "valueDate": "16-06-2026",
     "desc": "MB: Sent NEFT/ Vijay Kumar Pill/ STATE B/ 39692",
@@ -10933,8 +11548,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-725",
-    "sl": 725,
+    "id": "tx-766",
+    "sl": 766,
     "date": "15-06-2026 21:03:40",
     "valueDate": "15-06-2026",
     "desc": "NEFT BARBV26166205384 DASAM SIVA GANGADHAR BARB0P",
@@ -10948,8 +11563,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-726",
-    "sl": 726,
+    "id": "tx-767",
+    "sl": 767,
     "date": "15-06-2026 21:03:35",
     "valueDate": "15-06-2026",
     "desc": "NEFT IOBAN26166008501 ANGA TULASI CHAITANYA IOBA0",
@@ -10963,8 +11578,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-727",
-    "sl": 727,
+    "id": "tx-768",
+    "sl": 768,
     "date": "15-06-2026 17:36:22",
     "valueDate": "15-06-2026",
     "desc": "SentIMPS616617718977Jyothsna/HDFCX6212/KKBKTrans",
@@ -10978,8 +11593,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-728",
-    "sl": 728,
+    "id": "tx-769",
+    "sl": 769,
     "date": "15-06-2026 11:35:35",
     "valueDate": "15-06-2026",
     "desc": "NEFT SBIN126166387298 SURYA PRAKASH RAO  GONELA S",
@@ -10993,8 +11608,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-729",
-    "sl": 729,
+    "id": "tx-770",
+    "sl": 770,
     "date": "14-06-2026 23:06:03",
     "valueDate": "14-06-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -11008,8 +11623,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-730",
-    "sl": 730,
+    "id": "tx-771",
+    "sl": 771,
     "date": "14-06-2026 23:01:16",
     "valueDate": "14-06-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -11023,8 +11638,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-731",
-    "sl": 731,
+    "id": "tx-772",
+    "sl": 772,
     "date": "13-06-2026 14:28:40",
     "valueDate": "13-06-2026",
     "desc": "MB: Sent NEFT/ Festa Solar/ AXIS BA/ 9230300447",
@@ -11038,8 +11653,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-732",
-    "sl": 732,
+    "id": "tx-773",
+    "sl": 773,
     "date": "12-06-2026 16:06:18",
     "valueDate": "12-06-2026",
     "desc": "NEFT UBINE26163472589 APGB UBIN0CG7413",
@@ -11053,8 +11668,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-733",
-    "sl": 733,
+    "id": "tx-774",
+    "sl": 774,
     "date": "12-06-2026 15:35:59",
     "valueDate": "12-06-2026",
     "desc": "NEFT SBIN426163407362 ALAMURI  AMMAJI SBIN0003174",
@@ -11068,8 +11683,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-734",
-    "sl": 734,
+    "id": "tx-775",
+    "sl": 775,
     "date": "12-06-2026 15:35:24",
     "valueDate": "12-06-2026",
     "desc": "NEFT SBIN426163413427 ADAPA  VENKATA RAMANA SBIN0",
@@ -11083,8 +11698,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-735",
-    "sl": 735,
+    "id": "tx-776",
+    "sl": 776,
     "date": "12-06-2026 13:34:00",
     "valueDate": "12-06-2026",
     "desc": "SentIMPS616313381290gollakota /SBINX2044/KKBKTrans",
@@ -11098,8 +11713,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-736",
-    "sl": 736,
+    "id": "tx-777",
+    "sl": 777,
     "date": "11-06-2026 18:25:38",
     "valueDate": "11-06-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -11113,8 +11728,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-737",
-    "sl": 737,
+    "id": "tx-778",
+    "sl": 778,
     "date": "11-06-2026 17:39:55",
     "valueDate": "11-06-2026",
     "desc": "NEFT 002795360793 INWARD RTGS UBIN0804321",
@@ -11128,8 +11743,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-738",
-    "sl": 738,
+    "id": "tx-779",
+    "sl": 779,
     "date": "11-06-2026 17:37:28",
     "valueDate": "11-06-2026",
     "desc": "NEFT 002795431850 INWARD RTGS UBIN0804321",
@@ -11143,8 +11758,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-739",
-    "sl": 739,
+    "id": "tx-780",
+    "sl": 780,
     "date": "11-06-2026 17:28:57",
     "valueDate": "11-06-2026",
     "desc": "Recd:IMPS/616217781052/Ecowattsso/KKBK/X6604/ReqPa",
@@ -11158,8 +11773,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-740",
-    "sl": 740,
+    "id": "tx-781",
+    "sl": 781,
     "date": "11-06-2026 16:35:57",
     "valueDate": "11-06-2026",
     "desc": "NEFT UBINE26162467663 APGB UBIN0CG7413",
@@ -11173,8 +11788,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-741",
-    "sl": 741,
+    "id": "tx-782",
+    "sl": 782,
     "date": "11-06-2026 15:36:54",
     "valueDate": "11-06-2026",
     "desc": "NEFT SBIN326162188177 SATYA NARAYANA  SUNKARA SBI",
@@ -11188,8 +11803,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-742",
-    "sl": 742,
+    "id": "tx-783",
+    "sl": 783,
     "date": "11-06-2026 11:06:29",
     "valueDate": "11-06-2026",
     "desc": "NEFT UBINE26162464454 CBS CHEBROLU UBIN0CG7123",
@@ -11203,8 +11818,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-743",
-    "sl": 743,
+    "id": "tx-784",
+    "sl": 784,
     "date": "10-06-2026 16:43:51",
     "valueDate": "10-06-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -11218,8 +11833,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-744",
-    "sl": 744,
+    "id": "tx-785",
+    "sl": 785,
     "date": "10-06-2026 14:09:03",
     "valueDate": "10-06-2026",
     "desc": "SentIMPS616114025688Pantham Ve/SBINX2317/KKBKTrans",
@@ -11233,8 +11848,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-745",
-    "sl": 745,
+    "id": "tx-786",
+    "sl": 786,
     "date": "10-06-2026 14:07:35",
     "valueDate": "10-06-2026",
     "desc": "SentIMPS616114024507urdwa sola/BARBX1641/KKBKTrans",
@@ -11248,8 +11863,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-746",
-    "sl": 746,
+    "id": "tx-787",
+    "sl": 787,
     "date": "09-06-2026 18:08:30",
     "valueDate": "09-06-2026",
     "desc": "NEFT SBIN126160013663 BAVISETTI  RAMBABU SBIN0014",
@@ -11263,8 +11878,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-747",
-    "sl": 747,
+    "id": "tx-788",
+    "sl": 788,
     "date": "09-06-2026 17:38:22",
     "valueDate": "09-06-2026",
     "desc": "NEFT SBIN526160928924 TULASI RATANAM PIDAKA SBIN0",
@@ -11278,8 +11893,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-748",
-    "sl": 748,
+    "id": "tx-789",
+    "sl": 789,
     "date": "08-06-2026 13:43:42",
     "valueDate": "08-06-2026",
     "desc": "RTGS CNRBR52026060887978735 THEEDA JAGANMOHINI",
@@ -11293,8 +11908,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-749",
-    "sl": 749,
+    "id": "tx-790",
+    "sl": 790,
     "date": "08-06-2026 12:40:31",
     "valueDate": "08-06-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -11308,8 +11923,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-750",
-    "sl": 750,
+    "id": "tx-791",
+    "sl": 791,
     "date": "07-06-2026 09:15:58",
     "valueDate": "07-06-2026",
     "desc": "SentIMPS615809093963Jyothsna/HDFCX6212/KKBKTrans",
@@ -11323,8 +11938,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-751",
-    "sl": 751,
+    "id": "tx-792",
+    "sl": 792,
     "date": "07-06-2026 09:04:24",
     "valueDate": "07-06-2026",
     "desc": "MB: Sent NEFT/ SOLARTODAY/ BANK OF/ 33250200001",
@@ -11338,8 +11953,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-752",
-    "sl": 752,
+    "id": "tx-793",
+    "sl": 793,
     "date": "07-06-2026 09:02:44",
     "valueDate": "07-06-2026",
     "desc": "SentIMPS615809091120Nagaboyina/SBINX3939/KKBKTrans",
@@ -11353,8 +11968,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-753",
-    "sl": 753,
+    "id": "tx-794",
+    "sl": 794,
     "date": "07-06-2026 09:01:56",
     "valueDate": "07-06-2026",
     "desc": "SentIMPS615809090873Vijay Kuma/SBINX5704/KKBKTrans",
@@ -11368,8 +11983,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-754",
-    "sl": 754,
+    "id": "tx-795",
+    "sl": 795,
     "date": "06-06-2026 17:37:05",
     "valueDate": "06-06-2026",
     "desc": "NEFT UBINE26157446026 ANDHRA PRADESH GRAMEENA BAN",
@@ -11383,8 +11998,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-755",
-    "sl": 755,
+    "id": "tx-796",
+    "sl": 796,
     "date": "05-06-2026 11:25:26",
     "valueDate": "05-06-2026",
     "desc": "IB:Sent NEFT KKBKH26156816139/ECO POWER SOLUTION",
@@ -11398,8 +12013,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-756",
-    "sl": 756,
+    "id": "tx-797",
+    "sl": 797,
     "date": "05-06-2026 11:21:20",
     "valueDate": "05-06-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 30-MAY-2026",
@@ -11413,8 +12028,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-757",
-    "sl": 757,
+    "id": "tx-798",
+    "sl": 798,
     "date": "04-06-2026 18:22:36",
     "valueDate": "04-06-2026",
     "desc": "SentIMPS615518732508gollakota /SBINX2044/KKBKTrans",
@@ -11428,8 +12043,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-758",
-    "sl": 758,
+    "id": "tx-799",
+    "sl": 799,
     "date": "04-06-2026 15:42:13",
     "valueDate": "04-06-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -11443,8 +12058,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-759",
-    "sl": 759,
+    "id": "tx-800",
+    "sl": 800,
     "date": "04-06-2026 15:39:11",
     "valueDate": "04-06-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -11458,8 +12073,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-760",
-    "sl": 760,
+    "id": "tx-801",
+    "sl": 801,
     "date": "04-06-2026 15:36:09",
     "valueDate": "04-06-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -11473,8 +12088,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-761",
-    "sl": 761,
+    "id": "tx-802",
+    "sl": 802,
     "date": "02-06-2026 12:56:14",
     "valueDate": "02-06-2026",
     "desc": "RTGS UBINR22026060201093924 INWARD RTGS UBIN059",
@@ -11488,8 +12103,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-762",
-    "sl": 762,
+    "id": "tx-803",
+    "sl": 803,
     "date": "02-06-2026 12:28:12",
     "valueDate": "02-06-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -11503,8 +12118,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-763",
-    "sl": 763,
+    "id": "tx-804",
+    "sl": 804,
     "date": "01-06-2026 15:31:51",
     "valueDate": "01-06-2026",
     "desc": "IB:Sent NEFT KKBKH26152746247/RRENTERPRISES/UCO",
@@ -11518,8 +12133,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-764",
-    "sl": 764,
+    "id": "tx-805",
+    "sl": 805,
     "date": "01-06-2026 15:14:09",
     "valueDate": "01-06-2026",
     "desc": "IB:Sent NEFT KKBKH26152740009/VAJRASIMHA/UCO BAN",
@@ -11533,8 +12148,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-765",
-    "sl": 765,
+    "id": "tx-806",
+    "sl": 806,
     "date": "01-06-2026 12:21:57",
     "valueDate": "01-06-2026",
     "desc": "IB:31 STRUCTURS",
@@ -11548,8 +12163,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-766",
-    "sl": 766,
+    "id": "tx-807",
+    "sl": 807,
     "date": "30-05-2026 19:13:28",
     "valueDate": "30-05-2026",
     "desc": "RTGS BKIDR52026053000854351 BOI BKID0008652",
@@ -11563,8 +12178,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-767",
-    "sl": 767,
+    "id": "tx-808",
+    "sl": 808,
     "date": "30-05-2026 15:07:05",
     "valueDate": "30-05-2026",
     "desc": "SentIMPS615015637923Vijay Kuma/SBINX5704/KKBKTrans",
@@ -11578,8 +12193,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-768",
-    "sl": 768,
+    "id": "tx-809",
+    "sl": 809,
     "date": "30-05-2026 14:41:07",
     "valueDate": "30-05-2026",
     "desc": "IB:Sent NEFT KKBKH26150797513/DURGA VARA PRASAD",
@@ -11593,8 +12208,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-769",
-    "sl": 769,
+    "id": "tx-810",
+    "sl": 810,
     "date": "30-05-2026 14:40:00",
     "valueDate": "30-05-2026",
     "desc": "IB:Sent NEFT KKBKH26150797146/VELNATI SUBRAHMANY",
@@ -11608,8 +12223,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-770",
-    "sl": 770,
+    "id": "tx-811",
+    "sl": 811,
     "date": "30-05-2026 14:39:16",
     "valueDate": "30-05-2026",
     "desc": "IB:Sent NEFT KKBKH26150796950/GOLLAKOTA NAGARJUN",
@@ -11623,8 +12238,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-771",
-    "sl": 771,
+    "id": "tx-812",
+    "sl": 812,
     "date": "30-05-2026 14:37:20",
     "valueDate": "30-05-2026",
     "desc": "IB:Sent NEFT KKBKH26150796368/VENKAT AKULA/UNION",
@@ -11638,8 +12253,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-772",
-    "sl": 772,
+    "id": "tx-813",
+    "sl": 813,
     "date": "30-05-2026 14:36:31",
     "valueDate": "30-05-2026",
     "desc": "SentIMPS615014618178Venkata Ra/SBINX7739/IB IMPS T",
@@ -11653,8 +12268,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-773",
-    "sl": 773,
+    "id": "tx-814",
+    "sl": 814,
     "date": "30-05-2026 09:48:38",
     "valueDate": "30-05-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 25-MAY-2026",
@@ -11668,8 +12283,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-774",
-    "sl": 774,
+    "id": "tx-815",
+    "sl": 815,
     "date": "30-05-2026 09:35:47",
     "valueDate": "30-05-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 21-MAY-2026",
@@ -11683,8 +12298,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-775",
-    "sl": 775,
+    "id": "tx-816",
+    "sl": 816,
     "date": "30-05-2026 09:09:52",
     "valueDate": "30-05-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 18-MAY-2026",
@@ -11698,8 +12313,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-776",
-    "sl": 776,
+    "id": "tx-817",
+    "sl": 817,
     "date": "29-05-2026 18:32:29",
     "valueDate": "29-05-2026",
     "desc": "RTGS UBINR22026052901837181 INWARD RTGS UBIN081",
@@ -11713,8 +12328,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-777",
-    "sl": 777,
+    "id": "tx-818",
+    "sl": 818,
     "date": "29-05-2026 17:59:31",
     "valueDate": "29-05-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -11728,8 +12343,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-778",
-    "sl": 778,
+    "id": "tx-819",
+    "sl": 819,
     "date": "29-05-2026 14:22:48",
     "valueDate": "29-05-2026",
     "desc": "IB:Sent NEFT KKBKH26149980723/FESTA SOLAR/AXIS B",
@@ -11743,8 +12358,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-779",
-    "sl": 779,
+    "id": "tx-820",
+    "sl": 820,
     "date": "29-05-2026 09:29:43",
     "valueDate": "29-05-2026",
     "desc": "UPI/ABBIREDDY RAMAK/614909994441/PaidViaKotakApp",
@@ -11758,8 +12373,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-780",
-    "sl": 780,
+    "id": "tx-821",
+    "sl": 821,
     "date": "28-05-2026 19:48:52",
     "valueDate": "28-05-2026",
     "desc": "UPI/FASHION FACTORY/614819744743/PaidViaKotakApp",
@@ -11773,8 +12388,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-781",
-    "sl": 781,
+    "id": "tx-822",
+    "sl": 822,
     "date": "28-05-2026 17:25:27",
     "valueDate": "28-05-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -11788,8 +12403,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-782",
-    "sl": 782,
+    "id": "tx-823",
+    "sl": 823,
     "date": "27-05-2026 18:10:03",
     "valueDate": "27-05-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -11803,8 +12418,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-783",
-    "sl": 783,
+    "id": "tx-824",
+    "sl": 824,
     "date": "27-05-2026 15:43:34",
     "valueDate": "27-05-2026",
     "desc": "RTGS BARBR52026052700757735 DSR SOLAR ENTEPRISE",
@@ -11818,8 +12433,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-784",
-    "sl": 784,
+    "id": "tx-825",
+    "sl": 825,
     "date": "26-05-2026 19:40:19",
     "valueDate": "26-05-2026",
     "desc": "MB: Sent NEFT/ urdwa solar syst/ BANK OF/ 27860",
@@ -11833,8 +12448,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-785",
-    "sl": 785,
+    "id": "tx-826",
+    "sl": 826,
     "date": "26-05-2026 18:06:08",
     "valueDate": "26-05-2026",
     "desc": "NEFT UBINE26146387824 APGB UBIN0CG7141",
@@ -11848,8 +12463,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-786",
-    "sl": 786,
+    "id": "tx-827",
+    "sl": 827,
     "date": "25-05-2026 16:35:02",
     "valueDate": "25-05-2026",
     "desc": "IB:Sent NEFT KKBKH26145684581/SRI VAARAAAHI ENTE",
@@ -11863,8 +12478,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-787",
-    "sl": 787,
+    "id": "tx-828",
+    "sl": 828,
     "date": "25-05-2026 16:33:43",
     "valueDate": "25-05-2026",
     "desc": "IB:Sent NEFT KKBKH26145684160/NAGABOYINA VEERABA",
@@ -11878,8 +12493,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-788",
-    "sl": 788,
+    "id": "tx-829",
+    "sl": 829,
     "date": "25-05-2026 16:32:55",
     "valueDate": "25-05-2026",
     "desc": "SentIMPS614516868535durga vara/HDFCX3255/IB IMPS T",
@@ -11893,8 +12508,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-789",
-    "sl": 789,
+    "id": "tx-830",
+    "sl": 830,
     "date": "25-05-2026 14:39:59",
     "valueDate": "25-05-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 15-MAY-2026",
@@ -11908,8 +12523,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-790",
-    "sl": 790,
+    "id": "tx-831",
+    "sl": 831,
     "date": "25-05-2026 14:39:21",
     "valueDate": "25-05-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 17-MAY-2026",
@@ -11923,8 +12538,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-791",
-    "sl": 791,
+    "id": "tx-832",
+    "sl": 832,
     "date": "25-05-2026 14:13:42",
     "valueDate": "25-05-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 08-MAY-2026",
@@ -11938,8 +12553,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-792",
-    "sl": 792,
+    "id": "tx-833",
+    "sl": 833,
     "date": "25-05-2026 13:55:25",
     "valueDate": "25-05-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 06-MAY-2026",
@@ -11953,8 +12568,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-793",
-    "sl": 793,
+    "id": "tx-834",
+    "sl": 834,
     "date": "25-05-2026 13:52:45",
     "valueDate": "25-05-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 05-MAY-2026",
@@ -11968,8 +12583,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-794",
-    "sl": 794,
+    "id": "tx-835",
+    "sl": 835,
     "date": "25-05-2026 13:40:42",
     "valueDate": "25-05-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 04-MAY-2026",
@@ -11983,8 +12598,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-795",
-    "sl": 795,
+    "id": "tx-836",
+    "sl": 836,
     "date": "25-05-2026 13:27:55",
     "valueDate": "25-05-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 02-MAY-2026",
@@ -11998,8 +12613,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-796",
-    "sl": 796,
+    "id": "tx-837",
+    "sl": 837,
     "date": "22-05-2026 17:08:29",
     "valueDate": "22-05-2026",
     "desc": "NEFT UBINE26142371177 G APPARAO UBIN0CG7118",
@@ -12013,8 +12628,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-797",
-    "sl": 797,
+    "id": "tx-838",
+    "sl": 838,
     "date": "22-05-2026 13:56:30",
     "valueDate": "22-05-2026",
     "desc": "IB:Sent NEFT KKBKH26142632226/SOLAARK RENEWABLES",
@@ -12028,8 +12643,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-798",
-    "sl": 798,
+    "id": "tx-839",
+    "sl": 839,
     "date": "22-05-2026 13:53:21",
     "valueDate": "22-05-2026",
     "desc": "IB:Sent NEFT KKBKH26142631222/SUNTRANSPO/STATE B",
@@ -12043,8 +12658,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-799",
-    "sl": 799,
+    "id": "tx-840",
+    "sl": 840,
     "date": "21-05-2026 17:47:37",
     "valueDate": "21-05-2026",
     "desc": "SentIMPS614117161841Nagaboyina/SBINX3939/KKBKTrans",
@@ -12058,8 +12673,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-800",
-    "sl": 800,
+    "id": "tx-841",
+    "sl": 841,
     "date": "21-05-2026 17:04:56",
     "valueDate": "21-05-2026",
     "desc": "NEFT UBINE26141364104 APGB SANKHAVARAM UBIN0CG719",
@@ -12073,8 +12688,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-801",
-    "sl": 801,
+    "id": "tx-842",
+    "sl": 842,
     "date": "21-05-2026 12:05:13",
     "valueDate": "21-05-2026",
     "desc": "NEFT SBIN426141859486 SHAIK  SATTAR SAHEB SBIN002",
@@ -12088,8 +12703,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-802",
-    "sl": 802,
+    "id": "tx-843",
+    "sl": 843,
     "date": "21-05-2026 12:04:58",
     "valueDate": "21-05-2026",
     "desc": "NEFT SBIN426141860125 SHEIK MAHABOOB BASHA SBIN00",
@@ -12103,8 +12718,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-803",
-    "sl": 803,
+    "id": "tx-844",
+    "sl": 844,
     "date": "20-05-2026 21:55:48",
     "valueDate": "20-05-2026",
     "desc": "MB: Sent NEFT/ durga vara prasa/ ICICI B/ 00690",
@@ -12118,8 +12733,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-804",
-    "sl": 804,
+    "id": "tx-845",
+    "sl": 845,
     "date": "20-05-2026 17:36:00",
     "valueDate": "20-05-2026",
     "desc": "NEFT SBIN426140379136 PRABHAVATHI  ENAMALA SBIN00",
@@ -12133,8 +12748,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-805",
-    "sl": 805,
+    "id": "tx-846",
+    "sl": 846,
     "date": "20-05-2026 17:35:58",
     "valueDate": "20-05-2026",
     "desc": "NEFT SBIN426140388043 BABU  G R SBIN0003187",
@@ -12148,8 +12763,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-806",
-    "sl": 806,
+    "id": "tx-847",
+    "sl": 847,
     "date": "20-05-2026 17:35:43",
     "valueDate": "20-05-2026",
     "desc": "NEFT SBIN426140379713 SUBHASHINI  ACHANNAGARI SBI",
@@ -12163,8 +12778,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-807",
-    "sl": 807,
+    "id": "tx-848",
+    "sl": 848,
     "date": "20-05-2026 17:35:00",
     "valueDate": "20-05-2026",
     "desc": "NEFT SBIN426140386052 A  SARITHA SBIN0003187",
@@ -12178,8 +12793,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-808",
-    "sl": 808,
+    "id": "tx-849",
+    "sl": 849,
     "date": "20-05-2026 17:32:44",
     "valueDate": "20-05-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -12193,8 +12808,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-809",
-    "sl": 809,
+    "id": "tx-850",
+    "sl": 850,
     "date": "20-05-2026 17:07:57",
     "valueDate": "20-05-2026",
     "desc": "NEFT SBIN426140272544 YARRAMILLI  VARALAKSHMI SBI",
@@ -12208,8 +12823,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-810",
-    "sl": 810,
+    "id": "tx-851",
+    "sl": 851,
     "date": "19-05-2026 17:37:06",
     "valueDate": "19-05-2026",
     "desc": "NEFT 002751751505 INWARD RTGS UBIN0805581",
@@ -12223,8 +12838,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-811",
-    "sl": 811,
+    "id": "tx-852",
+    "sl": 852,
     "date": "19-05-2026 16:35:54",
     "valueDate": "19-05-2026",
     "desc": "NEFT SBIN326139187917 SRINU  PENKE SBIN0008264",
@@ -12238,8 +12853,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-812",
-    "sl": 812,
+    "id": "tx-853",
+    "sl": 853,
     "date": "19-05-2026 09:39:26",
     "valueDate": "19-05-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -12253,8 +12868,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-813",
-    "sl": 813,
+    "id": "tx-854",
+    "sl": 854,
     "date": "18-05-2026 19:36:25",
     "valueDate": "18-05-2026",
     "desc": "NEFT SBIN226138371623 VENKATA RAMANA  MADIMI SBIN",
@@ -12268,8 +12883,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-814",
-    "sl": 814,
+    "id": "tx-855",
+    "sl": 855,
     "date": "18-05-2026 18:35:03",
     "valueDate": "18-05-2026",
     "desc": "NEFT 002749991463 INWARD RTGS UBIN0800821",
@@ -12283,8 +12898,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-815",
-    "sl": 815,
+    "id": "tx-856",
+    "sl": 856,
     "date": "18-05-2026 17:06:30",
     "valueDate": "18-05-2026",
     "desc": "NEFT UBINE26138343621 TIGIRIPALLI PRASANTH UBIN0C",
@@ -12298,8 +12913,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-816",
-    "sl": 816,
+    "id": "tx-857",
+    "sl": 857,
     "date": "18-05-2026 07:30:07",
     "valueDate": "18-05-2026",
     "desc": "SentIMPS613807183095/UTIBX2445/KKBKTrans",
@@ -12313,8 +12928,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-817",
-    "sl": 817,
+    "id": "tx-858",
+    "sl": 858,
     "date": "18-05-2026 07:26:47",
     "valueDate": "18-05-2026",
     "desc": "MB: Sent NEFT/ VenkatrajuGaruAk/ STATE B/ 62089",
@@ -12328,8 +12943,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-818",
-    "sl": 818,
+    "id": "tx-859",
+    "sl": 859,
     "date": "17-05-2026 18:41:31",
     "valueDate": "17-05-2026",
     "desc": "SentIMPS613718080481/ICICX3304/KKBKTrans",
@@ -12343,8 +12958,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-819",
-    "sl": 819,
+    "id": "tx-860",
+    "sl": 860,
     "date": "16-05-2026 21:33:27",
     "valueDate": "16-05-2026",
     "desc": "NEFT IOBAN26136602761 KOKA SATYA MOHAN RAO K RAMA",
@@ -12358,8 +12973,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-820",
-    "sl": 820,
+    "id": "tx-861",
+    "sl": 861,
     "date": "16-05-2026 19:40:42",
     "valueDate": "16-05-2026",
     "desc": "MB: Sent NEFT/ Jyothsna/ HDFC BA/ 501002228662",
@@ -12373,8 +12988,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-821",
-    "sl": 821,
+    "id": "tx-862",
+    "sl": 862,
     "date": "16-05-2026 19:39:54",
     "valueDate": "16-05-2026",
     "desc": "MB: Sent NEFT/ durga vara prasa/ ICICI B/ 00690",
@@ -12388,8 +13003,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-822",
-    "sl": 822,
+    "id": "tx-863",
+    "sl": 863,
     "date": "16-05-2026 19:39:27",
     "valueDate": "16-05-2026",
     "desc": "MB: Sent NEFT/ EmpRamarajsbi/ STATE B/ 30167670",
@@ -12403,8 +13018,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-823",
-    "sl": 823,
+    "id": "tx-864",
+    "sl": 864,
     "date": "16-05-2026 19:38:48",
     "valueDate": "16-05-2026",
     "desc": "MB: Sent NEFT/ VenkatrajuGaruAk/ STATE B/ 62089",
@@ -12418,8 +13033,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-824",
-    "sl": 824,
+    "id": "tx-865",
+    "sl": 865,
     "date": "16-05-2026 19:38:00",
     "valueDate": "16-05-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -12433,8 +13048,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-825",
-    "sl": 825,
+    "id": "tx-866",
+    "sl": 866,
     "date": "16-05-2026 16:22:06",
     "valueDate": "16-05-2026",
     "desc": "Recd:IMPS/613616408731/BOTTAGANGA/KKBK/X9586/IMPS",
@@ -12448,8 +13063,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-826",
-    "sl": 826,
+    "id": "tx-867",
+    "sl": 867,
     "date": "15-05-2026 16:08:41",
     "valueDate": "15-05-2026",
     "desc": "NEFT SBIN426135475830 ADAPA  VENKATA RAMANA SBIN0",
@@ -12463,8 +13078,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-827",
-    "sl": 827,
+    "id": "tx-868",
+    "sl": 868,
     "date": "15-05-2026 14:37:21",
     "valueDate": "15-05-2026",
     "desc": "NEFT CNRBH00132278471 MUDUNURIKAVITA CNRB0009203",
@@ -12478,8 +13093,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-828",
-    "sl": 828,
+    "id": "tx-869",
+    "sl": 869,
     "date": "15-05-2026 11:34:38",
     "valueDate": "15-05-2026",
     "desc": "NEFT SBIN426135036119 SWAMIREDDY  NAGESWARARAO SB",
@@ -12493,8 +13108,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-829",
-    "sl": 829,
+    "id": "tx-870",
+    "sl": 870,
     "date": "15-05-2026 09:56:37",
     "valueDate": "15-05-2026",
     "desc": "SentIMPS613509881704EmpRamaraj/SBINX0018/IB IMPS T",
@@ -12508,8 +13123,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-830",
-    "sl": 830,
+    "id": "tx-871",
+    "sl": 871,
     "date": "15-05-2026 09:55:24",
     "valueDate": "15-05-2026",
     "desc": "REV:IMPS 31067670018 Ref 613509881219",
@@ -12523,8 +13138,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-831",
-    "sl": 831,
+    "id": "tx-872",
+    "sl": 872,
     "date": "15-05-2026 09:55:24",
     "valueDate": "15-05-2026",
     "desc": "SentIMPS613509881219EmpRamaraj/SBINX0018/IB   MARG",
@@ -12538,8 +13153,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-832",
-    "sl": 832,
+    "id": "tx-873",
+    "sl": 873,
     "date": "14-05-2026 21:00:10",
     "valueDate": "14-05-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -12553,8 +13168,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-833",
-    "sl": 833,
+    "id": "tx-874",
+    "sl": 874,
     "date": "14-05-2026 18:37:42",
     "valueDate": "14-05-2026",
     "desc": "NEFT SBIN326134663632 BETHA  VENKATALAKSHMI SBIN0",
@@ -12568,8 +13183,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-834",
-    "sl": 834,
+    "id": "tx-875",
+    "sl": 875,
     "date": "14-05-2026 13:17:37",
     "valueDate": "14-05-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -12583,8 +13198,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-835",
-    "sl": 835,
+    "id": "tx-876",
+    "sl": 876,
     "date": "13-05-2026 20:09:10",
     "valueDate": "13-05-2026",
     "desc": "MB: Sent RTGS/ durga vara prasa/ ICICI B/ 00690",
@@ -12598,8 +13213,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-836",
-    "sl": 836,
+    "id": "tx-877",
+    "sl": 877,
     "date": "13-05-2026 20:03:47",
     "valueDate": "13-05-2026",
     "desc": "NEFT SBIN226133751120 VIJAYA SEKHAR  BEERA SBIN00",
@@ -12613,8 +13228,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-837",
-    "sl": 837,
+    "id": "tx-878",
+    "sl": 878,
     "date": "13-05-2026 17:07:56",
     "valueDate": "13-05-2026",
     "desc": "NEFT SBIN226133346205 ANISETTI  VENKATAREDDY SBIN",
@@ -12628,8 +13243,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-838",
-    "sl": 838,
+    "id": "tx-879",
+    "sl": 879,
     "date": "13-05-2026 16:37:22",
     "valueDate": "13-05-2026",
     "desc": "IB:Sent NEFT KKBKH26133984286/KOPPANA VEERA RAGH",
@@ -12643,8 +13258,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-839",
-    "sl": 839,
+    "id": "tx-880",
+    "sl": 880,
     "date": "13-05-2026 15:36:49",
     "valueDate": "13-05-2026",
     "desc": "NEFT SBIN226133161228 GANTA  SRINU SBIN0008264",
@@ -12658,8 +13273,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-840",
-    "sl": 840,
+    "id": "tx-881",
+    "sl": 881,
     "date": "13-05-2026 13:11:35",
     "valueDate": "13-05-2026",
     "desc": "NEFT SBIN126133888794 TD VENKATA SATYANARAYANA SB",
@@ -12673,8 +13288,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-841",
-    "sl": 841,
+    "id": "tx-882",
+    "sl": 882,
     "date": "12-05-2026 19:39:59",
     "valueDate": "12-05-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -12688,8 +13303,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-842",
-    "sl": 842,
+    "id": "tx-883",
+    "sl": 883,
     "date": "12-05-2026 18:09:13",
     "valueDate": "12-05-2026",
     "desc": "NEFT BARBP26132927072 PALIVELA SATYAVATHI BARB0PI",
@@ -12703,8 +13318,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-843",
-    "sl": 843,
+    "id": "tx-884",
+    "sl": 884,
     "date": "12-05-2026 16:35:27",
     "valueDate": "12-05-2026",
     "desc": "NEFT SBIN126132097234 YARRAMILLI  VARALAKSHMI SBI",
@@ -12718,8 +13333,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-844",
-    "sl": 844,
+    "id": "tx-885",
+    "sl": 885,
     "date": "12-05-2026 15:36:47",
     "valueDate": "12-05-2026",
     "desc": "NEFT SBIN526132875856 PENUMALLU  SUBBI REDDY SBIN",
@@ -12733,8 +13348,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-845",
-    "sl": 845,
+    "id": "tx-886",
+    "sl": 886,
     "date": "12-05-2026 15:36:18",
     "valueDate": "12-05-2026",
     "desc": "NEFT SBIN526132875516 NARAYANA RAO  KADIMISETTI S",
@@ -12748,8 +13363,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-846",
-    "sl": 846,
+    "id": "tx-887",
+    "sl": 887,
     "date": "11-05-2026 18:04:48",
     "valueDate": "11-05-2026",
     "desc": "Recd:IMPS/613118540407/Ecowattsso/KKBK/X6604/ReqPa",
@@ -12763,8 +13378,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-847",
-    "sl": 847,
+    "id": "tx-888",
+    "sl": 888,
     "date": "11-05-2026 10:17:26",
     "valueDate": "11-05-2026",
     "desc": "MB: Sent NEFT/ Karthik Vasamset/ STATE B/ 43800",
@@ -12778,8 +13393,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-848",
-    "sl": 848,
+    "id": "tx-889",
+    "sl": 889,
     "date": "11-05-2026 10:16:55",
     "valueDate": "11-05-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -12793,8 +13408,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-849",
-    "sl": 849,
+    "id": "tx-890",
+    "sl": 890,
     "date": "11-05-2026 10:15:25",
     "valueDate": "11-05-2026",
     "desc": "MB: Sent NEFT/ Pantham Ven/ STATE/ 30743672317/",
@@ -12808,8 +13423,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-850",
-    "sl": 850,
+    "id": "tx-891",
+    "sl": 891,
     "date": "08-05-2026 23:02:43",
     "valueDate": "08-05-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -12823,8 +13438,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-851",
-    "sl": 851,
+    "id": "tx-892",
+    "sl": 892,
     "date": "08-05-2026 17:37:55",
     "valueDate": "08-05-2026",
     "desc": "NEFT UBINE26128289088 APGB CBS UBIN0CG7402",
@@ -12838,8 +13453,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-852",
-    "sl": 852,
+    "id": "tx-893",
+    "sl": 893,
     "date": "08-05-2026 17:03:04",
     "valueDate": "08-05-2026",
     "desc": "UPI/GALAKOTI VEERA /612817259373/PaidViaKotakApp",
@@ -12853,8 +13468,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-853",
-    "sl": 853,
+    "id": "tx-894",
+    "sl": 894,
     "date": "08-05-2026 13:58:02",
     "valueDate": "08-05-2026",
     "desc": "UPI/ATTULURI SRIRAM/612813109597/PaidViaKotakApp",
@@ -12868,8 +13483,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-854",
-    "sl": 854,
+    "id": "tx-895",
+    "sl": 895,
     "date": "08-05-2026 13:32:20",
     "valueDate": "08-05-2026",
     "desc": "SentIMPS612813179404/ICICX4317/KKBKTrans",
@@ -12883,8 +13498,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-855",
-    "sl": 855,
+    "id": "tx-896",
+    "sl": 896,
     "date": "08-05-2026 13:06:37",
     "valueDate": "08-05-2026",
     "desc": "NEFT SBIN226128253849 ECO WATTS SOLAR SOLUTIONS S",
@@ -12898,8 +13513,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-856",
-    "sl": 856,
+    "id": "tx-897",
+    "sl": 897,
     "date": "07-05-2026 19:56:30",
     "valueDate": "07-05-2026",
     "desc": "IB:Sent NEFT KKBKH26127605798/URDWA SOLAR SYSTEM",
@@ -12913,8 +13528,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-857",
-    "sl": 857,
+    "id": "tx-898",
+    "sl": 898,
     "date": "07-05-2026 18:26:13",
     "valueDate": "07-05-2026",
     "desc": "IB:Sent NEFT KKBKH26127973819/SOLAARK RENEWABLES",
@@ -12928,8 +13543,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-858",
-    "sl": 858,
+    "id": "tx-899",
+    "sl": 899,
     "date": "07-05-2026 17:56:03",
     "valueDate": "07-05-2026",
     "desc": "RTGS UBINR22026050701059127 INWARD RTGS UBIN080",
@@ -12943,8 +13558,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-859",
-    "sl": 859,
+    "id": "tx-900",
+    "sl": 900,
     "date": "07-05-2026 11:19:29",
     "valueDate": "07-05-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 30-APR-2026",
@@ -12958,8 +13573,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-860",
-    "sl": 860,
+    "id": "tx-901",
+    "sl": 901,
     "date": "07-05-2026 11:13:47",
     "valueDate": "07-05-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 29-APR-2026",
@@ -12973,8 +13588,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-861",
-    "sl": 861,
+    "id": "tx-902",
+    "sl": 902,
     "date": "06-05-2026 19:02:55",
     "valueDate": "06-05-2026",
     "desc": "MB: Sent RTGS/ Koppana Veera Ra/ THE AND/ 80601",
@@ -12988,8 +13603,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-862",
-    "sl": 862,
+    "id": "tx-903",
+    "sl": 903,
     "date": "06-05-2026 19:01:10",
     "valueDate": "06-05-2026",
     "desc": "MB: Sent NEFT/ Koppana Veera Ra/ THE AND/ 80601",
@@ -13003,8 +13618,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-863",
-    "sl": 863,
+    "id": "tx-904",
+    "sl": 904,
     "date": "06-05-2026 18:49:49",
     "valueDate": "06-05-2026",
     "desc": "Recd:IMPS/612618809697/DURGA VARA/KKBK/X3304/IMPS",
@@ -13018,8 +13633,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-864",
-    "sl": 864,
+    "id": "tx-905",
+    "sl": 905,
     "date": "06-05-2026 18:36:35",
     "valueDate": "06-05-2026",
     "desc": "Recd:IMPS/612618777975/DURGA VARA/KKBK/X3304/IMPS",
@@ -13033,8 +13648,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-865",
-    "sl": 865,
+    "id": "tx-906",
+    "sl": 906,
     "date": "06-05-2026 17:30:34",
     "valueDate": "06-05-2026",
     "desc": "SentIMPS612617127579/SBINX3939/KKBKTrans",
@@ -13048,8 +13663,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-866",
-    "sl": 866,
+    "id": "tx-907",
+    "sl": 907,
     "date": "06-05-2026 14:50:12",
     "valueDate": "06-05-2026",
     "desc": "RTGS BARBR52026050600915683 SUNRAY SOLAR GREEN",
@@ -13063,8 +13678,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-867",
-    "sl": 867,
+    "id": "tx-908",
+    "sl": 908,
     "date": "06-05-2026 14:07:08",
     "valueDate": "06-05-2026",
     "desc": "SentIMPS612614992222Festa Sola/UTIBX2445/IB   ACDB",
@@ -13078,8 +13693,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-868",
-    "sl": 868,
+    "id": "tx-909",
+    "sl": 909,
     "date": "06-05-2026 10:36:38",
     "valueDate": "06-05-2026",
     "desc": "NEFT CNRBH00129733893 M SUBHASHINI CNRB0004500",
@@ -13093,8 +13708,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-869",
-    "sl": 869,
+    "id": "tx-910",
+    "sl": 910,
     "date": "06-05-2026 09:10:55",
     "valueDate": "06-05-2026",
     "desc": "UPI/GALAKOTI VEERA /612609849678/PaidViaKotakApp",
@@ -13108,8 +13723,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-870",
-    "sl": 870,
+    "id": "tx-911",
+    "sl": 911,
     "date": "06-05-2026 09:06:33",
     "valueDate": "06-05-2026",
     "desc": "NEFT 0506I29866737781 SRI IBKL0NEFT01",
@@ -13123,8 +13738,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-871",
-    "sl": 871,
+    "id": "tx-912",
+    "sl": 912,
     "date": "05-05-2026 18:36:17",
     "valueDate": "05-05-2026",
     "desc": "NEFT CNRBH00129665925 M SARATH CHANDRA REDDY CNRB",
@@ -13138,8 +13753,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-872",
-    "sl": 872,
+    "id": "tx-913",
+    "sl": 913,
     "date": "05-05-2026 17:11:37",
     "valueDate": "05-05-2026",
     "desc": "SentIMPS612517568898durga vara/ICICX3304/IB   LOAN",
@@ -13153,8 +13768,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-873",
-    "sl": 873,
+    "id": "tx-914",
+    "sl": 914,
     "date": "04-05-2026 20:15:04",
     "valueDate": "04-05-2026",
     "desc": "SentIMPS612420060940/SBINX2044/KKBKTrans",
@@ -13168,8 +13783,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-874",
-    "sl": 874,
+    "id": "tx-915",
+    "sl": 915,
     "date": "04-05-2026 16:08:42",
     "valueDate": "04-05-2026",
     "desc": "NEFT SBIN126124188012 ANISETTI  RAMACHANDRA RATNA",
@@ -13183,8 +13798,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-875",
-    "sl": 875,
+    "id": "tx-916",
+    "sl": 916,
     "date": "04-05-2026 12:32:48",
     "valueDate": "04-05-2026",
     "desc": "MB: Sent NEFT/ EmpRamarajsbi/ STATE B/ 30167670",
@@ -13198,8 +13813,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-876",
-    "sl": 876,
+    "id": "tx-917",
+    "sl": 917,
     "date": "04-05-2026 10:53:33",
     "valueDate": "04-05-2026",
     "desc": "SentIMPS612410695243/SBINX3939/KKBKTrans",
@@ -13213,8 +13828,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-877",
-    "sl": 877,
+    "id": "tx-918",
+    "sl": 918,
     "date": "03-05-2026 13:31:17",
     "valueDate": "03-05-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -13228,8 +13843,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-878",
-    "sl": 878,
+    "id": "tx-919",
+    "sl": 919,
     "date": "02-05-2026 20:48:26",
     "valueDate": "02-05-2026",
     "desc": "SentIMPS612220196786/SBINX3763/KKBKTrans",
@@ -13243,8 +13858,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-879",
-    "sl": 879,
+    "id": "tx-920",
+    "sl": 920,
     "date": "02-05-2026 19:07:30",
     "valueDate": "02-05-2026",
     "desc": "NEFT SBIN526122138964 LAKSHMANA RAO  PULLA SBIN00",
@@ -13258,8 +13873,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-880",
-    "sl": 880,
+    "id": "tx-921",
+    "sl": 921,
     "date": "02-05-2026 14:27:17",
     "valueDate": "02-05-2026",
     "desc": "MB: Sent NEFT/ Festa Solar/ AXIS BA/ 9230300447",
@@ -13273,8 +13888,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-881",
-    "sl": 881,
+    "id": "tx-922",
+    "sl": 922,
     "date": "01-05-2026 14:46:43",
     "valueDate": "01-05-2026",
     "desc": "IB:INSTALLATION",
@@ -13288,8 +13903,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-882",
-    "sl": 882,
+    "id": "tx-923",
+    "sl": 923,
     "date": "01-05-2026 14:44:56",
     "valueDate": "01-05-2026",
     "desc": "IB:INSTALLATION",
@@ -13303,8 +13918,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-883",
-    "sl": 883,
+    "id": "tx-924",
+    "sl": 924,
     "date": "01-05-2026 14:42:33",
     "valueDate": "01-05-2026",
     "desc": "IB:SALARY TEJO BHARAT",
@@ -13318,8 +13933,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-884",
-    "sl": 884,
+    "id": "tx-925",
+    "sl": 925,
     "date": "01-05-2026 14:40:36",
     "valueDate": "01-05-2026",
     "desc": "IB:SALARY TEJO BHARAT",
@@ -13333,8 +13948,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-885",
-    "sl": 885,
+    "id": "tx-926",
+    "sl": 926,
     "date": "01-05-2026 14:38:49",
     "valueDate": "01-05-2026",
     "desc": "IB:SALARY TEJO BHARAT",
@@ -13348,8 +13963,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-886",
-    "sl": 886,
+    "id": "tx-927",
+    "sl": 927,
     "date": "01-05-2026 14:37:37",
     "valueDate": "01-05-2026",
     "desc": "IB:SALARY TEJO BHARAT",
@@ -13363,8 +13978,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-887",
-    "sl": 887,
+    "id": "tx-928",
+    "sl": 928,
     "date": "30-04-2026 18:41:00",
     "valueDate": "30-04-2026",
     "desc": "NEFT IOBAN26120628228 KONDEMPUDI SATYAVENI IOBA00",
@@ -13378,8 +13993,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-888",
-    "sl": 888,
+    "id": "tx-929",
+    "sl": 929,
     "date": "30-04-2026 16:39:49",
     "valueDate": "30-04-2026",
     "desc": "IB:HAND LOAN",
@@ -13393,8 +14008,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-889",
-    "sl": 889,
+    "id": "tx-930",
+    "sl": 930,
     "date": "30-04-2026 16:37:32",
     "valueDate": "30-04-2026",
     "desc": "IB:KOPPANA RAGHAVA",
@@ -13408,8 +14023,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-890",
-    "sl": 890,
+    "id": "tx-931",
+    "sl": 931,
     "date": "30-04-2026 15:55:07",
     "valueDate": "30-04-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 27-APR-2026",
@@ -13423,8 +14038,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-891",
-    "sl": 891,
+    "id": "tx-932",
+    "sl": 932,
     "date": "30-04-2026 11:49:54",
     "valueDate": "30-04-2026",
     "desc": "IB:CABLES",
@@ -13438,8 +14053,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-892",
-    "sl": 892,
+    "id": "tx-933",
+    "sl": 933,
     "date": "30-04-2026 11:44:51",
     "valueDate": "30-04-2026",
     "desc": "SentIMPS612011824230Nagaboyina/SBINX3939/IB   STRU",
@@ -13453,8 +14068,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-893",
-    "sl": 893,
+    "id": "tx-934",
+    "sl": 934,
     "date": "30-04-2026 11:41:41",
     "valueDate": "30-04-2026",
     "desc": "SentIMPS612011822201durga vara/HDFCX3255/IB   SALA",
@@ -13468,8 +14083,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-894",
-    "sl": 894,
+    "id": "tx-935",
+    "sl": 935,
     "date": "29-04-2026 22:08:25",
     "valueDate": "29-04-2026",
     "desc": "PCD/5389/WWW AMAZON IN/1243054000290426/22:08",
@@ -13483,8 +14098,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-895",
-    "sl": 895,
+    "id": "tx-936",
+    "sl": 936,
     "date": "29-04-2026 22:01:25",
     "valueDate": "29-04-2026",
     "desc": "SentIMPS611922652287durga vara/HDFCX3255/IB   HDFC",
@@ -13498,8 +14113,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-896",
-    "sl": 896,
+    "id": "tx-937",
+    "sl": 937,
     "date": "29-04-2026 21:46:41",
     "valueDate": "29-04-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -13513,8 +14128,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-897",
-    "sl": 897,
+    "id": "tx-938",
+    "sl": 938,
     "date": "29-04-2026 21:35:42",
     "valueDate": "29-04-2026",
     "desc": "PG PANELS DREAMPLUG PAYTECH SO",
@@ -13528,8 +14143,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-898",
-    "sl": 898,
+    "id": "tx-939",
+    "sl": 939,
     "date": "29-04-2026 16:37:48",
     "valueDate": "29-04-2026",
     "desc": "NEFT CNRBH00128196126 SL OL RTGS NEFT PMT ENS 0 C",
@@ -13543,8 +14158,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-899",
-    "sl": 899,
+    "id": "tx-940",
+    "sl": 940,
     "date": "29-04-2026 12:35:54",
     "valueDate": "29-04-2026",
     "desc": "NEFT SBIN526119155194 TULASI RATANAM PIDAKA SBIN0",
@@ -13558,8 +14173,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-900",
-    "sl": 900,
+    "id": "tx-941",
+    "sl": 941,
     "date": "28-04-2026 19:34:01",
     "valueDate": "28-04-2026",
     "desc": "RTGS UBINR22026042801308552 INWARD RTGS UBIN080",
@@ -13573,8 +14188,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-901",
-    "sl": 901,
+    "id": "tx-942",
+    "sl": 942,
     "date": "28-04-2026 17:35:24",
     "valueDate": "28-04-2026",
     "desc": "NEFT SBIN426118551173 ALAMURI  AMMAJI SBIN0003174",
@@ -13588,8 +14203,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-902",
-    "sl": 902,
+    "id": "tx-943",
+    "sl": 943,
     "date": "27-04-2026 21:09:05",
     "valueDate": "27-04-2026",
     "desc": "SentIMPS611721758181/SBINX3939/KKBKTrans",
@@ -13603,8 +14218,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-903",
-    "sl": 903,
+    "id": "tx-944",
+    "sl": 944,
     "date": "27-04-2026 18:09:27",
     "valueDate": "27-04-2026",
     "desc": "NEFT IOBAN26117414779 PULLA VARA LAKSHMI DEVI IOB",
@@ -13618,8 +14233,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-904",
-    "sl": 904,
+    "id": "tx-945",
+    "sl": 945,
     "date": "27-04-2026 16:06:53",
     "valueDate": "27-04-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -13633,8 +14248,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-905",
-    "sl": 905,
+    "id": "tx-946",
+    "sl": 946,
     "date": "27-04-2026 14:06:37",
     "valueDate": "27-04-2026",
     "desc": "NEFT IDIBH11739546614 SIRIGALA KRISHNAVENI IDIB00",
@@ -13648,8 +14263,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-906",
-    "sl": 906,
+    "id": "tx-947",
+    "sl": 947,
     "date": "24-04-2026 12:10:42",
     "valueDate": "24-04-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 03-APR-2026",
@@ -13663,8 +14278,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-907",
-    "sl": 907,
+    "id": "tx-948",
+    "sl": 948,
     "date": "24-04-2026 12:10:07",
     "valueDate": "24-04-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 01-APR-2026",
@@ -13678,8 +14293,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-908",
-    "sl": 908,
+    "id": "tx-949",
+    "sl": 949,
     "date": "23-04-2026 14:05:49",
     "valueDate": "23-04-2026",
     "desc": "NEFT SBIN426113565089 ECO WATTS SOLAR SOLUTIONS S",
@@ -13693,8 +14308,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-909",
-    "sl": 909,
+    "id": "tx-950",
+    "sl": 950,
     "date": "23-04-2026 10:01:20",
     "valueDate": "23-04-2026",
     "desc": "MB: Sent NEFT/ Karthik Vasamset/ STATE B/ 43800",
@@ -13708,8 +14323,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-910",
-    "sl": 910,
+    "id": "tx-951",
+    "sl": 951,
     "date": "22-04-2026 20:33:41",
     "valueDate": "22-04-2026",
     "desc": "NEFT SBIN426112110526 KALI  CHANDRAKALA SBIN00010",
@@ -13723,8 +14338,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-911",
-    "sl": 911,
+    "id": "tx-952",
+    "sl": 952,
     "date": "22-04-2026 19:09:17",
     "valueDate": "22-04-2026",
     "desc": "NEFT SBIN426112002112 MOHAMMED  SHAHEEN SBIN00008",
@@ -13738,8 +14353,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-912",
-    "sl": 912,
+    "id": "tx-953",
+    "sl": 953,
     "date": "22-04-2026 18:07:27",
     "valueDate": "22-04-2026",
     "desc": "NEFT CNRBH00127019659 MUDUNURI SATYA VENKATA SITA",
@@ -13753,8 +14368,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-913",
-    "sl": 913,
+    "id": "tx-954",
+    "sl": 954,
     "date": "22-04-2026 12:30:00",
     "valueDate": "22-04-2026",
     "desc": "IB:CABLES",
@@ -13768,8 +14383,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-914",
-    "sl": 914,
+    "id": "tx-955",
+    "sl": 955,
     "date": "22-04-2026 09:46:20",
     "valueDate": "22-04-2026",
     "desc": "MB: Sent NEFT/ Nagaboyina Veera/ STATE B/ 39806",
@@ -13783,8 +14398,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-915",
-    "sl": 915,
+    "id": "tx-956",
+    "sl": 956,
     "date": "21-04-2026 10:42:21",
     "valueDate": "21-04-2026",
     "desc": "MB: Sent NEFT/ VRM STRUCTURES I/ HDFC BA/ 50200",
@@ -13798,8 +14413,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-916",
-    "sl": 916,
+    "id": "tx-957",
+    "sl": 957,
     "date": "18-04-2026 20:03:20",
     "valueDate": "18-04-2026",
     "desc": "NEFT SBIN326108457924 UPPULURI  SRINIVAS SBIN0002",
@@ -13813,8 +14428,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-917",
-    "sl": 917,
+    "id": "tx-958",
+    "sl": 958,
     "date": "18-04-2026 16:06:28",
     "valueDate": "18-04-2026",
     "desc": "NEFT CNRBH00126193445 SL OL RTGS NEFT PMT ENS 0 C",
@@ -13828,8 +14443,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-918",
-    "sl": 918,
+    "id": "tx-959",
+    "sl": 959,
     "date": "18-04-2026 15:07:01",
     "valueDate": "18-04-2026",
     "desc": "NEFT SBIN226108914077 NANDHI  BHAKTHULA SUJATHA S",
@@ -13843,8 +14458,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-919",
-    "sl": 919,
+    "id": "tx-960",
+    "sl": 960,
     "date": "17-04-2026 12:37:41",
     "valueDate": "17-04-2026",
     "desc": "NEFT 002690624723 INWARD RTGS UBIN0804321",
@@ -13858,8 +14473,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-920",
-    "sl": 920,
+    "id": "tx-961",
+    "sl": 961,
     "date": "16-04-2026 18:45:49",
     "valueDate": "16-04-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -13873,8 +14488,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-921",
-    "sl": 921,
+    "id": "tx-962",
+    "sl": 962,
     "date": "16-04-2026 16:29:16",
     "valueDate": "16-04-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -13888,8 +14503,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-922",
-    "sl": 922,
+    "id": "tx-963",
+    "sl": 963,
     "date": "16-04-2026 16:05:35",
     "valueDate": "16-04-2026",
     "desc": "NEFT SBIN426106957232 VISHNU  MALIREDDY SBIN00028",
@@ -13903,8 +14518,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-923",
-    "sl": 923,
+    "id": "tx-964",
+    "sl": 964,
     "date": "16-04-2026 12:07:18",
     "valueDate": "16-04-2026",
     "desc": "NEFT IDIBH10638370915 VASIREDDY VENKATA LAKSHMI I",
@@ -13918,8 +14533,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-924",
-    "sl": 924,
+    "id": "tx-965",
+    "sl": 965,
     "date": "14-04-2026 19:55:47",
     "valueDate": "14-04-2026",
     "desc": "MB: Sent NEFT/ JayaNirmala/ STATE B/ 1100331939",
@@ -13933,8 +14548,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-925",
-    "sl": 925,
+    "id": "tx-966",
+    "sl": 966,
     "date": "13-04-2026 18:09:52",
     "valueDate": "13-04-2026",
     "desc": "NEFT IOBAN26103181618 R V V SATYANARAYANA IOBA000",
@@ -13948,8 +14563,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-926",
-    "sl": 926,
+    "id": "tx-967",
+    "sl": 967,
     "date": "13-04-2026 14:14:38",
     "valueDate": "13-04-2026",
     "desc": "UPI/D ABHILASH/646926994522/UPI",
@@ -13963,8 +14578,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-927",
-    "sl": 927,
+    "id": "tx-968",
+    "sl": 968,
     "date": "13-04-2026 12:50:27",
     "valueDate": "13-04-2026",
     "desc": "MB: Sent NEFT/ EmpRamarajsbi/ STATE B/ 30167670",
@@ -13978,8 +14593,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-928",
-    "sl": 928,
+    "id": "tx-969",
+    "sl": 969,
     "date": "11-04-2026 17:29:33",
     "valueDate": "11-04-2026",
     "desc": "MB: Sent NEFT/ EmpRamarajsbi/ STATE B/ 30167670",
@@ -13993,8 +14608,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-929",
-    "sl": 929,
+    "id": "tx-970",
+    "sl": 970,
     "date": "11-04-2026 13:47:20",
     "valueDate": "11-04-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 31-MAR-2026",
@@ -14008,8 +14623,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-930",
-    "sl": 930,
+    "id": "tx-971",
+    "sl": 971,
     "date": "10-04-2026 21:36:42",
     "valueDate": "10-04-2026",
     "desc": "NEFT RTN KKBKH26100725147 INCORRECT ACCOUNT NUMBE",
@@ -14023,8 +14638,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-931",
-    "sl": 931,
+    "id": "tx-972",
+    "sl": 972,
     "date": "10-04-2026 20:37:23",
     "valueDate": "10-04-2026",
     "desc": "IB:Sent NEFT KKBKH26100725147/EMPRAMARAJ/STATE B",
@@ -14038,8 +14653,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-932",
-    "sl": 932,
+    "id": "tx-973",
+    "sl": 973,
     "date": "09-04-2026 22:13:56",
     "valueDate": "09-04-2026",
     "desc": "IB:RENT",
@@ -14053,8 +14668,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-933",
-    "sl": 933,
+    "id": "tx-974",
+    "sl": 974,
     "date": "09-04-2026 22:12:44",
     "valueDate": "09-04-2026",
     "desc": "IB:INSTALLATION",
@@ -14068,8 +14683,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-934",
-    "sl": 934,
+    "id": "tx-975",
+    "sl": 975,
     "date": "09-04-2026 11:34:58",
     "valueDate": "09-04-2026",
     "desc": "NEFT SBIN326099406134 VENKATA RAMANAREDDY  KUTHA",
@@ -14083,8 +14698,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-935",
-    "sl": 935,
+    "id": "tx-976",
+    "sl": 976,
     "date": "08-04-2026 17:39:05",
     "valueDate": "08-04-2026",
     "desc": "NEFT PUNBZ26098307052 NARALASETTY PAVAN CHANDRA N",
@@ -14098,8 +14713,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-936",
-    "sl": 936,
+    "id": "tx-977",
+    "sl": 977,
     "date": "08-04-2026 16:06:41",
     "valueDate": "08-04-2026",
     "desc": "NEFT UBINE26098117277 KOSI REDDY SATYANARAYANA UB",
@@ -14113,8 +14728,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-937",
-    "sl": 937,
+    "id": "tx-978",
+    "sl": 978,
     "date": "07-04-2026 19:07:35",
     "valueDate": "07-04-2026",
     "desc": "NEFT SBIN126097313875 N  SUJATHA SBIN0015100",
@@ -14128,8 +14743,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-938",
-    "sl": 938,
+    "id": "tx-979",
+    "sl": 979,
     "date": "07-04-2026 18:22:32",
     "valueDate": "07-04-2026",
     "desc": "NEFT 002671576822 INWARD RTGS UBIN0821942",
@@ -14143,8 +14758,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-939",
-    "sl": 939,
+    "id": "tx-980",
+    "sl": 980,
     "date": "07-04-2026 11:21:57",
     "valueDate": "07-04-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 30-MAR-2026",
@@ -14158,8 +14773,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-940",
-    "sl": 940,
+    "id": "tx-981",
+    "sl": 981,
     "date": "06-04-2026 07:52:44",
     "valueDate": "06-04-2026",
     "desc": "IB:CONSTRUCTION",
@@ -14173,8 +14788,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-941",
-    "sl": 941,
+    "id": "tx-982",
+    "sl": 982,
     "date": "06-04-2026 07:50:50",
     "valueDate": "06-04-2026",
     "desc": "IB:INSTALLATION",
@@ -14188,8 +14803,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-942",
-    "sl": 942,
+    "id": "tx-983",
+    "sl": 983,
     "date": "06-04-2026 07:49:57",
     "valueDate": "06-04-2026",
     "desc": "IB:INSTALLATION",
@@ -14203,8 +14818,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-943",
-    "sl": 943,
+    "id": "tx-984",
+    "sl": 984,
     "date": "06-04-2026 07:48:25",
     "valueDate": "06-04-2026",
     "desc": "IB:INSTALLATION",
@@ -14218,8 +14833,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-944",
-    "sl": 944,
+    "id": "tx-985",
+    "sl": 985,
     "date": "04-04-2026 19:08:12",
     "valueDate": "04-04-2026",
     "desc": "NEFT SBIN226094594018 VARA PRASAD  VORUGANTI SBIN",
@@ -14233,8 +14848,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-945",
-    "sl": 945,
+    "id": "tx-986",
+    "sl": 986,
     "date": "04-04-2026 19:07:11",
     "valueDate": "04-04-2026",
     "desc": "NEFT SBIN226094591001 VORUGANTI  SATYA GOWRI SBIN",
@@ -14248,8 +14863,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-946",
-    "sl": 946,
+    "id": "tx-987",
+    "sl": 987,
     "date": "04-04-2026 19:05:13",
     "valueDate": "04-04-2026",
     "desc": "NEFT SBIN226094573676 GANTA  VEERA CHANDRA SINGH",
@@ -14263,8 +14878,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-947",
-    "sl": 947,
+    "id": "tx-988",
+    "sl": 988,
     "date": "03-04-2026 12:07:33",
     "valueDate": "03-04-2026",
     "desc": "SentIMPS609312177588urdwa sola/BARBX1641/IB   STRC",
@@ -14278,8 +14893,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-948",
-    "sl": 948,
+    "id": "tx-989",
+    "sl": 989,
     "date": "03-04-2026 12:03:05",
     "valueDate": "03-04-2026",
     "desc": "Recd:IMPS/609312039647/DURGA VARA/KKBK/X3304/IMPS",
@@ -14293,8 +14908,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-949",
-    "sl": 949,
+    "id": "tx-990",
+    "sl": 990,
     "date": "02-04-2026 15:02:51",
     "valueDate": "02-04-2026",
     "desc": "IB:8KITS",
@@ -14308,8 +14923,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-950",
-    "sl": 950,
+    "id": "tx-991",
+    "sl": 991,
     "date": "02-04-2026 14:37:15",
     "valueDate": "02-04-2026",
     "desc": "NEFT SBIN426092430627 ECO WATTS SOLAR SOLUTIONS S",
@@ -14323,8 +14938,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-951",
-    "sl": 951,
+    "id": "tx-992",
+    "sl": 992,
     "date": "01-04-2026 21:38:57",
     "valueDate": "01-04-2026",
     "desc": "SentIMPS609121338797Nagaboyina/SBINX3939/IB   INST",
@@ -14338,8 +14953,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-952",
-    "sl": 952,
+    "id": "tx-993",
+    "sl": 993,
     "date": "01-04-2026 21:38:02",
     "valueDate": "01-04-2026",
     "desc": "SentIMPS609121338462Venkatesh /CNRBX8359/IB   IB",
@@ -14353,8 +14968,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-953",
-    "sl": 953,
+    "id": "tx-994",
+    "sl": 994,
     "date": "01-04-2026 07:24:43",
     "valueDate": "01-04-2026",
     "desc": "SentIMPS609107874058LandTSufin/UTIBX9185/IB   P115",
@@ -14368,8 +14983,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-954",
-    "sl": 954,
+    "id": "tx-995",
+    "sl": 995,
     "date": "01-04-2026 07:20:57",
     "valueDate": "01-04-2026",
     "desc": "Recd:IMPS/609107022898/DURGA VARA/KKBK/X3304/Loan",
@@ -14383,8 +14998,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-955",
-    "sl": 955,
+    "id": "tx-996",
+    "sl": 996,
     "date": "31-03-2026 22:28:41",
     "valueDate": "31-03-2026",
     "desc": "IB:P1155-0410",
@@ -14398,8 +15013,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-956",
-    "sl": 956,
+    "id": "tx-997",
+    "sl": 997,
     "date": "31-03-2026 22:26:22",
     "valueDate": "31-03-2026",
     "desc": "IB:INSTALLATION",
@@ -14414,8 +15029,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-957",
-    "sl": 957,
+    "id": "tx-998",
+    "sl": 998,
     "date": "31-03-2026 22:25:06",
     "valueDate": "31-03-2026",
     "desc": "IB:MARCH SALARY",
@@ -14430,8 +15045,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-958",
-    "sl": 958,
+    "id": "tx-999",
+    "sl": 999,
     "date": "31-03-2026 22:24:08",
     "valueDate": "31-03-2026",
     "desc": "IB:MARCH SALARY",
@@ -14446,8 +15061,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-959",
-    "sl": 959,
+    "id": "tx-1000",
+    "sl": 1000,
     "date": "31-03-2026 22:23:00",
     "valueDate": "31-03-2026",
     "desc": "IB:MARCH SALARY",
@@ -14461,8 +15076,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-960",
-    "sl": 960,
+    "id": "tx-1001",
+    "sl": 1001,
     "date": "31-03-2026 22:22:10",
     "valueDate": "31-03-2026",
     "desc": "IB:MARCH SALARY",
@@ -14476,8 +15091,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-961",
-    "sl": 961,
+    "id": "tx-1002",
+    "sl": 1002,
     "date": "31-03-2026 17:37:04",
     "valueDate": "31-03-2026",
     "desc": "NEFT UBINE26090071572 APGB SANKHAVARAM UBIN0CG719",
@@ -14492,8 +15107,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-962",
-    "sl": 962,
+    "id": "tx-1003",
+    "sl": 1003,
     "date": "31-03-2026 16:41:12",
     "valueDate": "31-03-2026",
     "desc": "NEFT UBINE26090071056 APGB UBIN0CG7413",
@@ -14508,8 +15123,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-963",
-    "sl": 963,
+    "id": "tx-1004",
+    "sl": 1004,
     "date": "31-03-2026 16:11:44",
     "valueDate": "31-03-2026",
     "desc": "NEFT UBINE26090070640 APGB UBIN0CG7413",
@@ -14524,8 +15139,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-964",
-    "sl": 964,
+    "id": "tx-1005",
+    "sl": 1005,
     "date": "31-03-2026 14:02:03",
     "valueDate": "31-03-2026",
     "desc": "SentIMPS609014442251LandTSufin/UTIBX9185/IB   P115",
@@ -14540,8 +15155,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-965",
-    "sl": 965,
+    "id": "tx-1006",
+    "sl": 1006,
     "date": "31-03-2026 14:00:30",
     "valueDate": "31-03-2026",
     "desc": "Recd:IMPS/609014033910/DURGA VARA/KKBK/X3304/IMPS",
@@ -14556,8 +15171,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Self Deposit"
   },
   {
-    "id": "tx-966",
-    "sl": 966,
+    "id": "tx-1007",
+    "sl": 1007,
     "date": "31-03-2026 12:41:06",
     "valueDate": "31-03-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 28-MAR-2026",
@@ -14571,8 +15186,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-967",
-    "sl": 967,
+    "id": "tx-1008",
+    "sl": 1008,
     "date": "30-03-2026 18:01:45",
     "valueDate": "30-03-2026",
     "desc": "SentIMPS608918926448Jyothsna/HDFCX6212/IB   IB",
@@ -14587,8 +15202,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-968",
-    "sl": 968,
+    "id": "tx-1009",
+    "sl": 1009,
     "date": "30-03-2026 17:53:29",
     "valueDate": "30-03-2026",
     "desc": "CRED 0244875058",
@@ -14603,8 +15218,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-969",
-    "sl": 969,
+    "id": "tx-1010",
+    "sl": 1010,
     "date": "30-03-2026 17:47:33",
     "valueDate": "30-03-2026",
     "desc": "CRED 0244874666",
@@ -14619,8 +15234,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-970",
-    "sl": 970,
+    "id": "tx-1011",
+    "sl": 1011,
     "date": "30-03-2026 17:43:40",
     "valueDate": "30-03-2026",
     "desc": "CRED 0244874308",
@@ -14635,8 +15250,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-971",
-    "sl": 971,
+    "id": "tx-1012",
+    "sl": 1012,
     "date": "30-03-2026 17:16:55",
     "valueDate": "30-03-2026",
     "desc": "IB:R02040-0669-SUFIN-TEJO-BHARAT",
@@ -14651,8 +15266,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-972",
-    "sl": 972,
+    "id": "tx-1013",
+    "sl": 1013,
     "date": "30-03-2026 16:18:49",
     "valueDate": "30-03-2026",
     "desc": "RTGS APBLR52026033089320073 MR  KOPPANA VEERA R",
@@ -14667,8 +15282,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Taken"
   },
   {
-    "id": "tx-973",
-    "sl": 973,
+    "id": "tx-1014",
+    "sl": 1014,
     "date": "30-03-2026 13:05:25",
     "valueDate": "30-03-2026",
     "desc": "NEFT IOBAN26089194313 PULLA VARA LAKSHMI DEVI IOB",
@@ -14683,8 +15298,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-974",
-    "sl": 974,
+    "id": "tx-1015",
+    "sl": 1015,
     "date": "29-03-2026 10:06:50",
     "valueDate": "29-03-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 24-MAR-2026",
@@ -14698,8 +15313,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-975",
-    "sl": 975,
+    "id": "tx-1016",
+    "sl": 1016,
     "date": "29-03-2026 09:58:07",
     "valueDate": "29-03-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 23-MAR-2026",
@@ -14713,8 +15328,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-976",
-    "sl": 976,
+    "id": "tx-1017",
+    "sl": 1017,
     "date": "28-03-2026 18:52:05",
     "valueDate": "28-03-2026",
     "desc": "IB:WAAREE-SUFIN-TEJO",
@@ -14729,8 +15344,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-977",
-    "sl": 977,
+    "id": "tx-1018",
+    "sl": 1018,
     "date": "28-03-2026 17:33:00",
     "valueDate": "28-03-2026",
     "desc": "SentIMPS608717979713/UCBAX1165/Vajratejo",
@@ -14745,8 +15360,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-978",
-    "sl": 978,
+    "id": "tx-1019",
+    "sl": 1019,
     "date": "28-03-2026 16:45:36",
     "valueDate": "28-03-2026",
     "desc": "MB: Sent NEFT/ KenBrook/ HDFC BA/ 502000375302",
@@ -14761,8 +15376,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-979",
-    "sl": 979,
+    "id": "tx-1020",
+    "sl": 1020,
     "date": "28-03-2026 15:18:10",
     "valueDate": "28-03-2026",
     "desc": "IB:P1155-0399",
@@ -14777,8 +15392,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-980",
-    "sl": 980,
+    "id": "tx-1021",
+    "sl": 1021,
     "date": "27-03-2026 09:18:44",
     "valueDate": "27-03-2026",
     "desc": "MB: Sent NEFT/ Festa Solar/ AXIS BA/ 9230300447",
@@ -14793,8 +15408,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-981",
-    "sl": 981,
+    "id": "tx-1022",
+    "sl": 1022,
     "date": "26-03-2026 16:23:50",
     "valueDate": "26-03-2026",
     "desc": "MB: Sent NEFT/ Jyothsna/ HDFC BA/ 501002228662",
@@ -14809,8 +15424,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Owner Salary"
   },
   {
-    "id": "tx-982",
-    "sl": 982,
+    "id": "tx-1023",
+    "sl": 1023,
     "date": "25-03-2026 17:40:47",
     "valueDate": "25-03-2026",
     "desc": "NEFT SBIN426084027552 MOHAMMED  SHAHEEN SBIN00008",
@@ -14825,8 +15440,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-983",
-    "sl": 983,
+    "id": "tx-1024",
+    "sl": 1024,
     "date": "25-03-2026 14:30:24",
     "valueDate": "25-03-2026",
     "desc": "IB:MARGIN",
@@ -14841,8 +15456,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Margin Money"
   },
   {
-    "id": "tx-984",
-    "sl": 984,
+    "id": "tx-1025",
+    "sl": 1025,
     "date": "25-03-2026 13:10:35",
     "valueDate": "25-03-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 21-MAR-2026",
@@ -14856,8 +15471,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-985",
-    "sl": 985,
+    "id": "tx-1026",
+    "sl": 1026,
     "date": "24-03-2026 08:54:00",
     "valueDate": "24-03-2026",
     "desc": "SentIMPS608308664349/SBINX3763/Nuts and",
@@ -14872,8 +15487,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-986",
-    "sl": 986,
+    "id": "tx-1027",
+    "sl": 1027,
     "date": "23-03-2026 22:40:43",
     "valueDate": "23-03-2026",
     "desc": "MB: Sent NEFT/ Venkata Ram/ STATE/ 32559677739/",
@@ -14888,8 +15503,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan / Advance Given"
   },
   {
-    "id": "tx-987",
-    "sl": 987,
+    "id": "tx-1028",
+    "sl": 1028,
     "date": "23-03-2026 12:18:38",
     "valueDate": "23-03-2026",
     "desc": "SentIMPS608212268838Nagaboyina/SBINX3939/IB   STRU",
@@ -14904,8 +15519,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-988",
-    "sl": 988,
+    "id": "tx-1029",
+    "sl": 1029,
     "date": "23-03-2026 10:52:10",
     "valueDate": "23-03-2026",
     "desc": "SentIMPS608210208304gollakota /SBINX2044/IB   PIPE",
@@ -14920,8 +15535,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-989",
-    "sl": 989,
+    "id": "tx-1030",
+    "sl": 1030,
     "date": "23-03-2026 06:56:47",
     "valueDate": "23-03-2026",
     "desc": "IB:3 INSTALLATION",
@@ -14936,8 +15551,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-990",
-    "sl": 990,
+    "id": "tx-1031",
+    "sl": 1031,
     "date": "22-03-2026 21:36:16",
     "valueDate": "22-03-2026",
     "desc": "IB:4 INSTALLATIONS",
@@ -14952,8 +15567,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-991",
-    "sl": 991,
+    "id": "tx-1032",
+    "sl": 1032,
     "date": "21-03-2026 17:03:36",
     "valueDate": "21-03-2026",
     "desc": "IB:SUNTRANSPO-TEJOBHARAT",
@@ -14968,8 +15583,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-992",
-    "sl": 992,
+    "id": "tx-1033",
+    "sl": 1033,
     "date": "21-03-2026 16:06:22",
     "valueDate": "21-03-2026",
     "desc": "NEFT 0321I29798592261 SRI IBKL0NEFT01",
@@ -14984,8 +15599,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-993",
-    "sl": 993,
+    "id": "tx-1034",
+    "sl": 1034,
     "date": "21-03-2026 12:06:12",
     "valueDate": "21-03-2026",
     "desc": "NEFT 0321I29798189561 SRI IBKL0NEFT01",
@@ -15000,8 +15615,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-994",
-    "sl": 994,
+    "id": "tx-1035",
+    "sl": 1035,
     "date": "21-03-2026 11:52:22",
     "valueDate": "21-03-2026",
     "desc": "SentIMPS608011603701VajraSimha/UCBAX1165/IB   TEJO",
@@ -15016,8 +15631,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-995",
-    "sl": 995,
+    "id": "tx-1036",
+    "sl": 1036,
     "date": "21-03-2026 11:51:05",
     "valueDate": "21-03-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 17-MAR-2026",
@@ -15031,8 +15646,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-996",
-    "sl": 996,
+    "id": "tx-1037",
+    "sl": 1037,
     "date": "21-03-2026 11:50:02",
     "valueDate": "21-03-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 16-MAR-2026",
@@ -15046,8 +15661,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-997",
-    "sl": 997,
+    "id": "tx-1038",
+    "sl": 1038,
     "date": "21-03-2026 10:47:43",
     "valueDate": "21-03-2026",
     "desc": "SentIMPS608010572827Nagaboyina/SBINX3939/IB   FLEX",
@@ -15062,8 +15677,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Office / Operations"
   },
   {
-    "id": "tx-998",
-    "sl": 998,
+    "id": "tx-1039",
+    "sl": 1039,
     "date": "21-03-2026 10:44:11",
     "valueDate": "21-03-2026",
     "desc": "IB:FLEXI",
@@ -15077,8 +15692,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-999",
-    "sl": 999,
+    "id": "tx-1040",
+    "sl": 1040,
     "date": "21-03-2026 10:34:31",
     "valueDate": "21-03-2026",
     "desc": "IB:CABLES TEJO BHARAT - URDWA SOLAR",
@@ -15093,8 +15708,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1000",
-    "sl": 1000,
+    "id": "tx-1041",
+    "sl": 1041,
     "date": "20-03-2026 20:35:11",
     "valueDate": "20-03-2026",
     "desc": "NEFT SBIN426079128235 LAKSHMANA RAO  PULLA SBIN00",
@@ -15109,8 +15724,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1001",
-    "sl": 1001,
+    "id": "tx-1042",
+    "sl": 1042,
     "date": "20-03-2026 11:04:48",
     "valueDate": "20-03-2026",
     "desc": "NEFT SBIN326079095473 SWAMIREDDY  NAGESWARARAO SB",
@@ -15125,8 +15740,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1002",
-    "sl": 1002,
+    "id": "tx-1043",
+    "sl": 1043,
     "date": "18-03-2026 18:10:15",
     "valueDate": "18-03-2026",
     "desc": "NEFT IOBAN26077150069 KARNEEDI TATAJI IOBA0000554",
@@ -15141,8 +15756,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1003",
-    "sl": 1003,
+    "id": "tx-1044",
+    "sl": 1044,
     "date": "18-03-2026 17:11:30",
     "valueDate": "18-03-2026",
     "desc": "RTGS UBINR22026031801793553 INWARD RTGS UBIN080",
@@ -15157,8 +15772,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1004",
-    "sl": 1004,
+    "id": "tx-1045",
+    "sl": 1045,
     "date": "18-03-2026 15:28:39",
     "valueDate": "18-03-2026",
     "desc": "IB:VAJRASIMHA STRUCTURS BALANCE",
@@ -15173,8 +15788,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1005",
-    "sl": 1005,
+    "id": "tx-1046",
+    "sl": 1046,
     "date": "18-03-2026 15:27:08",
     "valueDate": "18-03-2026",
     "desc": "IB:RR EARTHPITS PLUS",
@@ -15189,8 +15804,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1006",
-    "sl": 1006,
+    "id": "tx-1047",
+    "sl": 1047,
     "date": "18-03-2026 14:01:28",
     "valueDate": "18-03-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 12-MAR-2026",
@@ -15204,8 +15819,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1007",
-    "sl": 1007,
+    "id": "tx-1048",
+    "sl": 1048,
     "date": "18-03-2026 13:44:43",
     "valueDate": "18-03-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 08-MAR-2026",
@@ -15219,8 +15834,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1008",
-    "sl": 1008,
+    "id": "tx-1049",
+    "sl": 1049,
     "date": "18-03-2026 13:21:00",
     "valueDate": "18-03-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 04-MAR-2026",
@@ -15234,8 +15849,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1009",
-    "sl": 1009,
+    "id": "tx-1050",
+    "sl": 1050,
     "date": "17-03-2026 20:18:47",
     "valueDate": "17-03-2026",
     "desc": "IB:KURAKULA COMM",
@@ -15250,8 +15865,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1010",
-    "sl": 1010,
+    "id": "tx-1051",
+    "sl": 1051,
     "date": "17-03-2026 18:32:52",
     "valueDate": "17-03-2026",
     "desc": "IB:6 INSTALLATIONS",
@@ -15266,8 +15881,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-1011",
-    "sl": 1011,
+    "id": "tx-1052",
+    "sl": 1052,
     "date": "17-03-2026 18:16:19",
     "valueDate": "17-03-2026",
     "desc": "RTGS UBINR22026031701683791 INWARD RTGS UBIN080",
@@ -15282,8 +15897,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1012",
-    "sl": 1012,
+    "id": "tx-1053",
+    "sl": 1053,
     "date": "17-03-2026 14:22:02",
     "valueDate": "17-03-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -15297,8 +15912,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1013",
-    "sl": 1013,
+    "id": "tx-1054",
+    "sl": 1054,
     "date": "17-03-2026 11:33:06",
     "valueDate": "17-03-2026",
     "desc": "SentIMPS607611498590Nagaboyina/SBINX3939/IB   CHAL",
@@ -15313,8 +15928,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-1014",
-    "sl": 1014,
+    "id": "tx-1055",
+    "sl": 1055,
     "date": "16-03-2026 20:06:02",
     "valueDate": "16-03-2026",
     "desc": "NEFT IDIBH07534084042 VASIREDDY VENKATA LAKSHMI I",
@@ -15329,8 +15944,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1015",
-    "sl": 1015,
+    "id": "tx-1056",
+    "sl": 1056,
     "date": "16-03-2026 15:09:05",
     "valueDate": "16-03-2026",
     "desc": "NEFT SBIN226075157294 VORUGANTI  SATYA GOWRI SBIN",
@@ -15345,8 +15960,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1016",
-    "sl": 1016,
+    "id": "tx-1057",
+    "sl": 1057,
     "date": "16-03-2026 15:07:10",
     "valueDate": "16-03-2026",
     "desc": "NEFT SBIN226075151198 VARA PRASAD  VORUGANTI SBIN",
@@ -15361,8 +15976,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1017",
-    "sl": 1017,
+    "id": "tx-1058",
+    "sl": 1058,
     "date": "16-03-2026 11:47:20",
     "valueDate": "16-03-2026",
     "desc": "IB:INVERTERS AND CABLES",
@@ -15377,8 +15992,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1018",
-    "sl": 1018,
+    "id": "tx-1059",
+    "sl": 1059,
     "date": "16-03-2026 10:04:34",
     "valueDate": "16-03-2026",
     "desc": "IB:GIDUTURI RAMBABU COMM",
@@ -15393,8 +16008,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1019",
-    "sl": 1019,
+    "id": "tx-1060",
+    "sl": 1060,
     "date": "16-03-2026 10:03:11",
     "valueDate": "16-03-2026",
     "desc": "IB:RENT ADVANCE PENDING 30K COMPLETE",
@@ -15409,8 +16024,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Office / Rent"
   },
   {
-    "id": "tx-1020",
-    "sl": 1020,
+    "id": "tx-1061",
+    "sl": 1061,
     "date": "16-03-2026 09:32:45",
     "valueDate": "16-03-2026",
     "desc": "SentIMPS607509929440Nagaboyina/SBINX3939/IB   IB",
@@ -15425,8 +16040,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-1021",
-    "sl": 1021,
+    "id": "tx-1062",
+    "sl": 1062,
     "date": "15-03-2026 19:27:01",
     "valueDate": "15-03-2026",
     "desc": "IB:CONSTRUCTION",
@@ -15441,8 +16056,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Building / CapEx"
   },
   {
-    "id": "tx-1022",
-    "sl": 1022,
+    "id": "tx-1063",
+    "sl": 1063,
     "date": "13-03-2026 20:05:54",
     "valueDate": "13-03-2026",
     "desc": "NEFT SBIN526072101951 SIDDAIAH  MALLELA SBIN00652",
@@ -15457,8 +16072,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1023",
-    "sl": 1023,
+    "id": "tx-1064",
+    "sl": 1064,
     "date": "13-03-2026 18:39:10",
     "valueDate": "13-03-2026",
     "desc": "NEFT 002623021583 INWARD RTGS UBIN0801445",
@@ -15473,8 +16088,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1024",
-    "sl": 1024,
+    "id": "tx-1065",
+    "sl": 1065,
     "date": "13-03-2026 18:38:47",
     "valueDate": "13-03-2026",
     "desc": "NEFT 002623013705 INWARD RTGS UBIN0801445",
@@ -15489,8 +16104,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1025",
-    "sl": 1025,
+    "id": "tx-1066",
+    "sl": 1066,
     "date": "13-03-2026 18:37:39",
     "valueDate": "13-03-2026",
     "desc": "NEFT 002623020831 INWARD RTGS UBIN0801445",
@@ -15505,8 +16120,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1026",
-    "sl": 1026,
+    "id": "tx-1067",
+    "sl": 1067,
     "date": "13-03-2026 18:10:08",
     "valueDate": "13-03-2026",
     "desc": "NEFT 002622959543 INWARD RTGS UBIN0821942",
@@ -15521,8 +16136,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1027",
-    "sl": 1027,
+    "id": "tx-1068",
+    "sl": 1068,
     "date": "13-03-2026 17:07:04",
     "valueDate": "13-03-2026",
     "desc": "NEFT SBIN426072198928 DAMODARAM  GADDAM SBIN00005",
@@ -15537,8 +16152,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1028",
-    "sl": 1028,
+    "id": "tx-1069",
+    "sl": 1069,
     "date": "13-03-2026 16:13:46",
     "valueDate": "13-03-2026",
     "desc": "IB:MARGIN",
@@ -15553,8 +16168,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Margin Money"
   },
   {
-    "id": "tx-1029",
-    "sl": 1029,
+    "id": "tx-1070",
+    "sl": 1070,
     "date": "13-03-2026 14:36:02",
     "valueDate": "13-03-2026",
     "desc": "NEFT UBINE26072966437 APGB UBIN0CG7413",
@@ -15569,8 +16184,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1030",
-    "sl": 1030,
+    "id": "tx-1071",
+    "sl": 1071,
     "date": "13-03-2026 14:07:02",
     "valueDate": "13-03-2026",
     "desc": "PCD/5389/AMAZON PAY INDIA PRIVA/TE 124130326/14:07",
@@ -15585,8 +16200,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1031",
-    "sl": 1031,
+    "id": "tx-1072",
+    "sl": 1072,
     "date": "13-03-2026 13:50:01",
     "valueDate": "13-03-2026",
     "desc": "PG WAAREE AMAZON DREAMPLUG PAYTECH SO",
@@ -15601,8 +16216,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1032",
-    "sl": 1032,
+    "id": "tx-1073",
+    "sl": 1073,
     "date": "13-03-2026 13:37:54",
     "valueDate": "13-03-2026",
     "desc": "PG DREAMPLUG PAYTECH SO",
@@ -15617,8 +16232,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1033",
-    "sl": 1033,
+    "id": "tx-1074",
+    "sl": 1074,
     "date": "13-03-2026 11:29:00",
     "valueDate": "13-03-2026",
     "desc": "IB:CABLES",
@@ -15633,8 +16248,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1034",
-    "sl": 1034,
+    "id": "tx-1075",
+    "sl": 1075,
     "date": "12-03-2026 19:23:15",
     "valueDate": "12-03-2026",
     "desc": "RTGS UBINR22026031201274085 INWARD RTGS UBIN080",
@@ -15649,8 +16264,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1035",
-    "sl": 1035,
+    "id": "tx-1076",
+    "sl": 1076,
     "date": "12-03-2026 19:23:15",
     "valueDate": "12-03-2026",
     "desc": "RTGS UBINR22026031201273904 INWARD RTGS UBIN080",
@@ -15665,8 +16280,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1036",
-    "sl": 1036,
+    "id": "tx-1077",
+    "sl": 1077,
     "date": "12-03-2026 18:21:42",
     "valueDate": "12-03-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -15681,8 +16296,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Margin Money"
   },
   {
-    "id": "tx-1037",
-    "sl": 1037,
+    "id": "tx-1078",
+    "sl": 1078,
     "date": "12-03-2026 16:07:53",
     "valueDate": "12-03-2026",
     "desc": "SentIMPS607116486486Venkatraju/SBINX4992/IB   IB",
@@ -15697,8 +16312,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1038",
-    "sl": 1038,
+    "id": "tx-1079",
+    "sl": 1079,
     "date": "12-03-2026 14:08:21",
     "valueDate": "12-03-2026",
     "desc": "NEFT 002620451582 INWARD RTGS UBIN0804321",
@@ -15713,8 +16328,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1039",
-    "sl": 1039,
+    "id": "tx-1080",
+    "sl": 1080,
     "date": "12-03-2026 14:07:40",
     "valueDate": "12-03-2026",
     "desc": "NEFT UBINE26071960653 APGB UBIN0CG7413",
@@ -15729,8 +16344,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1040",
-    "sl": 1040,
+    "id": "tx-1081",
+    "sl": 1081,
     "date": "12-03-2026 12:30:50",
     "valueDate": "12-03-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -15744,8 +16359,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1041",
-    "sl": 1041,
+    "id": "tx-1082",
+    "sl": 1082,
     "date": "11-03-2026 20:02:13",
     "valueDate": "11-03-2026",
     "desc": "RTGS UBINR22026031101169358 INWARD RTGS UBIN080",
@@ -15760,8 +16375,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1042",
-    "sl": 1042,
+    "id": "tx-1083",
+    "sl": 1083,
     "date": "11-03-2026 16:17:30",
     "valueDate": "11-03-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -15776,8 +16391,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Margin Money"
   },
   {
-    "id": "tx-1043",
-    "sl": 1043,
+    "id": "tx-1084",
+    "sl": 1084,
     "date": "11-03-2026 13:21:29",
     "valueDate": "11-03-2026",
     "desc": "UPI/DURGA VARA PRAS/109359531584/na",
@@ -15791,8 +16406,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1044",
-    "sl": 1044,
+    "id": "tx-1085",
+    "sl": 1085,
     "date": "11-03-2026 13:07:58",
     "valueDate": "11-03-2026",
     "desc": "NEFT SBIN526070337282 TD VENKATA SATYANARAYANA SB",
@@ -15807,8 +16422,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1045",
-    "sl": 1045,
+    "id": "tx-1086",
+    "sl": 1086,
     "date": "10-03-2026 19:25:15",
     "valueDate": "10-03-2026",
     "desc": "RTGS UBINR22026031001058946 INWARD RTGS UBIN080",
@@ -15823,8 +16438,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1046",
-    "sl": 1046,
+    "id": "tx-1087",
+    "sl": 1087,
     "date": "09-03-2026 17:28:07",
     "valueDate": "09-03-2026",
     "desc": "IB:ebchanges",
@@ -15839,8 +16454,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Office / Operations"
   },
   {
-    "id": "tx-1047",
-    "sl": 1047,
+    "id": "tx-1088",
+    "sl": 1088,
     "date": "09-03-2026 08:56:49",
     "valueDate": "09-03-2026",
     "desc": "MB: Sent NEFT/ Venkatesh ummadi/ CANARA / 11003",
@@ -15854,8 +16469,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-1048",
-    "sl": 1048,
+    "id": "tx-1089",
+    "sl": 1089,
     "date": "08-03-2026 17:12:06",
     "valueDate": "08-03-2026",
     "desc": "SentIMPS606717346573/UBINX4071/KKBKTrans",
@@ -15870,8 +16485,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1049",
-    "sl": 1049,
+    "id": "tx-1090",
+    "sl": 1090,
     "date": "07-03-2026 17:50:20",
     "valueDate": "07-03-2026",
     "desc": "IB:SALARY",
@@ -15886,8 +16501,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1050",
-    "sl": 1050,
+    "id": "tx-1091",
+    "sl": 1091,
     "date": "06-03-2026 15:08:19",
     "valueDate": "06-03-2026",
     "desc": "NEFT SBIN426065640429 P  VASANTHA SBIN0015100",
@@ -15901,8 +16516,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-1051",
-    "sl": 1051,
+    "id": "tx-1092",
+    "sl": 1092,
     "date": "05-03-2026 08:32:49",
     "valueDate": "05-03-2026",
     "desc": "IB:STRUCTURE",
@@ -15917,8 +16532,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-1052",
-    "sl": 1052,
+    "id": "tx-1093",
+    "sl": 1093,
     "date": "05-03-2026 08:29:50",
     "valueDate": "05-03-2026",
     "desc": "IB:Sent NEFT KKBKH26064884758/VENKAT AKULA/UNION",
@@ -15933,8 +16548,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan / Advance Given"
   },
   {
-    "id": "tx-1053",
-    "sl": 1053,
+    "id": "tx-1094",
+    "sl": 1094,
     "date": "04-03-2026 17:16:15",
     "valueDate": "04-03-2026",
     "desc": "RTGS UBINR22026030401512809 INWARD RTGS UBIN080",
@@ -15949,8 +16564,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1054",
-    "sl": 1054,
+    "id": "tx-1095",
+    "sl": 1095,
     "date": "04-03-2026 17:06:14",
     "valueDate": "04-03-2026",
     "desc": "NEFT UBINE26063922588 APGB SANKHAVARAM UBIN0CG719",
@@ -15965,8 +16580,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1055",
-    "sl": 1055,
+    "id": "tx-1096",
+    "sl": 1096,
     "date": "04-03-2026 15:20:26",
     "valueDate": "04-03-2026",
     "desc": "SentIMPS606315326825gollakota /SBINX2044/IB   MARG",
@@ -15981,8 +16596,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Margin Money"
   },
   {
-    "id": "tx-1056",
-    "sl": 1056,
+    "id": "tx-1097",
+    "sl": 1097,
     "date": "02-03-2026 18:43:10",
     "valueDate": "02-03-2026",
     "desc": "RTGS UBINR22026030201404020 INWARD RTGS UBIN080",
@@ -15997,8 +16612,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1057",
-    "sl": 1057,
+    "id": "tx-1098",
+    "sl": 1098,
     "date": "28-02-2026 20:57:37",
     "valueDate": "28-02-2026",
     "desc": "IB:SALARY - FEB",
@@ -16013,8 +16628,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1058",
-    "sl": 1058,
+    "id": "tx-1099",
+    "sl": 1099,
     "date": "28-02-2026 20:54:38",
     "valueDate": "28-02-2026",
     "desc": "IB:SALARY - FEB",
@@ -16029,8 +16644,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1059",
-    "sl": 1059,
+    "id": "tx-1100",
+    "sl": 1100,
     "date": "28-02-2026 20:51:43",
     "valueDate": "28-02-2026",
     "desc": "IB:SALARY - FEB",
@@ -16045,8 +16660,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1060",
-    "sl": 1060,
+    "id": "tx-1101",
+    "sl": 1101,
     "date": "28-02-2026 20:49:46",
     "valueDate": "28-02-2026",
     "desc": "IB:SALARY - FEB",
@@ -16061,8 +16676,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1061",
-    "sl": 1061,
+    "id": "tx-1102",
+    "sl": 1102,
     "date": "28-02-2026 12:01:49",
     "valueDate": "28-02-2026",
     "desc": "IB:DUCT, BUCKET,MC4",
@@ -16077,8 +16692,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1062",
-    "sl": 1062,
+    "id": "tx-1103",
+    "sl": 1103,
     "date": "28-02-2026 11:55:20",
     "valueDate": "28-02-2026",
     "desc": "IB:ACDB DCDB COMBO",
@@ -16093,8 +16708,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1063",
-    "sl": 1063,
+    "id": "tx-1104",
+    "sl": 1104,
     "date": "28-02-2026 09:33:59",
     "valueDate": "28-02-2026",
     "desc": "IB:Sent NEFT KKBKH26059714639/TRUEPOWERHYD/HDFC",
@@ -16109,8 +16724,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1064",
-    "sl": 1064,
+    "id": "tx-1105",
+    "sl": 1105,
     "date": "28-02-2026 09:31:11",
     "valueDate": "28-02-2026",
     "desc": "IB:20 KITS",
@@ -16125,8 +16740,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1065",
-    "sl": 1065,
+    "id": "tx-1106",
+    "sl": 1106,
     "date": "27-02-2026 18:07:23",
     "valueDate": "27-02-2026",
     "desc": "PG AMAZON PAY INDIA PRI",
@@ -16141,8 +16756,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1066",
-    "sl": 1066,
+    "id": "tx-1107",
+    "sl": 1107,
     "date": "27-02-2026 17:42:26",
     "valueDate": "27-02-2026",
     "desc": "NEFT UBINE26058900710 APGB CHEBROLU UBIN0CG7123",
@@ -16157,8 +16772,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1067",
-    "sl": 1067,
+    "id": "tx-1108",
+    "sl": 1108,
     "date": "27-02-2026 17:41:58",
     "valueDate": "27-02-2026",
     "desc": "NEFT UBINE26058900707 APGB CHEBROLU UBIN0CG7123",
@@ -16173,8 +16788,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1068",
-    "sl": 1068,
+    "id": "tx-1109",
+    "sl": 1109,
     "date": "27-02-2026 13:35:19",
     "valueDate": "27-02-2026",
     "desc": "IB:MARGIN MONEY",
@@ -16189,8 +16804,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Margin Money"
   },
   {
-    "id": "tx-1069",
-    "sl": 1069,
+    "id": "tx-1110",
+    "sl": 1110,
     "date": "27-02-2026 13:02:38",
     "valueDate": "27-02-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 20-FEB-2026",
@@ -16204,8 +16819,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1070",
-    "sl": 1070,
+    "id": "tx-1111",
+    "sl": 1111,
     "date": "27-02-2026 12:37:34",
     "valueDate": "27-02-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 18-FEB-2026",
@@ -16219,8 +16834,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1071",
-    "sl": 1071,
+    "id": "tx-1112",
+    "sl": 1112,
     "date": "27-02-2026 12:37:03",
     "valueDate": "27-02-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 17-FEB-2026",
@@ -16234,8 +16849,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1072",
-    "sl": 1072,
+    "id": "tx-1113",
+    "sl": 1113,
     "date": "26-02-2026 18:57:41",
     "valueDate": "26-02-2026",
     "desc": "IB:Sent NEFT KKBKH26057810695/MAHAHARSHITHASOLAR",
@@ -16250,8 +16865,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1073",
-    "sl": 1073,
+    "id": "tx-1114",
+    "sl": 1114,
     "date": "26-02-2026 18:55:06",
     "valueDate": "26-02-2026",
     "desc": "IB:WIRES",
@@ -16266,8 +16881,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1074",
-    "sl": 1074,
+    "id": "tx-1115",
+    "sl": 1115,
     "date": "26-02-2026 15:42:48",
     "valueDate": "26-02-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -16282,8 +16897,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Margin Money"
   },
   {
-    "id": "tx-1075",
-    "sl": 1075,
+    "id": "tx-1116",
+    "sl": 1116,
     "date": "25-02-2026 20:36:57",
     "valueDate": "25-02-2026",
     "desc": "NEFT SBIN226056919464 UMMIDI  BODAKONDA SBIN00010",
@@ -16298,8 +16913,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1076",
-    "sl": 1076,
+    "id": "tx-1117",
+    "sl": 1117,
     "date": "25-02-2026 20:36:16",
     "valueDate": "25-02-2026",
     "desc": "NEFT SBIN226056918001 CHINTAPALLI  SURYA PRAKASA",
@@ -16314,8 +16929,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1077",
-    "sl": 1077,
+    "id": "tx-1118",
+    "sl": 1118,
     "date": "25-02-2026 20:35:39",
     "valueDate": "25-02-2026",
     "desc": "NEFT SBIN226056919881 PASAGADA  JOHN RAJU SBIN000",
@@ -16330,8 +16945,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1078",
-    "sl": 1078,
+    "id": "tx-1119",
+    "sl": 1119,
     "date": "25-02-2026 11:06:01",
     "valueDate": "25-02-2026",
     "desc": "NEFT UBINE26056882078 KURAKULA NARAYANARAO UBIN0C",
@@ -16346,8 +16961,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1079",
-    "sl": 1079,
+    "id": "tx-1120",
+    "sl": 1120,
     "date": "24-02-2026 19:25:45",
     "valueDate": "24-02-2026",
     "desc": "IB:Sent NEFT KKBKH26055798519/VENKATESH UMMADISE",
@@ -16362,8 +16977,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-1080",
-    "sl": 1080,
+    "id": "tx-1121",
+    "sl": 1121,
     "date": "24-02-2026 19:04:37",
     "valueDate": "24-02-2026",
     "desc": "PG L AND T FINANCE LTD",
@@ -16378,8 +16993,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1081",
-    "sl": 1081,
+    "id": "tx-1122",
+    "sl": 1122,
     "date": "23-02-2026 17:59:21",
     "valueDate": "23-02-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 14-FEB-2026",
@@ -16393,8 +17008,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1082",
-    "sl": 1082,
+    "id": "tx-1123",
+    "sl": 1123,
     "date": "23-02-2026 17:49:52",
     "valueDate": "23-02-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 13-FEB-2026",
@@ -16408,8 +17023,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1083",
-    "sl": 1083,
+    "id": "tx-1124",
+    "sl": 1124,
     "date": "23-02-2026 17:27:00",
     "valueDate": "23-02-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 10-FEB-2026",
@@ -16423,8 +17038,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1084",
-    "sl": 1084,
+    "id": "tx-1125",
+    "sl": 1125,
     "date": "23-02-2026 17:02:13",
     "valueDate": "23-02-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 06-FEB-2026",
@@ -16438,8 +17053,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1085",
-    "sl": 1085,
+    "id": "tx-1126",
+    "sl": 1126,
     "date": "23-02-2026 16:51:50",
     "valueDate": "23-02-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 03-FEB-2026",
@@ -16453,8 +17068,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1086",
-    "sl": 1086,
+    "id": "tx-1127",
+    "sl": 1127,
     "date": "23-02-2026 16:37:28",
     "valueDate": "23-02-2026",
     "desc": "CHRG: IMPS TRANSACTION DATED ON 01-FEB-2026",
@@ -16468,8 +17083,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1087",
-    "sl": 1087,
+    "id": "tx-1128",
+    "sl": 1128,
     "date": "21-02-2026 16:08:37",
     "valueDate": "21-02-2026",
     "desc": "NEFT CNRBH00112391486 SL OL RTGS NEFT PMT ENS 0 C",
@@ -16484,8 +17099,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1088",
-    "sl": 1088,
+    "id": "tx-1129",
+    "sl": 1129,
     "date": "21-02-2026 09:08:57",
     "valueDate": "21-02-2026",
     "desc": "MB: Sent NEFT/ Jyothsna/ HDFC BA/ 501002228662",
@@ -16500,8 +17115,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Owner Drawing"
   },
   {
-    "id": "tx-1089",
-    "sl": 1089,
+    "id": "tx-1130",
+    "sl": 1130,
     "date": "20-02-2026 16:25:14",
     "valueDate": "20-02-2026",
     "desc": "RTGS UBINR22026022001566893 INWARD RTGS UBIN080",
@@ -16516,8 +17131,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1090",
-    "sl": 1090,
+    "id": "tx-1131",
+    "sl": 1131,
     "date": "20-02-2026 13:37:27",
     "valueDate": "20-02-2026",
     "desc": "SentIMPS605113808334gollakota /SBINX2044/IB   IB",
@@ -16532,8 +17147,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Margin Money"
   },
   {
-    "id": "tx-1091",
-    "sl": 1091,
+    "id": "tx-1132",
+    "sl": 1132,
     "date": "18-02-2026 20:57:03",
     "valueDate": "18-02-2026",
     "desc": "IB:COMISSION 70K",
@@ -16547,8 +17162,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-1092",
-    "sl": 1092,
+    "id": "tx-1133",
+    "sl": 1133,
     "date": "18-02-2026 19:36:45",
     "valueDate": "18-02-2026",
     "desc": "NEFT SBIN526049676305 NAZANEEN  MOHAMMED SBIN0001",
@@ -16563,8 +17178,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1093",
-    "sl": 1093,
+    "id": "tx-1134",
+    "sl": 1134,
     "date": "18-02-2026 19:36:20",
     "valueDate": "18-02-2026",
     "desc": "NEFT SBIN526049675507 KOPPISETTI  SRINIVASA RAO S",
@@ -16579,8 +17194,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1094",
-    "sl": 1094,
+    "id": "tx-1135",
+    "sl": 1135,
     "date": "18-02-2026 19:36:16",
     "valueDate": "18-02-2026",
     "desc": "NEFT SBIN526049678605 VIJAYA SEKHAR  BEERA SBIN00",
@@ -16595,8 +17210,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1095",
-    "sl": 1095,
+    "id": "tx-1136",
+    "sl": 1136,
     "date": "18-02-2026 16:37:25",
     "valueDate": "18-02-2026",
     "desc": "NEFT UBINE26049849580 APGB UBIN0CG7413",
@@ -16611,8 +17226,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1096",
-    "sl": 1096,
+    "id": "tx-1137",
+    "sl": 1137,
     "date": "18-02-2026 14:03:48",
     "valueDate": "18-02-2026",
     "desc": "SentIMPS604914910219Venkat Aku/UBINX5197/IB   VELU",
@@ -16627,8 +17242,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Margin Money"
   },
   {
-    "id": "tx-1097",
-    "sl": 1097,
+    "id": "tx-1138",
+    "sl": 1138,
     "date": "17-02-2026 19:39:52",
     "valueDate": "17-02-2026",
     "desc": "IB:CHANDRA MOULI GARU",
@@ -16643,8 +17258,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1098",
-    "sl": 1098,
+    "id": "tx-1139",
+    "sl": 1139,
     "date": "17-02-2026 18:09:32",
     "valueDate": "17-02-2026",
     "desc": "NEFT UBINE26048844979 KUMPATLA SURYACHAKRAM UBIN0",
@@ -16659,8 +17274,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1099",
-    "sl": 1099,
+    "id": "tx-1140",
+    "sl": 1140,
     "date": "17-02-2026 12:19:26",
     "valueDate": "17-02-2026",
     "desc": "SentIMPS604812317606Jyothsna/HDFCX6212/IB   SALA",
@@ -16675,8 +17290,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Owner Salary"
   },
   {
-    "id": "tx-1100",
-    "sl": 1100,
+    "id": "tx-1141",
+    "sl": 1141,
     "date": "14-02-2026 18:16:58",
     "valueDate": "14-02-2026",
     "desc": "SentIMPS604518247874Bhasu Ener/BKIDX0009/IB   CHAN",
@@ -16691,8 +17306,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1101",
-    "sl": 1101,
+    "id": "tx-1142",
+    "sl": 1142,
     "date": "14-02-2026 17:39:04",
     "valueDate": "14-02-2026",
     "desc": "SentIMPS604517228624Bhasu Ener/BKIDX0009/IB   CHAN",
@@ -16707,8 +17322,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1102",
-    "sl": 1102,
+    "id": "tx-1143",
+    "sl": 1143,
     "date": "14-02-2026 17:33:37",
     "valueDate": "14-02-2026",
     "desc": "NEFT 0214I29743508321 SRI IBKL0NEFT01",
@@ -16723,8 +17338,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-1103",
-    "sl": 1103,
+    "id": "tx-1144",
+    "sl": 1144,
     "date": "14-02-2026 17:33:06",
     "valueDate": "14-02-2026",
     "desc": "NEFT 0214I29743477521 SRI IBKL0NEFT01",
@@ -16739,8 +17354,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-1104",
-    "sl": 1104,
+    "id": "tx-1145",
+    "sl": 1145,
     "date": "14-02-2026 15:26:40",
     "valueDate": "14-02-2026",
     "desc": "SentIMPS604515159983Green Secu/ICICX0426/IB   IB",
@@ -16755,8 +17370,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1105",
-    "sl": 1105,
+    "id": "tx-1146",
+    "sl": 1146,
     "date": "14-02-2026 14:35:47",
     "valueDate": "14-02-2026",
     "desc": "PG AMAZON PAY INDIA PRI",
@@ -16771,8 +17386,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1106",
-    "sl": 1106,
+    "id": "tx-1147",
+    "sl": 1147,
     "date": "14-02-2026 12:34:38",
     "valueDate": "14-02-2026",
     "desc": "IB:FOR SLAB",
@@ -16787,8 +17402,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Building / CapEx"
   },
   {
-    "id": "tx-1107",
-    "sl": 1107,
+    "id": "tx-1148",
+    "sl": 1148,
     "date": "13-02-2026 21:43:40",
     "valueDate": "13-02-2026",
     "desc": "SentIMPS604421892755Deyyala Ma/SBINX4173/IB IMPS T",
@@ -16803,8 +17418,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1108",
-    "sl": 1108,
+    "id": "tx-1149",
+    "sl": 1149,
     "date": "13-02-2026 21:04:26",
     "valueDate": "13-02-2026",
     "desc": "NEFT SBIN526044978812 LAKSHMI GREEN ENERGY PRIVAT",
@@ -16819,8 +17434,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1109",
-    "sl": 1109,
+    "id": "tx-1150",
+    "sl": 1150,
     "date": "13-02-2026 19:16:37",
     "valueDate": "13-02-2026",
     "desc": "RTGS UBINR22026021301033509 INWARD RTGS UBIN080",
@@ -16835,8 +17450,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1110",
-    "sl": 1110,
+    "id": "tx-1151",
+    "sl": 1151,
     "date": "13-02-2026 15:09:14",
     "valueDate": "13-02-2026",
     "desc": "IB:CHANDRA MOULI GARU",
@@ -16851,8 +17466,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1111",
-    "sl": 1111,
+    "id": "tx-1152",
+    "sl": 1152,
     "date": "13-02-2026 14:36:08",
     "valueDate": "13-02-2026",
     "desc": "NEFT 0213I29741643621 SRI IBKL0NEFT01",
@@ -16867,8 +17482,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-1112",
-    "sl": 1112,
+    "id": "tx-1153",
+    "sl": 1153,
     "date": "12-02-2026 19:36:08",
     "valueDate": "12-02-2026",
     "desc": "NEFT SBIN326043902977 VENKATA RAMANA  MADIMI SBIN",
@@ -16883,8 +17498,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1113",
-    "sl": 1113,
+    "id": "tx-1154",
+    "sl": 1154,
     "date": "12-02-2026 16:08:22",
     "valueDate": "12-02-2026",
     "desc": "IB:ADVANCE",
@@ -16898,8 +17513,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-1114",
-    "sl": 1114,
+    "id": "tx-1155",
+    "sl": 1155,
     "date": "12-02-2026 08:19:57",
     "valueDate": "12-02-2026",
     "desc": "IB:TEJO BHARAT",
@@ -16914,8 +17529,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1115",
-    "sl": 1115,
+    "id": "tx-1156",
+    "sl": 1156,
     "date": "11-02-2026 21:16:03",
     "valueDate": "11-02-2026",
     "desc": "IB:Sent NEFT KKBKH26042797300/NAGABOYINA VEERABA",
@@ -16930,8 +17545,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-1116",
-    "sl": 1116,
+    "id": "tx-1157",
+    "sl": 1157,
     "date": "11-02-2026 17:15:02",
     "valueDate": "11-02-2026",
     "desc": "IB:TEJO BHARAT",
@@ -16946,8 +17561,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1117",
-    "sl": 1117,
+    "id": "tx-1158",
+    "sl": 1158,
     "date": "10-02-2026 21:58:50",
     "valueDate": "10-02-2026",
     "desc": "IB:2ND PAYMENT",
@@ -16961,8 +17576,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-1118",
-    "sl": 1118,
+    "id": "tx-1159",
+    "sl": 1159,
     "date": "10-02-2026 16:59:16",
     "valueDate": "10-02-2026",
     "desc": "SentIMPS604116149316LandTSufin/UTIBX9185/IB   TEJO",
@@ -16977,8 +17592,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1119",
-    "sl": 1119,
+    "id": "tx-1160",
+    "sl": 1160,
     "date": "10-02-2026 16:57:03",
     "valueDate": "10-02-2026",
     "desc": "SentIMPS604116147809JayaNirmal/SBINX9397/IB   PALI",
@@ -16993,8 +17608,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1120",
-    "sl": 1120,
+    "id": "tx-1161",
+    "sl": 1161,
     "date": "09-02-2026 20:35:39",
     "valueDate": "09-02-2026",
     "desc": "NEFT SBIN426040627907 TRIPURARI  VISWESWARA DATTU",
@@ -17009,8 +17624,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1121",
-    "sl": 1121,
+    "id": "tx-1162",
+    "sl": 1162,
     "date": "09-02-2026 20:35:25",
     "valueDate": "09-02-2026",
     "desc": "NEFT SBIN426040618186 VENKATESH  VENU SBIN0001003",
@@ -17025,8 +17640,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1122",
-    "sl": 1122,
+    "id": "tx-1163",
+    "sl": 1163,
     "date": "09-02-2026 20:35:16",
     "valueDate": "09-02-2026",
     "desc": "NEFT SBIN426040626240 VENKATESWARARAO  DEVARAKOND",
@@ -17041,8 +17656,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1123",
-    "sl": 1123,
+    "id": "tx-1164",
+    "sl": 1164,
     "date": "09-02-2026 20:35:16",
     "valueDate": "09-02-2026",
     "desc": "NEFT SBIN426040625310 LOVA RAJU  BOJJA SBIN000100",
@@ -17057,8 +17672,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1124",
-    "sl": 1124,
+    "id": "tx-1165",
+    "sl": 1165,
     "date": "09-02-2026 20:34:31",
     "valueDate": "09-02-2026",
     "desc": "NEFT SBIN426040626398 KANDAVALLI  BABY KUMARI SBI",
@@ -17073,8 +17688,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1125",
-    "sl": 1125,
+    "id": "tx-1166",
+    "sl": 1166,
     "date": "09-02-2026 17:33:47",
     "valueDate": "09-02-2026",
     "desc": "IB:IRON",
@@ -17089,8 +17704,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1126",
-    "sl": 1126,
+    "id": "tx-1167",
+    "sl": 1167,
     "date": "07-02-2026 21:47:56",
     "valueDate": "07-02-2026",
     "desc": "IB:SURYA PRAKASH, ADAPA,KADIM INS",
@@ -17105,8 +17720,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-1127",
-    "sl": 1127,
+    "id": "tx-1168",
+    "sl": 1168,
     "date": "07-02-2026 16:12:46",
     "valueDate": "07-02-2026",
     "desc": "IB:THANKS FOR THE LEAD",
@@ -17121,8 +17736,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1128",
-    "sl": 1128,
+    "id": "tx-1169",
+    "sl": 1169,
     "date": "06-02-2026 17:41:10",
     "valueDate": "06-02-2026",
     "desc": "IB:FOR BUILDING CONSTRUCTION",
@@ -17137,8 +17752,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Building / CapEx"
   },
   {
-    "id": "tx-1129",
-    "sl": 1129,
+    "id": "tx-1170",
+    "sl": 1170,
     "date": "06-02-2026 14:34:49",
     "valueDate": "06-02-2026",
     "desc": "SentIMPS603714892567Venkatraju/SBINX4992/IB   THAN",
@@ -17153,8 +17768,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1130",
-    "sl": 1130,
+    "id": "tx-1171",
+    "sl": 1171,
     "date": "05-02-2026 18:49:30",
     "valueDate": "05-02-2026",
     "desc": "Recd:IMPS/603627091173/KADIMISETT/KKBK/X1643/IMPSM",
@@ -17169,8 +17784,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-1131",
-    "sl": 1131,
+    "id": "tx-1172",
+    "sl": 1172,
     "date": "05-02-2026 16:29:21",
     "valueDate": "05-02-2026",
     "desc": "RTGS UBINR22026020501315359 INWARD RTGS UBIN059",
@@ -17185,8 +17800,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1132",
-    "sl": 1132,
+    "id": "tx-1173",
+    "sl": 1173,
     "date": "05-02-2026 14:57:19",
     "valueDate": "05-02-2026",
     "desc": "RTGS UBINR22026020501293589 INWARD RTGS UBIN059",
@@ -17201,8 +17816,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1133",
-    "sl": 1133,
+    "id": "tx-1174",
+    "sl": 1174,
     "date": "05-02-2026 14:08:20",
     "valueDate": "05-02-2026",
     "desc": "NEFT SBIN426036326185 P  VASANTHA SBIN0015100",
@@ -17217,8 +17832,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1134",
-    "sl": 1134,
+    "id": "tx-1175",
+    "sl": 1175,
     "date": "03-02-2026 17:43:13",
     "valueDate": "03-02-2026",
     "desc": "RTGS UBINR22026020301128245 INWARD RTGS UBIN080",
@@ -17233,8 +17848,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1135",
-    "sl": 1135,
+    "id": "tx-1176",
+    "sl": 1176,
     "date": "03-02-2026 17:40:55",
     "valueDate": "03-02-2026",
     "desc": "NEFT BARBQ26034470418 BOB BARB0TUNIXX",
@@ -17249,8 +17864,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1136",
-    "sl": 1136,
+    "id": "tx-1177",
+    "sl": 1177,
     "date": "03-02-2026 16:19:16",
     "valueDate": "03-02-2026",
     "desc": "SentIMPS603416087347gollakota /SBINX2044/IB   IB",
@@ -17265,8 +17880,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Margin Money"
   },
   {
-    "id": "tx-1137",
-    "sl": 1137,
+    "id": "tx-1178",
+    "sl": 1178,
     "date": "03-02-2026 11:54:13",
     "valueDate": "03-02-2026",
     "desc": "IB:PAYMENT FROM CHANDRA GARU",
@@ -17281,8 +17896,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1138",
-    "sl": 1138,
+    "id": "tx-1179",
+    "sl": 1179,
     "date": "03-02-2026 11:50:19",
     "valueDate": "03-02-2026",
     "desc": "IB:FEB 1ST PAYMENT",
@@ -17297,8 +17912,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1139",
-    "sl": 1139,
+    "id": "tx-1180",
+    "sl": 1180,
     "date": "01-02-2026 14:06:49",
     "valueDate": "01-02-2026",
     "desc": "IB:SALARY JANUARY",
@@ -17313,8 +17928,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1140",
-    "sl": 1140,
+    "id": "tx-1181",
+    "sl": 1181,
     "date": "01-02-2026 14:05:20",
     "valueDate": "01-02-2026",
     "desc": "IB:SALARY JANUARY",
@@ -17329,8 +17944,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1141",
-    "sl": 1141,
+    "id": "tx-1182",
+    "sl": 1182,
     "date": "01-02-2026 14:04:18",
     "valueDate": "01-02-2026",
     "desc": "IB:SALARY JANUARY",
@@ -17345,8 +17960,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1142",
-    "sl": 1142,
+    "id": "tx-1183",
+    "sl": 1183,
     "date": "01-02-2026 14:02:29",
     "valueDate": "01-02-2026",
     "desc": "SentIMPS603214886260durga vara/HDFCX3255/IB   SALA",
@@ -17361,8 +17976,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1143",
-    "sl": 1143,
+    "id": "tx-1184",
+    "sl": 1184,
     "date": "31-01-2026 17:30:23",
     "valueDate": "31-01-2026",
     "desc": "IB:4 KITS BALANCE",
@@ -17377,8 +17992,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1144",
-    "sl": 1144,
+    "id": "tx-1185",
+    "sl": 1185,
     "date": "31-01-2026 16:39:45",
     "valueDate": "31-01-2026",
     "desc": "IB:4 KITS OF ADANI",
@@ -17393,8 +18008,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1145",
-    "sl": 1145,
+    "id": "tx-1186",
+    "sl": 1186,
     "date": "31-01-2026 13:54:10",
     "valueDate": "31-01-2026",
     "desc": "Chrg: IMPS Transaction Dated On 21-Jan-2026",
@@ -17408,8 +18023,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1146",
-    "sl": 1146,
+    "id": "tx-1187",
+    "sl": 1187,
     "date": "30-01-2026 20:36:52",
     "valueDate": "30-01-2026",
     "desc": "NEFT SBIN226030279332 SHAIK  SATTAR SAHEB SBIN002",
@@ -17424,8 +18039,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-1147",
-    "sl": 1147,
+    "id": "tx-1188",
+    "sl": 1188,
     "date": "30-01-2026 20:36:50",
     "valueDate": "30-01-2026",
     "desc": "NEFT SBIN226030281549 SHEIK MAHABOOB BASHA SBIN00",
@@ -17440,8 +18055,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-1148",
-    "sl": 1148,
+    "id": "tx-1189",
+    "sl": 1189,
     "date": "29-01-2026 11:31:10",
     "valueDate": "29-01-2026",
     "desc": "MB: Sent NEFT/ Jyothsna/ HDFC BA/ 501002228662",
@@ -17456,8 +18071,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Owner Drawing"
   },
   {
-    "id": "tx-1149",
-    "sl": 1149,
+    "id": "tx-1190",
+    "sl": 1190,
     "date": "29-01-2026 11:30:34",
     "valueDate": "29-01-2026",
     "desc": "MB: Sent NEFT/ Venkatesh ummadi/ CANARA / 11003",
@@ -17472,8 +18087,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-1150",
-    "sl": 1150,
+    "id": "tx-1191",
+    "sl": 1191,
     "date": "28-01-2026 11:46:58",
     "valueDate": "28-01-2026",
     "desc": "MB: Sent NEFT/ gollakota nagarj/ STATE B/ 20243",
@@ -17488,8 +18103,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Margin Money"
   },
   {
-    "id": "tx-1151",
-    "sl": 1151,
+    "id": "tx-1192",
+    "sl": 1192,
     "date": "27-01-2026 06:53:46",
     "valueDate": "27-01-2026",
     "desc": "IB:5 INSTALLATIONS",
@@ -17504,8 +18119,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-1152",
-    "sl": 1152,
+    "id": "tx-1193",
+    "sl": 1193,
     "date": "25-01-2026 20:33:15",
     "valueDate": "25-01-2026",
     "desc": "Recd:IMPS/602520948881/RAJENDRAPR/KKBK/X7285/balan",
@@ -17520,8 +18135,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-1153",
-    "sl": 1153,
+    "id": "tx-1194",
+    "sl": 1194,
     "date": "25-01-2026 19:30:31",
     "valueDate": "25-01-2026",
     "desc": "IB:INSTALLATION",
@@ -17536,8 +18151,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-1154",
-    "sl": 1154,
+    "id": "tx-1195",
+    "sl": 1195,
     "date": "23-01-2026 19:07:14",
     "valueDate": "23-01-2026",
     "desc": "NEFT SBIN526023750010 DAMODARAM  GADDAM SBIN00009",
@@ -17552,8 +18167,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1155",
-    "sl": 1155,
+    "id": "tx-1196",
+    "sl": 1196,
     "date": "22-01-2026 09:36:21",
     "valueDate": "22-01-2026",
     "desc": "IB:WIRES",
@@ -17568,8 +18183,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1156",
-    "sl": 1156,
+    "id": "tx-1197",
+    "sl": 1197,
     "date": "21-01-2026 20:05:37",
     "valueDate": "21-01-2026",
     "desc": "NEFT BARBW26021360819 PALIVELA SATYAVATHI BARB0PI",
@@ -17584,8 +18199,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1157",
-    "sl": 1157,
+    "id": "tx-1198",
+    "sl": 1198,
     "date": "21-01-2026 18:56:26",
     "valueDate": "21-01-2026",
     "desc": "SentIMPS602118002783/UBINX5197/KKBKTrans",
@@ -17599,8 +18214,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-1158",
-    "sl": 1158,
+    "id": "tx-1199",
+    "sl": 1199,
     "date": "21-01-2026 18:38:15",
     "valueDate": "21-01-2026",
     "desc": "NEFT BARBW26021152869 GANGIREDLA VARAPRASAD BARB0",
@@ -17615,8 +18230,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1159",
-    "sl": 1159,
+    "id": "tx-1200",
+    "sl": 1200,
     "date": "20-01-2026 18:32:02",
     "valueDate": "20-01-2026",
     "desc": "Chrg: IMPS Transaction Dated On 14-Jan-2026",
@@ -17630,8 +18245,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1160",
-    "sl": 1160,
+    "id": "tx-1201",
+    "sl": 1201,
     "date": "20-01-2026 17:45:10",
     "valueDate": "20-01-2026",
     "desc": "Chrg: IMPS Transaction Dated On 06-Jan-2026",
@@ -17645,8 +18260,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1161",
-    "sl": 1161,
+    "id": "tx-1202",
+    "sl": 1202,
     "date": "20-01-2026 17:08:35",
     "valueDate": "20-01-2026",
     "desc": "NEFT UBINE26020703458 CBS UBIN0CG7413",
@@ -17661,8 +18276,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1162",
-    "sl": 1162,
+    "id": "tx-1203",
+    "sl": 1203,
     "date": "20-01-2026 16:56:24",
     "valueDate": "20-01-2026",
     "desc": "IB:STRUCTURES",
@@ -17677,8 +18292,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1163",
-    "sl": 1163,
+    "id": "tx-1204",
+    "sl": 1204,
     "date": "20-01-2026 14:07:14",
     "valueDate": "20-01-2026",
     "desc": "IB:5 KITS",
@@ -17693,8 +18308,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1164",
-    "sl": 1164,
+    "id": "tx-1205",
+    "sl": 1205,
     "date": "20-01-2026 14:04:29",
     "valueDate": "20-01-2026",
     "desc": "IB:5 KITS",
@@ -17709,8 +18324,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1165",
-    "sl": 1165,
+    "id": "tx-1206",
+    "sl": 1206,
     "date": "20-01-2026 12:35:05",
     "valueDate": "20-01-2026",
     "desc": "RTGS UBINR22026012001924540 INWARD RTGS UBIN080",
@@ -17725,8 +18340,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1166",
-    "sl": 1166,
+    "id": "tx-1207",
+    "sl": 1207,
     "date": "19-01-2026 17:08:15",
     "valueDate": "19-01-2026",
     "desc": "IB:6 KITS BALANCE",
@@ -17741,8 +18356,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1167",
-    "sl": 1167,
+    "id": "tx-1208",
+    "sl": 1208,
     "date": "19-01-2026 17:05:36",
     "valueDate": "19-01-2026",
     "desc": "IB:6KITS",
@@ -17757,8 +18372,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1168",
-    "sl": 1168,
+    "id": "tx-1209",
+    "sl": 1209,
     "date": "19-01-2026 12:25:40",
     "valueDate": "19-01-2026",
     "desc": "IB:PENDING AMOUNT CLEAR",
@@ -17773,8 +18388,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1169",
-    "sl": 1169,
+    "id": "tx-1210",
+    "sl": 1210,
     "date": "14-01-2026 16:07:24",
     "valueDate": "14-01-2026",
     "desc": "NEFT BARBU26014443430 BANK OF BARODA BARB0TUNIXX",
@@ -17789,8 +18404,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1170",
-    "sl": 1170,
+    "id": "tx-1211",
+    "sl": 1211,
     "date": "14-01-2026 10:33:55",
     "valueDate": "14-01-2026",
     "desc": "SentIMPS601410664831Venkata Ra/SBINX7739/IB   HAND",
@@ -17805,8 +18420,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan / Advance Given"
   },
   {
-    "id": "tx-1171",
-    "sl": 1171,
+    "id": "tx-1212",
+    "sl": 1212,
     "date": "09-01-2026 21:49:33",
     "valueDate": "09-01-2026",
     "desc": "IB:SURYA RAJU GARU",
@@ -17821,8 +18436,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1172",
-    "sl": 1172,
+    "id": "tx-1213",
+    "sl": 1213,
     "date": "09-01-2026 08:36:15",
     "valueDate": "09-01-2026",
     "desc": "Recd:IMPS/600908948437/CASHFREE P/KKBK/X0008/BAV",
@@ -17836,8 +18451,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-1173",
-    "sl": 1173,
+    "id": "tx-1214",
+    "sl": 1214,
     "date": "08-01-2026 11:51:38",
     "valueDate": "08-01-2026",
     "desc": "Chrg: IMPS Transaction Dated On 29-Dec-2025",
@@ -17851,8 +18466,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1174",
-    "sl": 1174,
+    "id": "tx-1215",
+    "sl": 1215,
     "date": "07-01-2026 20:02:48",
     "valueDate": "07-01-2026",
     "desc": "RTGS UBINR22026010701029899 INWARD RTGS UBIN080",
@@ -17867,8 +18482,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1175",
-    "sl": 1175,
+    "id": "tx-1216",
+    "sl": 1216,
     "date": "07-01-2026 17:41:01",
     "valueDate": "07-01-2026",
     "desc": "NEFT 002498951370 INWARD RTGS UBIN0804321",
@@ -17883,8 +18498,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1176",
-    "sl": 1176,
+    "id": "tx-1217",
+    "sl": 1217,
     "date": "06-01-2026 11:41:04",
     "valueDate": "06-01-2026",
     "desc": "SentIMPS600611729339Venkat Aku/UBINX5197/IB   FOR",
@@ -17899,8 +18514,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Margin Money"
   },
   {
-    "id": "tx-1177",
-    "sl": 1177,
+    "id": "tx-1218",
+    "sl": 1218,
     "date": "06-01-2026 11:39:59",
     "valueDate": "06-01-2026",
     "desc": "IB:FOR CUSTOMERS",
@@ -17915,8 +18530,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Margin Money"
   },
   {
-    "id": "tx-1178",
-    "sl": 1178,
+    "id": "tx-1219",
+    "sl": 1219,
     "date": "05-01-2026 17:08:56",
     "valueDate": "05-01-2026",
     "desc": "NEFT UBINE26005627840 CBS UBIN0CG7413",
@@ -17931,8 +18546,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1179",
-    "sl": 1179,
+    "id": "tx-1220",
+    "sl": 1220,
     "date": "05-01-2026 17:08:44",
     "valueDate": "05-01-2026",
     "desc": "NEFT UBINE26005628223 CBS UBIN0CG7413",
@@ -17947,8 +18562,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1180",
-    "sl": 1180,
+    "id": "tx-1221",
+    "sl": 1221,
     "date": "05-01-2026 16:39:49",
     "valueDate": "05-01-2026",
     "desc": "NEFT UBINE26005627107 CBS UBIN0CG7413",
@@ -17963,8 +18578,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1181",
-    "sl": 1181,
+    "id": "tx-1222",
+    "sl": 1222,
     "date": "03-01-2026 19:37:28",
     "valueDate": "03-01-2026",
     "desc": "NEFT IOBAN26003303938 BALIPALLI SURYAVATHI IOBA00",
@@ -17979,8 +18594,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1182",
-    "sl": 1182,
+    "id": "tx-1223",
+    "sl": 1223,
     "date": "03-01-2026 19:36:44",
     "valueDate": "03-01-2026",
     "desc": "NEFT IOBAN26003303885 KONDEMPUDI SATYAVENI IOBA00",
@@ -17995,8 +18610,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1183",
-    "sl": 1183,
+    "id": "tx-1224",
+    "sl": 1224,
     "date": "02-01-2026 16:08:02",
     "valueDate": "02-01-2026",
     "desc": "NEFT UBINE26002609554 APGB CBS UBIN0CG7123",
@@ -18011,8 +18626,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1184",
-    "sl": 1184,
+    "id": "tx-1225",
+    "sl": 1225,
     "date": "31-12-2025 20:02:26",
     "valueDate": "31-12-2025",
     "desc": "IB:SALARY - TEJO BHARAT",
@@ -18027,8 +18642,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1185",
-    "sl": 1185,
+    "id": "tx-1226",
+    "sl": 1226,
     "date": "31-12-2025 19:59:15",
     "valueDate": "31-12-2025",
     "desc": "IB:SALARY - TEJO BHARAT",
@@ -18043,8 +18658,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1186",
-    "sl": 1186,
+    "id": "tx-1227",
+    "sl": 1227,
     "date": "31-12-2025 19:55:32",
     "valueDate": "31-12-2025",
     "desc": "IB:SALARY - TEJO BHARAT",
@@ -18059,8 +18674,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1187",
-    "sl": 1187,
+    "id": "tx-1228",
+    "sl": 1228,
     "date": "31-12-2025 19:52:14",
     "valueDate": "31-12-2025",
     "desc": "IB:SALARY - TEJO BHARAT",
@@ -18075,8 +18690,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1188",
-    "sl": 1188,
+    "id": "tx-1229",
+    "sl": 1229,
     "date": "31-12-2025 19:48:55",
     "valueDate": "31-12-2025",
     "desc": "IB:SALARY-TEJO BHARAT",
@@ -18091,8 +18706,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1189",
-    "sl": 1189,
+    "id": "tx-1230",
+    "sl": 1230,
     "date": "31-12-2025 00:11:45",
     "valueDate": "30-12-2025",
     "desc": "Chrg: IMPS Transaction Dated On 24-Dec-2025(Value Date: 30-12-2025)",
@@ -18106,8 +18721,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1190",
-    "sl": 1190,
+    "id": "tx-1231",
+    "sl": 1231,
     "date": "29-12-2025 17:05:21",
     "valueDate": "29-12-2025",
     "desc": "SentIMPS536317895824tools and /CBINX1554/IB   IB",
@@ -18122,8 +18737,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1191",
-    "sl": 1191,
+    "id": "tx-1232",
+    "sl": 1232,
     "date": "29-12-2025 16:10:42",
     "valueDate": "29-12-2025",
     "desc": "IB:TOOLS",
@@ -18138,8 +18753,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1192",
-    "sl": 1192,
+    "id": "tx-1233",
+    "sl": 1233,
     "date": "26-12-2025 20:36:53",
     "valueDate": "26-12-2025",
     "desc": "NEFT SBIN425360808715 KANDAVALLI  BABY KUMARI SBI",
@@ -18154,8 +18769,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1193",
-    "sl": 1193,
+    "id": "tx-1234",
+    "sl": 1234,
     "date": "24-12-2025 19:34:22",
     "valueDate": "24-12-2025",
     "desc": "IB:3KITS BALANCE",
@@ -18170,8 +18785,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1194",
-    "sl": 1194,
+    "id": "tx-1235",
+    "sl": 1235,
     "date": "24-12-2025 18:21:51",
     "valueDate": "24-12-2025",
     "desc": "SentIMPS535818995156SVPKH ENTE/ICICX1119/IB   3KW",
@@ -18186,8 +18801,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1195",
-    "sl": 1195,
+    "id": "tx-1236",
+    "sl": 1236,
     "date": "24-12-2025 13:36:37",
     "valueDate": "24-12-2025",
     "desc": "NEFT UBINE25358562134 CBS UBIN0CG7413",
@@ -18202,8 +18817,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1196",
-    "sl": 1196,
+    "id": "tx-1237",
+    "sl": 1237,
     "date": "24-12-2025 12:49:39",
     "valueDate": "24-12-2025",
     "desc": "Chrg: IMPS Transaction Dated On 16-Dec-2025",
@@ -18217,8 +18832,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1197",
-    "sl": 1197,
+    "id": "tx-1238",
+    "sl": 1238,
     "date": "24-12-2025 12:00:34",
     "valueDate": "24-12-2025",
     "desc": "Chrg: IMPS Transaction Dated On 08-Dec-2025",
@@ -18232,8 +18847,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1198",
-    "sl": 1198,
+    "id": "tx-1239",
+    "sl": 1239,
     "date": "24-12-2025 11:50:08",
     "valueDate": "24-12-2025",
     "desc": "Chrg: IMPS Transaction Dated On 03-Dec-2025",
@@ -18247,8 +18862,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1199",
-    "sl": 1199,
+    "id": "tx-1240",
+    "sl": 1240,
     "date": "24-12-2025 11:46:31",
     "valueDate": "24-12-2025",
     "desc": "Chrg: IMPS Transaction Dated On 02-Dec-2025",
@@ -18262,8 +18877,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1200",
-    "sl": 1200,
+    "id": "tx-1241",
+    "sl": 1241,
     "date": "24-12-2025 10:59:36",
     "valueDate": "24-12-2025",
     "desc": "IB:3 KW KIT",
@@ -18278,8 +18893,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1201",
-    "sl": 1201,
+    "id": "tx-1242",
+    "sl": 1242,
     "date": "22-12-2025 11:44:13",
     "valueDate": "22-12-2025",
     "desc": "IB:PS RAJU GARU",
@@ -18294,8 +18909,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1202",
-    "sl": 1202,
+    "id": "tx-1243",
+    "sl": 1243,
     "date": "19-12-2025 20:35:50",
     "valueDate": "19-12-2025",
     "desc": "NEFT SBIN325353422306 PASAGADA  JOHN RAJU SBIN000",
@@ -18310,8 +18925,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1203",
-    "sl": 1203,
+    "id": "tx-1244",
+    "sl": 1244,
     "date": "19-12-2025 20:35:38",
     "valueDate": "19-12-2025",
     "desc": "NEFT SBIN325353421881 CHINTAPALLI  SURYA PRAKASA",
@@ -18326,8 +18941,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1204",
-    "sl": 1204,
+    "id": "tx-1245",
+    "sl": 1245,
     "date": "19-12-2025 09:34:31",
     "valueDate": "19-12-2025",
     "desc": "NEFT SBIN225353404763 MR  RAJENDRAPRASAD  SHARMA",
@@ -18342,8 +18957,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-1205",
-    "sl": 1205,
+    "id": "tx-1246",
+    "sl": 1246,
     "date": "19-12-2025 08:36:08",
     "valueDate": "19-12-2025",
     "desc": "IB:INSTALLATION",
@@ -18358,8 +18973,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-1206",
-    "sl": 1206,
+    "id": "tx-1247",
+    "sl": 1247,
     "date": "19-12-2025 08:35:03",
     "valueDate": "19-12-2025",
     "desc": "IB:THANKS FOR TRAINING",
@@ -18374,8 +18989,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-1207",
-    "sl": 1207,
+    "id": "tx-1248",
+    "sl": 1248,
     "date": "18-12-2025 13:35:23",
     "valueDate": "18-12-2025",
     "desc": "RTGS UBINR22025121801404934 INWARD RTGS UBIN080",
@@ -18390,8 +19005,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1208",
-    "sl": 1208,
+    "id": "tx-1249",
+    "sl": 1249,
     "date": "16-12-2025 22:51:58",
     "valueDate": "16-12-2025",
     "desc": "SentIMPS535022987916SrinivasY/UTIBX8997/IB   THAN",
@@ -18406,8 +19021,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Installation / Labour"
   },
   {
-    "id": "tx-1209",
-    "sl": 1209,
+    "id": "tx-1250",
+    "sl": 1250,
     "date": "16-12-2025 14:34:50",
     "valueDate": "16-12-2025",
     "desc": "NEFT BKIDY25350466394 BANK OF INDIA BKID0008652",
@@ -18422,8 +19037,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1210",
-    "sl": 1210,
+    "id": "tx-1251",
+    "sl": 1251,
     "date": "16-12-2025 12:21:08",
     "valueDate": "16-12-2025",
     "desc": "SentIMPS535012603279Viswamitra/UBINX0031/IB   STRU",
@@ -18438,8 +19053,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1211",
-    "sl": 1211,
+    "id": "tx-1252",
+    "sl": 1252,
     "date": "16-12-2025 09:24:08",
     "valueDate": "16-12-2025",
     "desc": "IB:5KW RAJU GARU WAREE",
@@ -18454,8 +19069,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1212",
-    "sl": 1212,
+    "id": "tx-1253",
+    "sl": 1253,
     "date": "16-12-2025 09:23:10",
     "valueDate": "16-12-2025",
     "desc": "SentIMPS535009500645SVPKH ENTE/ICICX1119/IB   5KW",
@@ -18470,8 +19085,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1213",
-    "sl": 1213,
+    "id": "tx-1254",
+    "sl": 1254,
     "date": "15-12-2025 14:04:24",
     "valueDate": "15-12-2025",
     "desc": "NEFT UBINE25349516410 DURGADA UBIN0CG7413",
@@ -18486,8 +19101,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1214",
-    "sl": 1214,
+    "id": "tx-1255",
+    "sl": 1255,
     "date": "12-12-2025 13:47:53",
     "valueDate": "12-12-2025",
     "desc": "IB:HANDLOAN",
@@ -18502,8 +19117,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan / Advance Given"
   },
   {
-    "id": "tx-1215",
-    "sl": 1215,
+    "id": "tx-1256",
+    "sl": 1256,
     "date": "11-12-2025 12:49:27",
     "valueDate": "11-12-2025",
     "desc": "IB:USS25-26-115",
@@ -18518,8 +19133,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1216",
-    "sl": 1216,
+    "id": "tx-1257",
+    "sl": 1257,
     "date": "11-12-2025 12:46:56",
     "valueDate": "11-12-2025",
     "desc": "IB:MH25-2694",
@@ -18534,8 +19149,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1217",
-    "sl": 1217,
+    "id": "tx-1258",
+    "sl": 1258,
     "date": "11-12-2025 12:44:49",
     "valueDate": "11-12-2025",
     "desc": "IB:BLANCE",
@@ -18550,8 +19165,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1218",
-    "sl": 1218,
+    "id": "tx-1259",
+    "sl": 1259,
     "date": "11-12-2025 12:42:58",
     "valueDate": "11-12-2025",
     "desc": "IB:NARALASETTY",
@@ -18565,8 +19180,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-1219",
-    "sl": 1219,
+    "id": "tx-1260",
+    "sl": 1260,
     "date": "10-12-2025 18:49:35",
     "valueDate": "10-12-2025",
     "desc": "IB:STRUCTURES",
@@ -18581,8 +19196,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1220",
-    "sl": 1220,
+    "id": "tx-1261",
+    "sl": 1261,
     "date": "10-12-2025 18:45:45",
     "valueDate": "10-12-2025",
     "desc": "Chrg: IMPS Transaction Dated On 07-Nov-2025",
@@ -18596,8 +19211,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1221",
-    "sl": 1221,
+    "id": "tx-1262",
+    "sl": 1262,
     "date": "10-12-2025 18:37:08",
     "valueDate": "10-12-2025",
     "desc": "Chrg: IMPS Transaction Dated On 08-Nov-2025",
@@ -18611,8 +19226,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1222",
-    "sl": 1222,
+    "id": "tx-1263",
+    "sl": 1263,
     "date": "10-12-2025 18:11:56",
     "valueDate": "10-12-2025",
     "desc": "Chrg: IMPS Transaction Dated On 20-Nov-2025",
@@ -18626,8 +19241,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1223",
-    "sl": 1223,
+    "id": "tx-1264",
+    "sl": 1264,
     "date": "10-12-2025 18:07:15",
     "valueDate": "10-12-2025",
     "desc": "Chrg: IMPS Transaction Dated On 10-Nov-2025",
@@ -18641,8 +19256,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1224",
-    "sl": 1224,
+    "id": "tx-1265",
+    "sl": 1265,
     "date": "10-12-2025 18:03:16",
     "valueDate": "10-12-2025",
     "desc": "Chrg: IMPS Transaction Dated On 19-Nov-2025",
@@ -18656,8 +19271,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1225",
-    "sl": 1225,
+    "id": "tx-1266",
+    "sl": 1266,
     "date": "10-12-2025 17:28:08",
     "valueDate": "10-12-2025",
     "desc": "Chrg: IMPS Transaction Dated On 27-Nov-2025",
@@ -18671,8 +19286,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1226",
-    "sl": 1226,
+    "id": "tx-1267",
+    "sl": 1267,
     "date": "10-12-2025 17:04:13",
     "valueDate": "10-12-2025",
     "desc": "RTGS CNRBR52025121072163806 SL OL RTGS NEFT PMT",
@@ -18687,8 +19302,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1227",
-    "sl": 1227,
+    "id": "tx-1268",
+    "sl": 1268,
     "date": "10-12-2025 17:00:43",
     "valueDate": "10-12-2025",
     "desc": "Chrg: IMPS Transaction Dated On 14-Nov-2025",
@@ -18702,8 +19317,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1228",
-    "sl": 1228,
+    "id": "tx-1269",
+    "sl": 1269,
     "date": "10-12-2025 16:52:25",
     "valueDate": "10-12-2025",
     "desc": "Chrg: IMPS Transaction Dated On 12-Nov-2025",
@@ -18717,8 +19332,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1229",
-    "sl": 1229,
+    "id": "tx-1270",
+    "sl": 1270,
     "date": "10-12-2025 16:28:53",
     "valueDate": "10-12-2025",
     "desc": "Chrg: IMPS Transaction Dated On 02-Nov-2025",
@@ -18732,8 +19347,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1230",
-    "sl": 1230,
+    "id": "tx-1271",
+    "sl": 1271,
     "date": "10-12-2025 16:25:54",
     "valueDate": "10-12-2025",
     "desc": "Chrg: IMPS Transaction Dated On 01-Nov-2025",
@@ -18747,8 +19362,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1231",
-    "sl": 1231,
+    "id": "tx-1272",
+    "sl": 1272,
     "date": "09-12-2025 11:11:09",
     "valueDate": "09-12-2025",
     "desc": "IB:2 KITS",
@@ -18763,8 +19378,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1232",
-    "sl": 1232,
+    "id": "tx-1273",
+    "sl": 1273,
     "date": "08-12-2025 19:37:49",
     "valueDate": "08-12-2025",
     "desc": "NEFT SBIN525342191997 DULAPALLI NAGA NAVEEN SBIN0",
@@ -18779,8 +19394,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1233",
-    "sl": 1233,
+    "id": "tx-1274",
+    "sl": 1274,
     "date": "08-12-2025 17:12:02",
     "valueDate": "08-12-2025",
     "desc": "SentIMPS534217748011Lakshmi Gr/SBINX0105/IB   7KIT",
@@ -18795,8 +19410,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1234",
-    "sl": 1234,
+    "id": "tx-1275",
+    "sl": 1275,
     "date": "08-12-2025 17:08:29",
     "valueDate": "08-12-2025",
     "desc": "IB:7 KITS",
@@ -18810,8 +19425,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-1235",
-    "sl": 1235,
+    "id": "tx-1276",
+    "sl": 1276,
     "date": "08-12-2025 15:41:44",
     "valueDate": "08-12-2025",
     "desc": "SentIMPS534215680510durga vara/ICICX3304/IB   STRU",
@@ -18826,8 +19441,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1236",
-    "sl": 1236,
+    "id": "tx-1277",
+    "sl": 1277,
     "date": "08-12-2025 15:40:14",
     "valueDate": "08-12-2025",
     "desc": "SentIMPS534215679417Viswamitra/UBINX0031/IB   STRU",
@@ -18842,8 +19457,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1237",
-    "sl": 1237,
+    "id": "tx-1278",
+    "sl": 1278,
     "date": "08-12-2025 15:07:43",
     "valueDate": "08-12-2025",
     "desc": "NEFT PUNBH70045807488 NARALASETTY PAVAN CHANDRA N",
@@ -18858,8 +19473,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1238",
-    "sl": 1238,
+    "id": "tx-1279",
+    "sl": 1279,
     "date": "07-12-2025 16:16:13",
     "valueDate": "07-12-2025",
     "desc": "IB:2ND PAYMENT DECEMBER",
@@ -18874,8 +19489,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1239",
-    "sl": 1239,
+    "id": "tx-1280",
+    "sl": 1280,
     "date": "03-12-2025 21:46:33",
     "valueDate": "03-12-2025",
     "desc": "SentIMPS533721319301durga vara/HDFCX3255/IB   SALA",
@@ -18890,8 +19505,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1240",
-    "sl": 1240,
+    "id": "tx-1281",
+    "sl": 1281,
     "date": "03-12-2025 19:07:10",
     "valueDate": "03-12-2025",
     "desc": "NEFT SBIN325337608990 VENKATESH  VENU SBIN0001003",
@@ -18906,8 +19521,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1241",
-    "sl": 1241,
+    "id": "tx-1282",
+    "sl": 1282,
     "date": "02-12-2025 19:36:33",
     "valueDate": "02-12-2025",
     "desc": "NEFT SBIN225336315887 UMMIDI  BODAKONDA SBIN00010",
@@ -18922,8 +19537,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1242",
-    "sl": 1242,
+    "id": "tx-1283",
+    "sl": 1283,
     "date": "02-12-2025 13:10:49",
     "valueDate": "02-12-2025",
     "desc": "SentIMPS533613441625Rama Krish/UTIBX2348/IB   STRU",
@@ -18938,8 +19553,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1243",
-    "sl": 1243,
+    "id": "tx-1284",
+    "sl": 1284,
     "date": "01-12-2025 12:01:46",
     "valueDate": "01-12-2025",
     "desc": "IB:NOVEMBER 1ST PAYMENT",
@@ -18954,8 +19569,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1244",
-    "sl": 1244,
+    "id": "tx-1285",
+    "sl": 1285,
     "date": "01-12-2025 12:00:05",
     "valueDate": "01-12-2025",
     "desc": "IB:STRUCUTE",
@@ -18969,8 +19584,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-1245",
-    "sl": 1245,
+    "id": "tx-1286",
+    "sl": 1286,
     "date": "01-12-2025 11:55:10",
     "valueDate": "01-12-2025",
     "desc": "IB:SALARY NOVEMBER",
@@ -18985,8 +19600,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Salary / Staff"
   },
   {
-    "id": "tx-1246",
-    "sl": 1246,
+    "id": "tx-1287",
+    "sl": 1287,
     "date": "29-11-2025 21:30:35",
     "valueDate": "29-11-2025",
     "desc": "IB:5KW 3 PHASE",
@@ -19001,8 +19616,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1247",
-    "sl": 1247,
+    "id": "tx-1288",
+    "sl": 1288,
     "date": "29-11-2025 17:17:45",
     "valueDate": "29-11-2025",
     "desc": "RTGS UBINR22025112901987423 INWARD RTGS UBIN080",
@@ -19017,8 +19632,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1248",
-    "sl": 1248,
+    "id": "tx-1289",
+    "sl": 1289,
     "date": "28-11-2025 16:35:55",
     "valueDate": "28-11-2025",
     "desc": "NEFT SBIN125332911405 MERUGU  PREMANANADAM SBIN00",
@@ -19033,8 +19648,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1249",
-    "sl": 1249,
+    "id": "tx-1290",
+    "sl": 1290,
     "date": "27-11-2025 16:07:49",
     "valueDate": "27-11-2025",
     "desc": "SentIMPS533116125063ECO FLASH/SBINX9989/IB   FOR",
@@ -19049,8 +19664,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1250",
-    "sl": 1250,
+    "id": "tx-1291",
+    "sl": 1291,
     "date": "26-11-2025 21:26:30",
     "valueDate": "26-11-2025",
     "desc": "IB:4TH",
@@ -19065,8 +19680,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1251",
-    "sl": 1251,
+    "id": "tx-1292",
+    "sl": 1292,
     "date": "25-11-2025 12:47:42",
     "valueDate": "25-11-2025",
     "desc": "RTGS CNRBR52025112570885898 GUNDRA VENI CNRB000",
@@ -19081,8 +19696,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1252",
-    "sl": 1252,
+    "id": "tx-1293",
+    "sl": 1293,
     "date": "24-11-2025 11:03:21",
     "valueDate": "24-11-2025",
     "desc": "IB:8x6 structure and cables",
@@ -19097,8 +19712,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1253",
-    "sl": 1253,
+    "id": "tx-1294",
+    "sl": 1294,
     "date": "24-11-2025 11:01:26",
     "valueDate": "24-11-2025",
     "desc": "IB:Sathish Garu 3kw",
@@ -19113,8 +19728,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1254",
-    "sl": 1254,
+    "id": "tx-1295",
+    "sl": 1295,
     "date": "22-11-2025 18:17:58",
     "valueDate": "22-11-2025",
     "desc": "IB:MOULI GARU 4 TH PAYMENT",
@@ -19129,8 +19744,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1255",
-    "sl": 1255,
+    "id": "tx-1296",
+    "sl": 1296,
     "date": "22-11-2025 14:12:35",
     "valueDate": "22-11-2025",
     "desc": "RTGS SBINR12025112206749150 ECOFLASH SBIN001437",
@@ -19145,8 +19760,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Refund / Adjustment"
   },
   {
-    "id": "tx-1256",
-    "sl": 1256,
+    "id": "tx-1297",
+    "sl": 1297,
     "date": "21-11-2025 20:17:50",
     "valueDate": "21-11-2025",
     "desc": "IB:3RD PAYMENT ADVANCE",
@@ -19161,8 +19776,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1257",
-    "sl": 1257,
+    "id": "tx-1298",
+    "sl": 1298,
     "date": "21-11-2025 18:10:13",
     "valueDate": "21-11-2025",
     "desc": "IB:MOULI GARU 3RD PAYMENT",
@@ -19177,8 +19792,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1258",
-    "sl": 1258,
+    "id": "tx-1299",
+    "sl": 1299,
     "date": "21-11-2025 17:09:46",
     "valueDate": "21-11-2025",
     "desc": "NEFT 1121I29614335541 SRI IBKL0NEFT01",
@@ -19193,8 +19808,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-1259",
-    "sl": 1259,
+    "id": "tx-1300",
+    "sl": 1300,
     "date": "20-11-2025 22:05:00",
     "valueDate": "20-11-2025",
     "desc": "NEFT SBIN525324129489 KALI  CHANDRAKALA SBIN00010",
@@ -19209,8 +19824,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1260",
-    "sl": 1260,
+    "id": "tx-1301",
+    "sl": 1301,
     "date": "20-11-2025 22:04:33",
     "valueDate": "20-11-2025",
     "desc": "NEFT SBIN525324129035 LOVA RAJU  BOJJA SBIN000100",
@@ -19225,8 +19840,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1261",
-    "sl": 1261,
+    "id": "tx-1302",
+    "sl": 1302,
     "date": "20-11-2025 20:15:18",
     "valueDate": "20-11-2025",
     "desc": "IB:MOULI GARU 2ND PAYMENT",
@@ -19241,8 +19856,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1262",
-    "sl": 1262,
+    "id": "tx-1303",
+    "sl": 1303,
     "date": "20-11-2025 18:15:28",
     "valueDate": "20-11-2025",
     "desc": "IB:9K EXTRA TRIPURARI",
@@ -19257,8 +19872,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1263",
-    "sl": 1263,
+    "id": "tx-1304",
+    "sl": 1304,
     "date": "20-11-2025 17:06:11",
     "valueDate": "20-11-2025",
     "desc": "NEFT SBIN425324735494 DULAPALLI NAGA NAVEEN SBIN0",
@@ -19273,8 +19888,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1264",
-    "sl": 1264,
+    "id": "tx-1305",
+    "sl": 1305,
     "date": "20-11-2025 16:05:51",
     "valueDate": "20-11-2025",
     "desc": "NEFT 1120I29612441201 SRI IBKL0NEFT01",
@@ -19288,8 +19903,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-1265",
-    "sl": 1265,
+    "id": "tx-1306",
+    "sl": 1306,
     "date": "20-11-2025 08:46:31",
     "valueDate": "20-11-2025",
     "desc": "SentIMPS532408355016durga vara/ICICX3304/IB   STRU",
@@ -19304,8 +19919,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1266",
-    "sl": 1266,
+    "id": "tx-1307",
+    "sl": 1307,
     "date": "19-11-2025 21:04:12",
     "valueDate": "19-11-2025",
     "desc": "NEFT SBIN425323094455 TRIPURARI  VISWESWARA DATTU",
@@ -19320,8 +19935,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1267",
-    "sl": 1267,
+    "id": "tx-1308",
+    "sl": 1308,
     "date": "19-11-2025 19:00:49",
     "valueDate": "19-11-2025",
     "desc": "SentIMPS532319213219Solaark Re/ICICX4317/IB   MOUL",
@@ -19336,8 +19951,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1268",
-    "sl": 1268,
+    "id": "tx-1309",
+    "sl": 1309,
     "date": "18-11-2025 12:50:26",
     "valueDate": "18-11-2025",
     "desc": "Chrg: IMPS Transaction Dated On 30-Oct-2025",
@@ -19351,8 +19966,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1269",
-    "sl": 1269,
+    "id": "tx-1310",
+    "sl": 1310,
     "date": "18-11-2025 12:47:30",
     "valueDate": "18-11-2025",
     "desc": "Chrg: IMPS Transaction Dated On 29-Oct-2025",
@@ -19366,8 +19981,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1270",
-    "sl": 1270,
+    "id": "tx-1311",
+    "sl": 1311,
     "date": "17-11-2025 18:07:54",
     "valueDate": "17-11-2025",
     "desc": "RTGS UBINR22025111701012781 INWARD RTGS UBIN080",
@@ -19382,8 +19997,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1271",
-    "sl": 1271,
+    "id": "tx-1312",
+    "sl": 1312,
     "date": "17-11-2025 17:22:24",
     "valueDate": "17-11-2025",
     "desc": "IB:WAAREE VISVESWARA DATTU",
@@ -19398,8 +20013,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1272",
-    "sl": 1272,
+    "id": "tx-1313",
+    "sl": 1313,
     "date": "15-11-2025 11:03:50",
     "valueDate": "15-11-2025",
     "desc": "NEFT SBIN425319759190 SIDDAIAH  MALLELA SBIN00158",
@@ -19414,8 +20029,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1273",
-    "sl": 1273,
+    "id": "tx-1314",
+    "sl": 1314,
     "date": "14-11-2025 12:54:37",
     "valueDate": "14-11-2025",
     "desc": "SentIMPS531812738017MahaHarshi/BARBX7218/IB   CABL",
@@ -19430,8 +20045,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1274",
-    "sl": 1274,
+    "id": "tx-1315",
+    "sl": 1315,
     "date": "12-11-2025 21:28:11",
     "valueDate": "12-11-2025",
     "desc": "SentIMPS531621005427Hasini Sol/HDFCX4039/IB   ADAN",
@@ -19446,8 +20061,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1275",
-    "sl": 1275,
+    "id": "tx-1316",
+    "sl": 1316,
     "date": "12-11-2025 21:20:27",
     "valueDate": "12-11-2025",
     "desc": "SentIMPS531621002689Pepakayala/SBINX3912/IB   2ND",
@@ -19462,8 +20077,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1276",
-    "sl": 1276,
+    "id": "tx-1317",
+    "sl": 1317,
     "date": "11-11-2025 20:35:41",
     "valueDate": "11-11-2025",
     "desc": "NEFT BARBS25315463154 GANGIREDLA VARAPRASAD BARB0",
@@ -19478,8 +20093,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1277",
-    "sl": 1277,
+    "id": "tx-1318",
+    "sl": 1318,
     "date": "10-11-2025 19:59:39",
     "valueDate": "10-11-2025",
     "desc": "SentIMPS531419858749urdwa sola/BARBX1641/IB   WARE",
@@ -19494,8 +20109,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1278",
-    "sl": 1278,
+    "id": "tx-1319",
+    "sl": 1319,
     "date": "08-11-2025 08:59:58",
     "valueDate": "08-11-2025",
     "desc": "SentIMPS531208587190Jyothsna/HDFCX6212/IB   ADAN",
@@ -19510,8 +20125,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Owner Drawing"
   },
   {
-    "id": "tx-1279",
-    "sl": 1279,
+    "id": "tx-1320",
+    "sl": 1320,
     "date": "07-11-2025 19:38:21",
     "valueDate": "07-11-2025",
     "desc": "NEFT BKIDP25311113013 BANK OF INDIA BKID0008652",
@@ -19526,8 +20141,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1280",
-    "sl": 1280,
+    "id": "tx-1321",
+    "sl": 1321,
     "date": "07-11-2025 16:42:38",
     "valueDate": "07-11-2025",
     "desc": "IB:AADANI KIT",
@@ -19542,8 +20157,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1281",
-    "sl": 1281,
+    "id": "tx-1322",
+    "sl": 1322,
     "date": "07-11-2025 11:29:58",
     "valueDate": "07-11-2025",
     "desc": "SentIMPS531111069543durga vara/ICICX3304/IB   IB",
@@ -19558,8 +20173,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Owner Drawing"
   },
   {
-    "id": "tx-1282",
-    "sl": 1282,
+    "id": "tx-1323",
+    "sl": 1323,
     "date": "07-11-2025 08:28:28",
     "valueDate": "07-11-2025",
     "desc": "IB:GABU DURGARAO COMM",
@@ -19574,8 +20189,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1283",
-    "sl": 1283,
+    "id": "tx-1324",
+    "sl": 1324,
     "date": "06-11-2025 14:05:24",
     "valueDate": "06-11-2025",
     "desc": "NEFT CNRBH00087069013 SL OL RTGS NEFT PMT ENS 0 C",
@@ -19590,8 +20205,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1284",
-    "sl": 1284,
+    "id": "tx-1325",
+    "sl": 1325,
     "date": "05-11-2025 21:36:45",
     "valueDate": "05-11-2025",
     "desc": "IB:VANAMAHOTSAVAM",
@@ -19606,8 +20221,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Donation"
   },
   {
-    "id": "tx-1285",
-    "sl": 1285,
+    "id": "tx-1326",
+    "sl": 1326,
     "date": "04-11-2025 09:24:06",
     "valueDate": "04-11-2025",
     "desc": "IB:SECOND PAYMENT",
@@ -19622,8 +20237,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1286",
-    "sl": 1286,
+    "id": "tx-1327",
+    "sl": 1327,
     "date": "02-11-2025 17:09:53",
     "valueDate": "02-11-2025",
     "desc": "SentIMPS530617493423Ganga rao /IDIBX7025/IB   FOR",
@@ -19638,8 +20253,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1287",
-    "sl": 1287,
+    "id": "tx-1328",
+    "sl": 1328,
     "date": "01-11-2025 14:35:02",
     "valueDate": "01-11-2025",
     "desc": "NEFT SBIN425305739811 MERUGU  PREMANANADAM SBIN00",
@@ -19654,8 +20269,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1288",
-    "sl": 1288,
+    "id": "tx-1329",
+    "sl": 1329,
     "date": "01-11-2025 13:32:05",
     "valueDate": "01-11-2025",
     "desc": "IB:TATA 15KW PENDING",
@@ -19670,8 +20285,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1289",
-    "sl": 1289,
+    "id": "tx-1330",
+    "sl": 1330,
     "date": "01-11-2025 12:57:54",
     "valueDate": "01-11-2025",
     "desc": "Recd:IMPS/530512189668/POWER HOUS/KKBK/X4379/IMPS",
@@ -19686,8 +20301,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-1290",
-    "sl": 1290,
+    "id": "tx-1331",
+    "sl": 1331,
     "date": "01-11-2025 11:26:57",
     "valueDate": "01-11-2025",
     "desc": "SentIMPS530511802693Pepakayala/SBINX3912/IB   COMM",
@@ -19702,8 +20317,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Commission / Agent Advance"
   },
   {
-    "id": "tx-1291",
-    "sl": 1291,
+    "id": "tx-1332",
+    "sl": 1332,
     "date": "01-11-2025 11:25:08",
     "valueDate": "01-11-2025",
     "desc": "SentIMPS530511801210Jyothsna/HDFCX6212/IB   FIRS",
@@ -19718,8 +20333,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Owner Drawing"
   },
   {
-    "id": "tx-1292",
-    "sl": 1292,
+    "id": "tx-1333",
+    "sl": 1333,
     "date": "31-10-2025 15:10:21",
     "valueDate": "31-10-2025",
     "desc": "Chrg: IMPS Transaction Dated On 25-Oct-2025",
@@ -19733,8 +20348,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1293",
-    "sl": 1293,
+    "id": "tx-1334",
+    "sl": 1334,
     "date": "31-10-2025 15:07:08",
     "valueDate": "31-10-2025",
     "desc": "Chrg: IMPS Transaction Dated On 22-Oct-2025",
@@ -19748,8 +20363,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1294",
-    "sl": 1294,
+    "id": "tx-1335",
+    "sl": 1335,
     "date": "31-10-2025 14:36:36",
     "valueDate": "31-10-2025",
     "desc": "NEFT SBIN325304099193 VENKATESWARARAO  DEVARAKOND",
@@ -19764,8 +20379,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1295",
-    "sl": 1295,
+    "id": "tx-1336",
+    "sl": 1336,
     "date": "30-10-2025 17:56:50",
     "valueDate": "30-10-2025",
     "desc": "SentIMPS530317927146ECO FLASH/SBINX9989/IB   IB",
@@ -19780,8 +20395,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1296",
-    "sl": 1296,
+    "id": "tx-1337",
+    "sl": 1337,
     "date": "30-10-2025 12:47:01",
     "valueDate": "30-10-2025",
     "desc": "Recd:IMPS/530312626955/POWER HOUS/KKBK/X4379/IMPS",
@@ -19796,8 +20411,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-1297",
-    "sl": 1297,
+    "id": "tx-1338",
+    "sl": 1338,
     "date": "30-10-2025 10:02:37",
     "valueDate": "30-10-2025",
     "desc": "Recd:IMPS/530310577438/POWER HOUS/KKBK/X4379/IMPS",
@@ -19812,8 +20427,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-1298",
-    "sl": 1298,
+    "id": "tx-1339",
+    "sl": 1339,
     "date": "29-10-2025 12:30:00",
     "valueDate": "29-10-2025",
     "desc": "SentIMPS530212163051durga vara/ICICX3304/IB   SALA",
@@ -19828,8 +20443,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Self Deposit"
   },
   {
-    "id": "tx-1299",
-    "sl": 1299,
+    "id": "tx-1340",
+    "sl": 1340,
     "date": "29-10-2025 12:25:36",
     "valueDate": "29-10-2025",
     "desc": "SentIMPS530212160125durga vara/HDFCX3255/IB   TEST",
@@ -19843,8 +20458,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": false
   },
   {
-    "id": "tx-1300",
-    "sl": 1300,
+    "id": "tx-1341",
+    "sl": 1341,
     "date": "27-10-2025 15:59:10",
     "valueDate": "27-10-2025",
     "desc": "RTGS CNRBR52025102768657264 DEVAKI RAVI JAGANMO",
@@ -19859,8 +20474,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Loan Tranche"
   },
   {
-    "id": "tx-1301",
-    "sl": 1301,
+    "id": "tx-1342",
+    "sl": 1342,
     "date": "26-10-2025 00:35:13",
     "valueDate": "26-10-2025",
     "desc": "Recd:IMPS/529900649812/POWER HOUS/KKBK/X4379/IMPS",
@@ -19875,8 +20490,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-1302",
-    "sl": 1302,
+    "id": "tx-1343",
+    "sl": 1343,
     "date": "25-10-2025 21:21:03",
     "valueDate": "25-10-2025",
     "desc": "SentIMPS529821719307Lakshmi Gr/SBINX0105/IB   PANE",
@@ -19891,8 +20506,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1303",
-    "sl": 1303,
+    "id": "tx-1344",
+    "sl": 1344,
     "date": "22-10-2025 21:45:21",
     "valueDate": "22-10-2025",
     "desc": "SentIMPS529521491325Lakshmi Gr/SBINX0105/IB   SOLA",
@@ -19907,8 +20522,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1304",
-    "sl": 1304,
+    "id": "tx-1345",
+    "sl": 1345,
     "date": "22-10-2025 19:21:09",
     "valueDate": "22-10-2025",
     "desc": "Recd:IMPS/529519221293/VYVASENTER/KKBK/X0352/IMPS",
@@ -19923,8 +20538,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-1305",
-    "sl": 1305,
+    "id": "tx-1346",
+    "sl": 1346,
     "date": "22-10-2025 18:07:37",
     "valueDate": "22-10-2025",
     "desc": "SentIMPS529518420105Lakshmi Gr/SBINX0105/IB   SOLA",
@@ -19939,8 +20554,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1306",
-    "sl": 1306,
+    "id": "tx-1347",
+    "sl": 1347,
     "date": "22-10-2025 17:48:50",
     "valueDate": "22-10-2025",
     "desc": "Recd:IMPS/529517206792/VYVASENTER/KKBK/X0352/IMPS",
@@ -19955,8 +20570,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Customer Advance"
   },
   {
-    "id": "tx-1307",
-    "sl": 1307,
+    "id": "tx-1348",
+    "sl": 1348,
     "date": "16-10-2025 18:33:18",
     "valueDate": "16-10-2025",
     "desc": "IB:TEST",
@@ -19970,8 +20585,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-1308",
-    "sl": 1308,
+    "id": "tx-1349",
+    "sl": 1349,
     "date": "16-10-2025 18:32:09",
     "valueDate": "16-10-2025",
     "desc": "IB:TEST",
@@ -19985,8 +20600,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "isProminent": true
   },
   {
-    "id": "tx-1309",
-    "sl": 1309,
+    "id": "tx-1350",
+    "sl": 1350,
     "date": "23-09-2025 21:03:43",
     "valueDate": "23-09-2025",
     "desc": "7456IGP251107031 MCH001 GUARANTEE ADVISING CHRGS",
@@ -20001,8 +20616,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Bank / BG Charges"
   },
   {
-    "id": "tx-1310",
-    "sl": 1310,
+    "id": "tx-1351",
+    "sl": 1351,
     "date": "23-09-2025 21:03:43",
     "valueDate": "23-09-2025",
     "desc": "7456IGP251107031 MCH001 GOODS AND SERVICES TAX",
@@ -20017,8 +20632,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Bank / BG Charges"
   },
   {
-    "id": "tx-1311",
-    "sl": 1311,
+    "id": "tx-1352",
+    "sl": 1352,
     "date": "21-08-2025 14:23:58",
     "valueDate": "21-08-2025",
     "desc": "BY CLG INST 169621/19-08-25/SBI/HYDERABAD",
@@ -20033,8 +20648,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Self Deposit"
   },
   {
-    "id": "tx-1312",
-    "sl": 1312,
+    "id": "tx-1353",
+    "sl": 1353,
     "date": "13-08-2025 17:59:44",
     "valueDate": "13-08-2025",
     "desc": "7456IGP251107031 ISS001 GOODS AND SERVICES TAX",
@@ -20049,8 +20664,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Bank / BG Charges"
   },
   {
-    "id": "tx-1313",
-    "sl": 1313,
+    "id": "tx-1354",
+    "sl": 1354,
     "date": "13-08-2025 17:59:44",
     "valueDate": "13-08-2025",
     "desc": "7456IGP251107031 ISS001 GUARANTEE ISSUE SFMS CHRG",
@@ -20065,8 +20680,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Bank / BG Charges"
   },
   {
-    "id": "tx-1314",
-    "sl": 1314,
+    "id": "tx-1355",
+    "sl": 1355,
     "date": "13-08-2025 17:59:44",
     "valueDate": "13-08-2025",
     "desc": "7456IGP251107031 ISS001 GOODS AND SERVICES TAX",
@@ -20081,8 +20696,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Bank / BG Charges"
   },
   {
-    "id": "tx-1315",
-    "sl": 1315,
+    "id": "tx-1356",
+    "sl": 1356,
     "date": "13-08-2025 17:59:44",
     "valueDate": "13-08-2025",
     "desc": "7456IGP251107031 ISS001 OPEN ENDED GUARANTEE COMM",
@@ -20097,8 +20712,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Bank / BG Charges"
   },
   {
-    "id": "tx-1316",
-    "sl": 1316,
+    "id": "tx-1357",
+    "sl": 1357,
     "date": "13-08-2025 17:51:35",
     "valueDate": "13-08-2025",
     "desc": "O/W RTN:169619:FUNDS INSUFFICIENT",
@@ -20113,8 +20728,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Bank / BG Charges"
   },
   {
-    "id": "tx-1317",
-    "sl": 1317,
+    "id": "tx-1358",
+    "sl": 1358,
     "date": "13-08-2025 17:33:59",
     "valueDate": "13-08-2025",
     "desc": "Recd:IMPS/522517502163/DURGA VARA/KKBK/X3304/IMPS",
@@ -20129,8 +20744,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Self Deposit"
   },
   {
-    "id": "tx-1318",
-    "sl": 1318,
+    "id": "tx-1359",
+    "sl": 1359,
     "date": "13-08-2025 14:03:31",
     "valueDate": "13-08-2025",
     "desc": "BY CLG INST 169619/05-08-25/SBI/HYDERABAD",
@@ -20145,8 +20760,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Self Deposit"
   },
   {
-    "id": "tx-1319",
-    "sl": 1319,
+    "id": "tx-1360",
+    "sl": 1360,
     "date": "12-08-2025 10:18:40",
     "valueDate": "12-08-2025",
     "desc": "FD BOOKED/9451200991/TEJO BHARAT GLOBAL ENERGY LLP",
@@ -20161,8 +20776,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Material Purchase"
   },
   {
-    "id": "tx-1320",
-    "sl": 1320,
+    "id": "tx-1361",
+    "sl": 1361,
     "date": "12-08-2025 09:53:03",
     "valueDate": "12-08-2025",
     "desc": "Recd:IMPS/522409747985/DURGA VARA/KKBK/X3304/IMPS",
@@ -20177,8 +20792,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Self Deposit"
   },
   {
-    "id": "tx-1321",
-    "sl": 1321,
+    "id": "tx-1362",
+    "sl": 1362,
     "date": "12-08-2025 09:46:58",
     "valueDate": "12-08-2025",
     "desc": "Recd:IMPS/522409738612/DURGA VARA/KKBK/X3304/IMPS",
@@ -20193,8 +20808,8 @@ export const BANK_STATEMENT_TRANSACTIONS: BankStatementTransaction[] = [
     "occasion": "Self Deposit"
   },
   {
-    "id": "tx-1322",
-    "sl": 1322,
+    "id": "tx-1363",
+    "sl": 1363,
     "date": "11-08-2025 23:30:21",
     "valueDate": "11-08-2025",
     "desc": "RTGS ICICR12025081105984916 DURGA VARA PRASAD I",

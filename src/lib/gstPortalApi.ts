@@ -52,6 +52,42 @@ export interface ParsedGSTInvoice {
 
 export const GST_ITC_STORAGE_KEY = 'tb_gst_itc_credits_v1';
 
+// Known vendor names mapped to GSTIN for clear display in portal
+export const KNOWN_GST_SUPPLIERS: Record<string, string> = {
+  '24AAACA4043J2Z1': 'MUNDRA SOLAR PV LIMITED (ADANI SOLAR)',
+  '36AAXCS4996H1ZB': 'SMART TECH ENERGY / SOLAR SUPPLIER',
+  '36AAKCV0647B1ZH': 'V-GUARD INDUSTRIES LTD',
+  '37AAIFU8377N1Z4': 'UNIVERSAL SOLAR SYSTEMS (USS)',
+  '37OISPS5481K1ZV': 'SRI PAVAN SOLAR SYSTEMS',
+  '37ACTPC8360Q1ZP': 'CHINMAYEE POWER CONTROLS',
+  '37BBEPR0086F1ZM': 'RAMA KRISHNA SOLAR SUPPLIERS',
+  '37AANCC2795G1Z8': 'CHIRANJEEVI CABLES & WIRES',
+  '37AATPN3708K1Z4': 'SRI RAMA KRISHNA INDUSTRIAL STORES',
+  '36AAICP1675P2ZP': 'POLYCAB INDIA LIMITED',
+  '37AAICP1675P1ZO': 'POLYCAB INDIA LIMITED',
+  '37AABCR1718E1ZO': 'RR KABEL LIMITED',
+  '37ABCFR3188H1ZX': 'RAY SOLAR POWER',
+  '36AAECT5886E1Z0': 'TATA POWER SOLAR SYSTEMS LTD',
+  '37AAZFV7906P1ZT': 'V-SOLAR SOLUTIONS',
+  '37ABLCS0876P1ZF': 'SCHNEIDER ELECTRIC INDIA PVT LTD',
+  '24AFQFS4448P1Z3': 'SOLAR TECH SYSTEMS',
+  '33ABOCS1432L1Z6': 'CONCORD ELECTRICALS',
+  '09AAMFB3669C1ZC': 'FASTENERS & FABRICATORS',
+  '37AFKPB3120P1ZF': 'BALAJI ELECTRICALS',
+  '36ABDFB1192N1Z9': 'BHARAT ENERGY SYSTEMS',
+  '37ERVPM0116H1ZJ': 'MANIKANTA POWER',
+  '36BNNPS2914Q1Z5': 'POWER SOURCE',
+  '27AALCR3173P1ZN': 'RELIANCE RETAIL LIMITED',
+  '36AALCR3173P1ZO': 'RELIANCE RETAIL LIMITED',
+  '37AALCR3173P1ZM': 'RELIANCE RETAIL LIMITED',
+  '07AABCI2726B1Z4': 'INDIAMART INTERMESH LIMITED',
+  '37AABCI2726B1Z1': 'INDIAMART INTERMESH LIMITED',
+  '08AACCV7324B1ZK': 'V-CON SYSTEM',
+  '09AABCV3609C1ZL': 'V-GUARD INDUSTRIES LTD',
+  '24AABCV3609C1ZT': 'V-GUARD INDUSTRIES LTD',
+  '27AAACL0149G1ZN': 'LARSEN & TOUBRO LIMITED (L&T SUFIN)',
+};
+
 // Initial verified GSTR-2B B2B invoices matching Tejo Bharat bank statement vendor procurement
 export const INITIAL_GST_ITC_CREDITS: GSTInputCredit[] = [
   {
@@ -561,34 +597,40 @@ export async function saveGSTInputCredits(
   // Guaranteed local persistence
   saveLocalGSTCredits(localCredits);
 
-  // Background sync to Supabase (best-effort)
-  Promise.all(
-    newCreditObjects.map(inv =>
-      supabase.from('gst_input_credits').upsert({
-        tenant_id: inv.tenant_id,
-        return_period: inv.return_period,
-        source_type: 'gstr2b',
-        supplier_gstin: inv.supplier_gstin,
-        supplier_name: inv.supplier_name,
-        invoice_number: inv.invoice_number,
-        invoice_type: inv.invoice_type,
-        invoice_date: inv.invoice_date,
-        invoice_value: inv.invoice_value,
-        taxable_value: inv.taxable_value,
-        igst_amount: inv.igst_amount,
-        cgst_amount: inv.cgst_amount,
-        sgst_amount: inv.sgst_amount,
-        cess_amount: inv.cess_amount,
-        total_tax: inv.total_tax,
-        itc_availability: inv.itc_availability,
-        updated_at: new Date().toISOString(),
-      }, {
-        onConflict: 'tenant_id, supplier_gstin, invoice_number, return_period',
-      }).catch(err => {
-        console.warn('Supabase upsert warning for invoice:', inv.invoice_number, err);
+  // Background sync to Supabase (best-effort, non-blocking)
+  try {
+    Promise.all(
+      newCreditObjects.map(async inv => {
+        try {
+          await supabase.from('gst_input_credits').upsert({
+            tenant_id: inv.tenant_id,
+            return_period: inv.return_period,
+            source_type: 'gstr2b',
+            supplier_gstin: inv.supplier_gstin,
+            supplier_name: inv.supplier_name,
+            invoice_number: inv.invoice_number,
+            invoice_type: inv.invoice_type,
+            invoice_date: inv.invoice_date,
+            invoice_value: inv.invoice_value,
+            taxable_value: inv.taxable_value,
+            igst_amount: inv.igst_amount,
+            cgst_amount: inv.cgst_amount,
+            sgst_amount: inv.sgst_amount,
+            cess_amount: inv.cess_amount,
+            total_tax: inv.total_tax,
+            itc_availability: inv.itc_availability,
+            updated_at: new Date().toISOString(),
+          }, {
+            onConflict: 'tenant_id, supplier_gstin, invoice_number, return_period',
+          });
+        } catch (err) {
+          console.warn('Supabase upsert warning for invoice:', inv.invoice_number, err);
+        }
       })
-    )
-  ).catch(e => console.warn('Background sync error:', e));
+    ).catch(e => console.warn('Background sync error:', e));
+  } catch (err) {
+    console.warn('Sync trigger error:', err);
+  }
 
   return { inserted: insertedCount > 0 ? insertedCount : invoices.length, errors: 0 };
 }
@@ -735,26 +777,32 @@ export function addManualGSTCredit(credit: Omit<GSTInputCredit, 'id' | 'created_
   saveLocalGSTCredits(credits);
 
   // Best effort sync
-  supabase.from('gst_input_credits').insert({
-    tenant_id: newCredit.tenant_id,
-    return_period: newCredit.return_period,
-    source_type: 'manual',
-    supplier_gstin: newCredit.supplier_gstin,
-    supplier_name: newCredit.supplier_name,
-    invoice_number: newCredit.invoice_number,
-    invoice_type: newCredit.invoice_type,
-    invoice_date: newCredit.invoice_date,
-    invoice_value: newCredit.invoice_value,
-    taxable_value: newCredit.taxable_value,
-    igst_amount: newCredit.igst_amount,
-    cgst_amount: newCredit.cgst_amount,
-    sgst_amount: newCredit.sgst_amount,
-    cess_amount: newCredit.cess_amount,
-    total_tax: newCredit.total_tax,
-    itc_availability: newCredit.itc_availability,
-    notes: newCredit.notes,
-    reconciliation_status: newCredit.reconciliation_status
-  }).then(() => {}).catch(() => {});
+  (async () => {
+    try {
+      await supabase.from('gst_input_credits').insert({
+        tenant_id: newCredit.tenant_id,
+        return_period: newCredit.return_period,
+        source_type: 'manual',
+        supplier_gstin: newCredit.supplier_gstin,
+        supplier_name: newCredit.supplier_name,
+        invoice_number: newCredit.invoice_number,
+        invoice_type: newCredit.invoice_type,
+        invoice_date: newCredit.invoice_date,
+        invoice_value: newCredit.invoice_value,
+        taxable_value: newCredit.taxable_value,
+        igst_amount: newCredit.igst_amount,
+        cgst_amount: newCredit.cgst_amount,
+        sgst_amount: newCredit.sgst_amount,
+        cess_amount: newCredit.cess_amount,
+        total_tax: newCredit.total_tax,
+        itc_availability: newCredit.itc_availability,
+        notes: newCredit.notes,
+        reconciliation_status: newCredit.reconciliation_status
+      });
+    } catch (err) {
+      console.warn('Manual credit sync warning:', err);
+    }
+  })();
 
   return newCredit;
 }
@@ -822,15 +870,16 @@ export function parseGSTR2BJSON(jsonContent: string | object, defaultPeriod?: st
   // Parse B2B Section
   const b2bList = data.data?.docdata?.b2b || data.b2b || [];
   for (const supplier of b2bList) {
-    const supplierGstin = supplier.ctin || supplier.gstin || 'UNKNOWN';
-    const supplierName = supplier.trdnm || supplier.legal_name || supplier.cname || supplierGstin;
+    const supplierGstin = String(supplier.ctin || supplier.gstin || 'UNKNOWN').trim().toUpperCase();
+    const rawName = supplier.trdnm || supplier.legal_name || supplier.cname || '';
+    const supplierName = rawName || KNOWN_GST_SUPPLIERS[supplierGstin] || supplierGstin;
 
     const invList = supplier.inv || [];
     for (const inv of invList) {
       const invNo = inv.inum || inv.doc_num || 'N/A';
       const invDate = formatDate(inv.dt || inv.idt || inv.doc_dt);
       const invVal = Number(inv.val || inv.tot_val || 0);
-      const invType = inv.typ || 'R';
+      const invType = inv.typ || inv.inv_typ || 'R';
       const itcAvail = inv.itc_avl || inv.itcavl || 'Y';
 
       let taxable = 0;
@@ -839,6 +888,7 @@ export function parseGSTR2BJSON(jsonContent: string | object, defaultPeriod?: st
       let sgst = 0;
       let cess = 0;
 
+      // Handle GSTR-2B items array
       const items = inv.items || [];
       for (const item of items) {
         taxable += Number(item.txval || 0);
@@ -848,8 +898,19 @@ export function parseGSTR2BJSON(jsonContent: string | object, defaultPeriod?: st
         cess += Number(item.csamt || item.cess || 0);
       }
 
-      // If items were flat on invoice level (standard in official GSTR-2B JSON)
-      if (items.length === 0) {
+      // Handle GSTR-2A itms array (with nested itm_det)
+      const itms = inv.itms || [];
+      for (const item of itms) {
+        const d = item.itm_det || item;
+        taxable += Number(d.txval || 0);
+        igst += Number(d.iamt || d.igst || 0);
+        cgst += Number(d.camt || d.cgst || 0);
+        sgst += Number(d.samt || d.sgst || 0);
+        cess += Number(d.csamt || d.cess || 0);
+      }
+
+      // If items were flat on invoice level (standard in some official GSTR-2B JSON)
+      if (items.length === 0 && itms.length === 0) {
         taxable = Number(inv.txval || 0);
         igst = Number(inv.igst || inv.iamt || 0);
         cgst = Number(inv.cgst || inv.camt || 0);
@@ -882,8 +943,9 @@ export function parseGSTR2BJSON(jsonContent: string | object, defaultPeriod?: st
   // Parse CDNR (Credit/Debit Notes)
   const cdnrList = data.data?.docdata?.cdnr || data.cdnr || [];
   for (const supplier of cdnrList) {
-    const supplierGstin = supplier.ctin || supplier.gstin || 'UNKNOWN';
-    const supplierName = supplier.trdnm || supplier.legal_name || supplierGstin;
+    const supplierGstin = String(supplier.ctin || supplier.gstin || 'UNKNOWN').trim().toUpperCase();
+    const rawName = supplier.trdnm || supplier.legal_name || '';
+    const supplierName = rawName || KNOWN_GST_SUPPLIERS[supplierGstin] || supplierGstin;
 
     const notes = supplier.nt || [];
     for (const note of notes) {
@@ -908,7 +970,17 @@ export function parseGSTR2BJSON(jsonContent: string | object, defaultPeriod?: st
         cess += Number(item.csamt || item.cess || 0);
       }
 
-      if (items.length === 0) {
+      const itms = note.itms || [];
+      for (const item of itms) {
+        const d = item.itm_det || item;
+        taxable += Number(d.txval || 0);
+        igst += Number(d.iamt || d.igst || 0);
+        cgst += Number(d.camt || d.cgst || 0);
+        sgst += Number(d.samt || d.sgst || 0);
+        cess += Number(d.csamt || d.cess || 0);
+      }
+
+      if (items.length === 0 && itms.length === 0) {
         taxable = Number(note.txval || 0);
         igst = Number(note.igst || note.iamt || 0);
         cgst = Number(note.cgst || note.camt || 0);

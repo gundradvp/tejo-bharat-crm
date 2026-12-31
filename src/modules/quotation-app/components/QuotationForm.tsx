@@ -7,12 +7,14 @@ import {
   LineItem, 
   Item, 
   PANEL_BRANDS, 
+  PANEL_TECHNOLOGIES,
   INVERTER_BRANDS,
   INVERTER_PHASES,
   STRUCTURE_GRIDS,
   STRUCTURE_HEIGHTS,
   STRUCTURE_TYPES,
   CABLE_BRANDS,
+  WATER_CLEANING_OPTIONS,
   ScopeItem,
   DEFAULT_SCOPE_ITEMS,
   BomPreset,
@@ -284,6 +286,52 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
 
   const selectedBranch = branches.find((b) => b.id === selectedBranchId) || branches[0];
 
+  const getPanelWattage = (panelBrand?: string) => {
+    const m = (panelBrand || '').match(/(\d{3,4})\s*\+?\s*W/i);
+    return m ? m[1] : '500';
+  };
+
+  const getPanelTech = (tech?: string) => tech || 'Mono';
+
+  const syncLineItemPanelSpec = (items: LineItem[] | undefined, newWatt: string, newTech: string) =>
+    items?.map((item, idx) =>
+      idx === 0 && item.description
+        ? {
+            ...item,
+            description: item.description
+              .replace(/\b\d{3,4}\s*\+?\s*W(?=\s+(?:Bifacial\s+TOPCon|Mono\s+PERC|TOPCon|Mono|Non-DCR|Solar))/gi, `${newWatt}+ W`)
+              .replace(/\b(?:Bifacial\s+TOPCon|Mono\s+PERC|TOPCon|Mono)(?=\s+(?:DCR\s+)?Solar\s+Array)/gi, newTech),
+          }
+        : item
+    );
+
+  const handlePanelBrandChange = (newPanelBrand: string) => {
+    const newWatt = getPanelWattage(newPanelBrand);
+    const updatedItems = syncLineItemPanelSpec(
+      quotation.line_items,
+      newWatt,
+      getPanelTech(quotation.panel_technology)
+    );
+    onChangeQuotation({
+      ...quotation,
+      panel_brand: newPanelBrand,
+      ...(updatedItems ? { line_items: updatedItems } : {}),
+    });
+  };
+
+  const handlePanelTechChange = (newTech: string) => {
+    const updatedItems = syncLineItemPanelSpec(
+      quotation.line_items,
+      getPanelWattage(quotation.panel_brand),
+      newTech
+    );
+    onChangeQuotation({
+      ...quotation,
+      panel_technology: newTech,
+      ...(updatedItems ? { line_items: updatedItems } : {}),
+    });
+  };
+
   // Initialize line items if empty
   const lineItems: LineItem[] = (quotation.line_items && quotation.line_items.length > 0)
     ? quotation.line_items
@@ -291,7 +339,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
         {
           id: 'line-default-1',
           name: `${quotation.system_capacity_kw || 5} kWp On-Grid Solar PV Power System`,
-          description: `${quotation.system_capacity_kw || 5} kWp 500+ W Mono DCR Solar Array, ${quotation.system_capacity_kw || 5} kW On-Grid String Inverter, HDG Structure & BOS`,
+          description: `${quotation.system_capacity_kw || 5} kWp ${getPanelWattage(quotation.panel_brand)}+ W ${getPanelTech(quotation.panel_technology)} DCR Solar Array, ${quotation.system_capacity_kw || 5} kW On-Grid String Inverter, HDG Structure & BOS`,
           hsn_code: quotation.hsn_code || '85414011',
           qty: quotation.system_capacity_kw || 5,
           unit: 'kW',
@@ -459,7 +507,9 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
 
       const normCat = category.toLowerCase();
       const isCommercial = normCat.includes('commercial') || normCat.includes('industrial') || normCat.includes('institutional');
-      const defaultPanelShort = isCommercial ? 'Non-DCR (NDCR) 500+ W' : '500+ W Mono DCR';
+      const panelWatt = getPanelWattage(quotation.panel_brand);
+      const panelTech = getPanelTech(quotation.panel_technology);
+      const defaultPanelShort = isCommercial ? `Non-DCR (NDCR) ${panelWatt}+ W ${panelTech}` : `${panelWatt}+ W ${panelTech} DCR`;
 
       updatedLineItems = lineItems.map((item, idx) => {
         if (idx === 0) {
@@ -551,71 +601,71 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
   const grandTotal = quotation.auto_round_off !== false ? Math.round(grandTotalRaw) : grandTotalRaw;
 
   return (
-    <div className="space-y-4 font-sans text-slate-800 pb-12">
+    <div className="space-y-4 font-sans text-slate-800 pb-24 sm:pb-12">
       
-      {/* TOP NAVIGATION BAR (Matching MyBillBook Screenshot 1) */}
-      <div className="bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between no-print">
-        <div className="flex items-center gap-4">
+      {/* TOP NAVIGATION BAR (Responsive for Mobile & Desktop) */}
+      <div className="bg-white pl-14 pr-3 sm:px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
+        <div className="flex items-center gap-2 sm:gap-4">
           <button
             onClick={onExit}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all"
+            className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-all"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Exit</span>
           </button>
 
-          <h1 className="text-base font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate max-w-[150px] sm:max-w-none">
             {docTypeTitle}
           </h1>
         </div>
 
         {/* Center: Edit Mode / Preview Mode Switcher */}
-        <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
+        <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold order-3 sm:order-2 w-full sm:w-auto justify-center">
           <button
             onClick={() => setMode && setMode('edit')}
-            className={`px-4 py-1.5 rounded-lg flex items-center gap-1.5 transition-all ${
+            className={`flex-1 sm:flex-initial px-3 sm:px-4 py-1.5 rounded-lg flex items-center justify-center gap-1.5 transition-all ${
               mode === 'edit' 
                 ? 'bg-white text-indigo-700 shadow-sm' 
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
-            <span>Edit Mode</span>
+            <span>Edit</span>
           </button>
           <button
             onClick={() => setMode && setMode('preview')}
-            className={`px-4 py-1.5 rounded-lg flex items-center gap-1.5 transition-all ${
+            className={`flex-1 sm:flex-initial px-3 sm:px-4 py-1.5 rounded-lg flex items-center justify-center gap-1.5 transition-all ${
               mode === 'preview' 
                 ? 'bg-white text-indigo-700 shadow-sm' 
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Preview Mode</span>
+            <span>Preview</span>
           </button>
         </div>
 
         {/* Right: Settings, Save & New, Save */}
-        <div className="flex items-center gap-2">
-          <button className="p-2 text-slate-500 hover:bg-slate-100 rounded-lg">
+        <div className="flex items-center gap-2 order-2 sm:order-3">
+          <button className="hidden sm:inline-flex p-2 text-slate-500 hover:bg-slate-100 rounded-lg">
             <Settings className="w-4 h-4" />
           </button>
 
           <button
             onClick={onSave}
-            className="px-3.5 py-1.5 border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-lg transition-all"
+            className="hidden sm:inline-flex px-3.5 py-1.5 border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-lg transition-all"
           >
             Save & New
           </button>
 
           <button
             onClick={onSave}
-            className="px-5 py-1.5 bg-[#4f46e5] hover:bg-[#4338ca] text-white font-extrabold text-xs rounded-lg shadow-md transition-all"
+            className="px-3.5 sm:px-5 py-1.5 bg-[#4f46e5] hover:bg-[#4338ca] text-white font-extrabold text-xs rounded-lg shadow-md transition-all"
           >
             Save
           </button>
 
-          <button className="p-2 text-slate-500 hover:bg-slate-100 rounded-lg">
+          <button className="hidden sm:inline-flex p-2 text-slate-500 hover:bg-slate-100 rounded-lg">
             <Keyboard className="w-4 h-4" />
           </button>
         </div>
@@ -625,7 +675,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
       <div className="grid grid-cols-12 gap-4">
         
         {/* LEFT BOX: BILL TO (Cols 6) */}
-        <div className="col-span-6 bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        <div className="col-span-12 lg:col-span-6 bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
           <div className="flex items-center justify-between text-xs font-bold text-slate-500">
             <span>Bill To</span>
             <button className="p-1 hover:bg-slate-100 rounded">
@@ -677,7 +727,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
               </div>
 
               {/* Editable Customer GSTIN & PAN */}
-              <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200/60">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-slate-200/60">
                 <div>
                   <label className="text-[10px] font-bold text-slate-500 uppercase block mb-0.5">Party GSTIN</label>
                   <input
@@ -773,8 +823,8 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
           </div>
         </div>
 
-        {/* RIGHT BOX: INVOICE DETAILS (Cols 6) */}
-        <div className="col-span-6 bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+        {/* RIGHT BOX: INVOICE DETAILS */}
+        <div className="col-span-12 lg:col-span-6 bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
           
           <div className="flex items-center justify-between text-xs font-bold text-slate-500">
             <span>Invoice Details</span>
@@ -850,7 +900,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {/* Invoice Prefix */}
             <div>
               <label className="text-[11px] font-bold text-slate-500 block mb-1">
@@ -949,7 +999,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
           </div>
 
           {/* PO No. & E-Way Bill No. */}
-          <div className="grid grid-cols-2 gap-3 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div>
               <label className="text-[11px] font-bold text-slate-500 block mb-1">
                 PO No.
@@ -983,7 +1033,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
             <label className="text-[11px] font-bold text-slate-600 block mb-1">
               Quotation Print Format Length
             </label>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => onChangeQuotation({ ...quotation, quote_format: '2_page' })}
@@ -1042,7 +1092,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
 
         <div className="grid grid-cols-12 gap-3">
           {/* Consumer Category */}
-          <div className="col-span-3">
+          <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <label className="text-[11px] font-bold text-slate-300 block mb-1">
               Consumer Category
             </label>
@@ -1060,7 +1110,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
           </div>
 
           {/* Customer Site State / Solar Insolation Index */}
-          <div className="col-span-3">
+          <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <label className="text-[11px] font-bold text-teal-300 block mb-1">
               Installation State (Branch Region)
             </label>
@@ -1116,7 +1166,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
           </div>
 
           {/* System Capacity kW */}
-          <div className="col-span-2">
+          <div className="col-span-6 sm:col-span-4 lg:col-span-2">
             <label className="text-[11px] font-bold text-slate-300 block mb-1">
               System Capacity (kW)
             </label>
@@ -1132,7 +1182,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
           </div>
 
           {/* Rate per kW */}
-          <div className="col-span-2">
+          <div className="col-span-6 sm:col-span-4 lg:col-span-2">
             <label className="text-[11px] font-bold text-slate-300 block mb-1">
               Price / kW (₹/kW)
             </label>
@@ -1147,7 +1197,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
           </div>
 
           {/* Total Gross Cost */}
-          <div className="col-span-2">
+          <div className="col-span-6 sm:col-span-4 lg:col-span-2">
             <label className="text-[11px] font-bold text-amber-400 block mb-1">
               Gross Cost (₹)
             </label>
@@ -1279,7 +1329,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
         <div className="grid grid-cols-12 gap-3">
           
           {/* 1. Solar Inverter Brand */}
-          <div className="col-span-3">
+          <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <div className="flex items-center justify-between mb-1">
               <label className="text-[11px] font-bold text-slate-300">
                 Inverter Brand / Make
@@ -1342,7 +1392,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
           </div>
 
           {/* 2. Inverter Phase */}
-          <div className="col-span-3">
+          <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <div className="flex items-center justify-between mb-1">
               <label className="text-[11px] font-bold text-slate-300">
                 Inverter Phase
@@ -1405,7 +1455,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
           </div>
 
           {/* 3. Structure Table Grid */}
-          <div className="col-span-3">
+          <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <div className="flex items-center justify-between mb-1">
               <label className="text-[11px] font-bold text-slate-300">
                 Structure Layout Grid
@@ -1468,7 +1518,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
           </div>
 
           {/* 4. Structure Height */}
-          <div className="col-span-3">
+          <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <div className="flex items-center justify-between mb-1">
               <label className="text-[11px] font-bold text-slate-300">
                 Structure Height (ft)
@@ -1531,7 +1581,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
           </div>
 
           {/* 5. Mounting Structure Material */}
-          <div className="col-span-4">
+          <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <div className="flex items-center justify-between mb-1">
               <label className="text-[11px] font-bold text-slate-300">
                 Structure Material & Spec
@@ -1594,7 +1644,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
           </div>
 
           {/* 6. Solar Panel Brand */}
-          <div className="col-span-4">
+          <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <div className="flex items-center justify-between mb-1">
               <label className="text-[11px] font-bold text-slate-300">
                 Solar Modules / Panels Brand
@@ -1621,7 +1671,8 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
                     const custom = prompt('Enter new Solar Panel Brand / Spec to save (e.g. Waaree 600W TOPCon):');
                     if (custom && custom.trim()) {
                       handleAddCustomValueInline('panelBrands', custom);
-                      onChangeQuotation({ ...quotation, panel_brand: custom.trim() });
+                      handleAddCustomValueInline('panelBrands', custom);
+                      handlePanelBrandChange(custom.trim());
                     }
                   }}
                   className="text-[10px] text-amber-400 hover:text-amber-300 px-1 py-0.5 rounded hover:bg-amber-950/40 transition-all font-extrabold"
@@ -1638,10 +1689,10 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
                   const custom = prompt('Enter custom Solar Panel Brand / Spec (e.g. Waaree 600W TOPCon):');
                   if (custom && custom.trim()) {
                     handleAddCustomValueInline('panelBrands', custom);
-                    onChangeQuotation({ ...quotation, panel_brand: custom.trim() });
+                    handlePanelBrandChange(custom.trim());
                   }
                 } else {
-                  onChangeQuotation({ ...quotation, panel_brand: e.target.value });
+                  handlePanelBrandChange(e.target.value);
                 }
               }}
               className="w-full px-2.5 py-1.5 text-xs font-bold bg-slate-800 border border-slate-600 rounded-lg text-teal-300 focus:ring-2 focus:ring-teal-400"
@@ -1657,7 +1708,7 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
           </div>
 
           {/* 7. Cables Brand */}
-          <div className="col-span-4">
+          <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <div className="flex items-center justify-between mb-1">
               <label className="text-[11px] font-bold text-slate-300">
                 DC / AC Cables Brand
@@ -1719,8 +1770,104 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
             </select>
           </div>
 
+          {/* 8. Water Cleaning System */}
+          <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+            <div className="flex items-center justify-between mb-1">
+              <label className="text-[11px] font-bold text-slate-300">
+                Water Cleaning System
+              </label>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => handleCopyText(quotation.water_cleaning || WATER_CLEANING_OPTIONS[0], 'water_cleaning')}
+                  className="text-[10px] text-slate-400 hover:text-teal-300 flex items-center gap-0.5 px-1 py-0.5 rounded hover:bg-slate-800 transition-all font-semibold"
+                  title="Copy selected Water Cleaning option"
+                >
+                  {copiedField === 'water_cleaning' ? (
+                    <span className="text-emerald-400 text-[9px] font-extrabold">✓ Copied</span>
+                  ) : (
+                    <>
+                      <Copy className="w-2.5 h-2.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+            <select
+              value={quotation.water_cleaning || WATER_CLEANING_OPTIONS[0]}
+              onChange={(e) => {
+                if (e.target.value === '__add_custom__') {
+                  const custom = prompt('Enter custom Water Cleaning System spec:');
+                  if (custom && custom.trim()) {
+                    handleAddCustomValueInline('waterCleaningOptions', custom);
+                    onChangeQuotation({ ...quotation, water_cleaning: custom.trim() });
+                  }
+                } else {
+                  onChangeQuotation({ ...quotation, water_cleaning: e.target.value });
+                }
+              }}
+              className="w-full px-2.5 py-1.5 text-xs font-bold bg-slate-800 border border-slate-600 rounded-lg text-sky-300 focus:ring-2 focus:ring-teal-400"
+            >
+              {(bomOptions.waterCleaningOptions || WATER_CLEANING_OPTIONS).map((wc) => (
+                <option key={wc} value={wc}>{wc}</option>
+              ))}
+              {quotation.water_cleaning && !(bomOptions.waterCleaningOptions || WATER_CLEANING_OPTIONS).includes(quotation.water_cleaning) && (
+                <option value={quotation.water_cleaning}>{quotation.water_cleaning} (Custom)</option>
+              )}
+              <option value="__add_custom__" className="text-amber-400 font-bold">+ Write-in Custom Option...</option>
+            </select>
+          </div>
+
+          {/* 9. Panel Technology */}
+          <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+            <div className="flex items-center justify-between mb-1">
+              <label className="text-[11px] font-bold text-slate-300">
+                Panel Technology
+              </label>
+              <button
+                type="button"
+                onClick={() => handleCopyText(quotation.panel_technology || PANEL_TECHNOLOGIES[0], 'panel_technology')}
+                className="text-[10px] text-slate-400 hover:text-teal-300 flex items-center gap-0.5 px-1 py-0.5 rounded hover:bg-slate-800 transition-all font-semibold"
+                title="Copy selected Panel Technology"
+              >
+                {copiedField === 'panel_technology' ? (
+                  <span className="text-emerald-400 text-[9px] font-extrabold">✓ Copied</span>
+                ) : (
+                  <>
+                    <Copy className="w-2.5 h-2.5" />
+                    <span>Copy</span>
+                  </>
+                )}
+              </button>
+            </div>
+            <select
+              value={quotation.panel_technology || PANEL_TECHNOLOGIES[0]}
+              onChange={(e) => {
+                if (e.target.value === '__add_custom__') {
+                  const custom = prompt('Enter custom Panel Technology (e.g. HJT Bifacial):');
+                  if (custom && custom.trim()) {
+                    handleAddCustomValueInline('panelTechnologies', custom);
+                    handlePanelTechChange(custom.trim());
+                  }
+                } else {
+                  handlePanelTechChange(e.target.value);
+                }
+              }}
+              className="w-full px-2.5 py-1.5 text-xs font-bold bg-slate-800 border border-slate-600 rounded-lg text-amber-300 focus:ring-2 focus:ring-teal-400"
+            >
+              {(bomOptions.panelTechnologies || PANEL_TECHNOLOGIES).map((pt) => (
+                <option key={pt} value={pt}>{pt}</option>
+              ))}
+              {quotation.panel_technology && !(bomOptions.panelTechnologies || PANEL_TECHNOLOGIES).includes(quotation.panel_technology) && (
+                <option value={quotation.panel_technology}>{quotation.panel_technology} (Custom)</option>
+              )}
+              <option value="__add_custom__" className="text-amber-400 font-bold">+ Write-in Custom Option...</option>
+            </select>
+          </div>
+
           {/* Summary Badge with Quick Copy */}
-          <div className="col-span-12 flex items-end">
+          <div className="col-span-12 lg:col-span-9 flex items-end">
             <div className="w-full bg-slate-800/90 px-3.5 py-2.5 rounded-lg border border-slate-700 text-xs flex justify-between items-center flex-wrap gap-2">
               <div className="flex items-center gap-2">
                 <span className="text-slate-400 font-bold">Selected BOM Summary:</span>
@@ -1923,9 +2070,116 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
         })()}
       </div>
 
-      {/* ITEMS TABLE SECTION (Matching MyBillBook Screenshot 2) */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden space-y-3 p-4">
-        
+      {/* ITEMS TABLE SECTION (Mobile Cards + Desktop Table) */}
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden space-y-3 p-3 sm:p-4">
+
+        {/* MOBILE ITEM CARDS (visible on < md) */}
+        <div className="md:hidden space-y-3">
+          {lineItems.map((item, idx) => (
+            <div key={item.id || idx} className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200">
+                  Item #{idx + 1}
+                </span>
+                {lineItems.length > 1 && (
+                  <button
+                    onClick={() => handleRemoveLineItem(idx)}
+                    className="p-1 text-rose-500 hover:bg-rose-50 rounded-lg text-xs font-bold flex items-center gap-1"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                    <span>Remove</span>
+                  </button>
+                )}
+              </div>
+
+              <div>
+                <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Item Name</label>
+                <input
+                  type="text"
+                  value={item.name}
+                  onChange={(e) => handleLineItemChange(idx, { ...item, name: e.target.value })}
+                  className="w-full px-2.5 py-2 text-xs font-bold border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <div>
+                <textarea
+                  rows={2}
+                  placeholder="Enter Description (optional)"
+                  value={item.description || ''}
+                  onChange={(e) => handleLineItemChange(idx, { ...item, description: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg text-slate-600 bg-white focus:ring-1 focus:ring-indigo-500 font-sans"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Qty ({item.unit || 'PCS'})</label>
+                  <input
+                    type="number"
+                    value={item.qty}
+                    onChange={(e) => handleLineItemChange(idx, { ...item, qty: Math.max(1, Number(e.target.value)) })}
+                    className="w-full px-2.5 py-2 text-xs font-mono font-bold border border-slate-300 rounded-lg bg-white"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">HSN</label>
+                  <input
+                    type="text"
+                    value={item.hsn_code || '-'}
+                    onChange={(e) => handleLineItemChange(idx, { ...item, hsn_code: e.target.value })}
+                    className="w-full px-2.5 py-2 text-xs font-mono border border-slate-300 rounded-lg bg-white"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Price / Item (₹)</label>
+                  <input
+                    type="number"
+                    value={item.price_per_item}
+                    onChange={(e) => handleLineItemChange(idx, { ...item, price_per_item: Number(e.target.value) })}
+                    className="w-full px-2.5 py-2 text-xs font-mono font-bold border border-slate-300 rounded-lg bg-white"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Tax Rate</label>
+                  <select
+                    value={item.tax_rate_percent}
+                    onChange={(e) => handleLineItemChange(idx, { ...item, tax_rate_percent: Number(e.target.value) })}
+                    className="w-full px-2 py-2 text-xs border border-slate-300 rounded-lg font-mono bg-white text-slate-800"
+                  >
+                    <option value={8.9}>8.9% (EPC)</option>
+                    <option value={12}>12%</option>
+                    <option value={18}>18%</option>
+                    <option value={5}>5%</option>
+                    <option value={0}>0%</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-1.5 border-t border-slate-200">
+                <span className="text-[11px] text-slate-500 font-mono">Tax: ₹ {item.tax_amount.toLocaleString('en-IN')}</span>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold text-slate-600">Total:</span>
+                  <div className="flex items-center bg-white border border-indigo-300 rounded-lg px-2 py-1 w-32">
+                    <span className="text-xs text-slate-400 font-mono mr-1">₹</span>
+                    <input
+                      type="number"
+                      value={item.total_amount}
+                      onChange={(e) => handleLineAmountChange(idx, Number(e.target.value))}
+                      className="w-full text-right font-mono font-extrabold text-xs text-slate-900 bg-transparent focus:outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* DESKTOP TABLE (visible on md+) */}
+        <div className="hidden md:block overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
@@ -2091,30 +2345,32 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
             ))}
           </tbody>
         </table>
+        </div>
 
-        {/* Add Item & Scan Barcode Buttons Row (Matching Screenshot 2) */}
-        <div className="flex items-center justify-between gap-3 pt-2">
+        {/* Add Item & Scan Barcode Buttons Row */}
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 pt-2">
           <div 
             onClick={() => setShowAddItemsModal(true)}
-            className="flex-1 border-2 border-dashed border-sky-400 rounded-xl p-2.5 text-center cursor-pointer hover:bg-sky-50/60 transition-all text-xs font-extrabold text-sky-600 flex items-center justify-center gap-1.5"
+            className="flex-1 min-w-[140px] border-2 border-dashed border-sky-400 rounded-xl p-2.5 text-center cursor-pointer hover:bg-sky-50/60 transition-all text-xs font-extrabold text-sky-600 flex items-center justify-center gap-1.5"
           >
             <Plus className="w-4 h-4" />
             <span>+ Add Item</span>
           </div>
 
-          <button className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-50 shadow-sm transition-all">
+          <button className="flex items-center gap-2 px-3 sm:px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-50 shadow-sm transition-all">
             <Scan className="w-4 h-4 text-indigo-600" />
-            <span>Scan Barcode</span>
+            <span className="hidden sm:inline">Scan Barcode</span>
+            <span className="sm:hidden">Scan</span>
           </button>
         </div>
 
-        {/* Subtotal Summary Row (Matching Screenshot 2) */}
-        <div className="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs font-extrabold text-slate-800 font-mono">
+        {/* Subtotal Summary Row */}
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs font-extrabold text-slate-800 font-mono">
           <span>Subtotal</span>
-          <div className="flex items-center gap-8">
-            <span>{totalQty}</span>
-            <span>₹ {totalDiscountRs}</span>
-            <span>₹ {totalTaxRs.toLocaleString('en-IN')}</span>
+          <div className="flex flex-wrap items-center gap-3 sm:gap-8">
+            <span>Qty: {totalQty}</span>
+            <span className="hidden sm:inline">₹ {totalDiscountRs}</span>
+            <span>Tax: ₹ {totalTaxRs.toLocaleString('en-IN')}</span>
             <span className="text-sm text-indigo-700">₹ {subtotalRs.toLocaleString('en-IN')}</span>
           </div>
         </div>
@@ -2124,8 +2380,8 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
       {/* BOTTOM SECTION: NOTES & PAYMENT SUMMARY GRID */}
       <div className="grid grid-cols-12 gap-4">
         
-        {/* LEFT COLUMN: COLLAPSIBLE BUTTONS (Cols 6) */}
-        <div className="col-span-6 space-y-3">
+        {/* LEFT COLUMN: COLLAPSIBLE BUTTONS */}
+        <div className="col-span-12 lg:col-span-6 space-y-3">
           
           {/* Notes */}
           {!showNotes ? (
@@ -2201,8 +2457,8 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
 
         </div>
 
-        {/* RIGHT COLUMN: SUMMARY & PAYMENT BOX (Matching Screenshot 2) */}
-        <div className="col-span-6 bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3 font-sans text-xs">
+        {/* RIGHT COLUMN: SUMMARY & PAYMENT BOX */}
+        <div className="col-span-12 lg:col-span-6 bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm space-y-3 font-sans text-xs">
           
           {/* Add Transportation & Additional Charges */}
           {!showAdditionalCharges && !quotation.additional_charges ? (
@@ -2700,6 +2956,34 @@ export const QuotationForm: React.FC<QuotationFormProps> = ({
         onClose={() => setShowOffGridModal(false)}
         onApplyOffGridQuote={handleApplyOffGridQuote}
       />
+
+      {/* STICKY MOBILE ACTION BAR */}
+      <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2.5 flex items-center justify-between gap-2 shadow-2xl no-print">
+        <div className="min-w-0">
+          <div className="text-[10px] font-bold text-slate-500 uppercase">Total Amount</div>
+          <div className="text-sm font-black text-indigo-700 font-mono truncate">
+            ₹ {(quotation.total_amount || subtotalRs || 0).toLocaleString('en-IN')}
+          </div>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setMode && setMode('preview')}
+            className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl flex items-center gap-1.5"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+            <span>Preview</span>
+          </button>
+          <button
+            type="button"
+            onClick={onSave}
+            className="px-4 py-2 bg-[#4f46e5] hover:bg-[#4338ca] text-white font-extrabold text-xs rounded-xl shadow-md flex items-center gap-1.5"
+          >
+            <Save className="w-3.5 h-3.5" />
+            <span>Save Quote</span>
+          </button>
+        </div>
+      </div>
 
     </div>
   );

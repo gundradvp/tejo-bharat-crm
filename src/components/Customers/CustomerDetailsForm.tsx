@@ -15,6 +15,16 @@ import CustomerWorkflowChecklist from './CustomerWorkflowChecklist';
 import WorkflowProgressView from '../Workflow/WorkflowProgressView';
 import WorkflowStageChanger from '../Workflow/WorkflowStageChanger';
 import { useAuth } from '../../contexts/AuthContext';
+import LostCustomerNationalPortalCard from './LostCustomerNationalPortalCard';
+import NationalPortalDetailModal from '../NationalPortal/NationalPortalDetailModal';
+import {
+  fetchNationalPortalForCustomer,
+  fetchNationalPortalDetail,
+  type NationalPortalSummary,
+  type NationalPortalFullDetail,
+} from '../../lib/nationalPortalApi';
+import { loadVendorContactsMaster, lookupVendorContact } from '../../lib/vendorContactsService';
+import type { VendorContact } from '../../types/vendorCRM';
 
 interface CustomerDetails {
   id: string;
@@ -460,6 +470,57 @@ function TabTimeline({ customerId, currentStage, onStageChanged, workflowUpdated
   customerId: string; currentStage: string; onStageChanged: () => void; workflowUpdatedAt?: string;
   customer: CustomerDetails; set: (patch: Partial<CustomerDetails>) => void;
 }) {
+  const [npLoading, setNpLoading] = useState(false);
+  const [npSummary, setNpSummary] = useState<NationalPortalSummary | null>(null);
+  const [npAllMatches, setNpAllMatches] = useState<NationalPortalSummary[]>([]);
+  const [npDetail, setNpDetail] = useState<NationalPortalFullDetail | null>(null);
+  const [npVendorContact, setNpVendorContact] = useState<VendorContact | null>(null);
+  const [selectedNpApp, setSelectedNpApp] = useState<NationalPortalSummary | null>(null);
+
+  useEffect(() => {
+    if (customer.customer_lifecycle_status !== 'lost') {
+      setNpSummary(null);
+      setNpAllMatches([]);
+      setNpDetail(null);
+      setNpVendorContact(null);
+      return;
+    }
+
+    let active = true;
+    setNpLoading(true);
+    fetchNationalPortalForCustomer({
+      id: customer.id,
+      consumer_number: customer.consumer_number,
+      application_ref_no: customer.application_ref_no,
+      phone: customer.phone,
+    })
+      .then(async ({ summary, allMatches }) => {
+        if (!active) return;
+        setNpSummary(summary);
+        setNpAllMatches(allMatches);
+        setNpLoading(false);
+
+        if (summary) {
+          const [fullDetail, master] = await Promise.all([
+            fetchNationalPortalDetail(summary.id).catch(() => null),
+            summary.vendor ? loadVendorContactsMaster().catch(() => null) : Promise.resolve(null),
+          ]);
+          if (!active) return;
+          if (fullDetail) setNpDetail(fullDetail);
+          if (summary.vendor && master) {
+            setNpVendorContact(lookupVendorContact(summary.vendor, master));
+          }
+        }
+      })
+      .catch(() => {
+        if (active) setNpLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [customer.id, customer.customer_lifecycle_status, customer.consumer_number, customer.application_ref_no, customer.phone]);
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <div className="lg:col-span-2 space-y-5">
@@ -514,6 +575,19 @@ function TabTimeline({ customerId, currentStage, onStageChanged, workflowUpdated
           )}
         </div>
 
+        {customer.customer_lifecycle_status === 'lost' && (
+          <LostCustomerNationalPortalCard
+            variant="detailed"
+            npApp={npSummary}
+            detail={npDetail}
+            allMatches={npAllMatches}
+            vendorContact={npVendorContact}
+            loading={npLoading}
+            fallbackSearch={customer.consumer_number || customer.phone || customer.customer_name}
+            onInspectNpApp={setSelectedNpApp}
+          />
+        )}
+
         <div className="bg-white rounded-xl border border-gray-200 p-5">
           <WorkflowStageChanger
             customerId={customerId}
@@ -537,6 +611,13 @@ function TabTimeline({ customerId, currentStage, onStageChanged, workflowUpdated
           <ActivityTimeline entityType="customer" entityId={customerId} limit={10} />
         </div>
       </div>
+
+      {selectedNpApp && (
+        <NationalPortalDetailModal
+          summary={selectedNpApp}
+          onClose={() => setSelectedNpApp(null)}
+        />
+      )}
     </div>
   );
 }

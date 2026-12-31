@@ -222,7 +222,68 @@ export default function EBCustomerList() {
   const [loadingFilters, setLoadingFilters] = useState(false);
   const [showExportModal, setShowExportModal] = useState(false);
   const [exportLimit, setExportLimit] = useState<number | 'all'>('all');
-  const [exportType, setExportType] = useState<'full' | 'scOnly'>('full');
+  const [exportType, setExportType] = useState<'full' | 'scOnly' | 'custom'>('full');
+  const [customExportFormat, setCustomExportFormat] = useState<'xlsx' | 'csv'>('xlsx');
+  const [includeBillsSheet, setIncludeBillsSheet] = useState(false);
+
+  const EB_EXPORT_COLUMNS = useMemo(
+    () => [
+      { key: 'sc_number', label: 'SC Number', get: (r: any) => r.sc_number || '' },
+      {
+        key: 'customer_name',
+        label: 'Customer Name',
+        get: (r: any) => [r.sur_name, r.customer_name].filter(Boolean).join(' ') || r.customer_name || '',
+      },
+      { key: 'sur_name', label: 'Surname', get: (r: any) => r.sur_name || '' },
+      { key: 'mobile_number', label: 'Mobile', get: (r: any) => r.mobile_number || '' },
+      { key: 'phone', label: 'Phone', get: (r: any) => r.phone || '' },
+      { key: 'ero_name', label: 'ERO', get: (r: any) => r.ero_name || '' },
+      { key: 'section_name', label: 'Section', get: (r: any) => r.section_name || '' },
+      { key: 'sub_station_name', label: 'Sub Station', get: (r: any) => r.sub_station_name || '' },
+      { key: 'area_name', label: 'Area', get: (r: any) => r.area_name || '' },
+      { key: 'mandal_name', label: 'Mandal', get: (r: any) => r.mandal_name || '' },
+      { key: 'panchayath_name', label: 'Panchayath', get: (r: any) => r.panchayath_name || '' },
+      { key: 'category', label: 'Category', get: (r: any) => r.category || '' },
+      { key: 'status', label: 'Status', get: (r: any) => r.status || '' },
+      { key: 'phase', label: 'Phase', get: (r: any) => r.phase || '' },
+      { key: 'contracted_load', label: 'Contracted Load', get: (r: any) => r.contracted_load ?? '' },
+      { key: 'connected_load', label: 'Connected Load', get: (r: any) => r.connected_load ?? '' },
+      { key: 'load_unit', label: 'Load Unit', get: (r: any) => r.load_unit || '' },
+      { key: 'meter_no', label: 'Meter No', get: (r: any) => r.meter_no || '' },
+      { key: 'meter_make', label: 'Meter Make', get: (r: any) => r.meter_make || '' },
+      { key: 'service_type', label: 'Service Type', get: (r: any) => r.service_type || '' },
+      { key: 'supply_release_date', label: 'Supply Release Date', get: (r: any) => r.supply_release_date || '' },
+      { key: 'address', label: 'Address', get: (r: any) => r.address || '' },
+      { key: 'call_status', label: 'Call Status', get: (r: any) => r.call_status || '' },
+      { key: 'remark', label: 'Remark', get: (r: any) => r.remark || '' },
+      { key: 'follow_up_date', label: 'Follow-up Date', get: (r: any) => r.follow_up_date || '' },
+      { key: 'last_called_at', label: 'Last Called At', get: (r: any) => r.last_called_at || '' },
+      { key: 'max_billed_units', label: 'Max Billed Units', get: (r: any) => r.max_billed_units ?? '' },
+      { key: 'max_units_bill_amount', label: 'Max Units Bill Amount', get: (r: any) => r.max_units_bill_amount ?? '' },
+      { key: 'max_bill_amount', label: 'Max Bill Amount', get: (r: any) => r.max_bill_amount ?? '' },
+      { key: 'recent_units', label: 'Recent Units', get: (r: any) => r.recent_units ?? '' },
+      { key: 'recent_bill_amount', label: 'Recent Bill Amount', get: (r: any) => r.recent_bill_amount ?? '' },
+      { key: 'recent_bill_month', label: 'Recent Bill Month', get: (r: any) => r.recent_bill_month ?? '' },
+      { key: 'latest_bill_month', label: 'Latest Bill Month', get: (r: any) => r.latest_bill_month || '' },
+    ],
+    []
+  );
+
+  const [selectedExportColumns, setSelectedExportColumns] = useState<string[]>([
+    'sc_number',
+    'customer_name',
+    'mobile_number',
+    'section_name',
+    'area_name',
+    'category',
+    'status',
+  ]);
+
+  const toggleExportColumn = (key: string) => {
+    setSelectedExportColumns((prev) =>
+      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
+    );
+  };
 
   // Persist filters to localStorage
   useEffect(() => {
@@ -622,84 +683,87 @@ export default function EBCustomerList() {
         return;
       }
 
+      if (exportType === 'custom' && selectedExportColumns.length === 0) {
+        alert('Please select at least one column to export.');
+        return;
+      }
+
       const exportData = await fetchEBCustomersForExport(filters, limit);
       if (exportData.length === 0) {
         alert('No customers to export with current filters.');
         return;
       }
 
-      const wb = XLSX.utils.book_new();
+      const activeColumns =
+        exportType === 'custom'
+          ? EB_EXPORT_COLUMNS.filter((col) => selectedExportColumns.includes(col.key))
+          : EB_EXPORT_COLUMNS;
 
-      const mainRows = exportData.map((r) => ({
-        'SC Number': r.sc_number,
-        'Customer Name': [r.sur_name, r.customer_name].filter(Boolean).join(' ') || r.customer_name || '',
-        'Surname': r.sur_name || '',
-        'Mobile': r.mobile_number || '',
-        'Phone': r.phone || '',
-        'ERO': r.ero_name || '',
-        'Section': r.section_name || '',
-        'Sub Station': r.sub_station_name || '',
-        'Area': r.area_name || '',
-        'Mandal': r.mandal_name || '',
-        'Panchayath': r.panchayath_name || '',
-        'Category': r.category || '',
-        'Status': r.status || '',
-        'Phase': r.phase || '',
-        'Contracted Load': r.contracted_load ?? '',
-        'Connected Load': r.connected_load ?? '',
-        'Load Unit': r.load_unit || '',
-        'Meter No': r.meter_no || '',
-        'Meter Make': r.meter_make || '',
-        'Service Type': r.service_type || '',
-        'Supply Release Date': r.supply_release_date || '',
-        'Address': r.address || '',
-        'Call Status': r.call_status,
-        'Remark': r.remark || '',
-        'Follow-up Date': r.follow_up_date || '',
-        'Last Called At': r.last_called_at || '',
-        'Max Billed Units': r.max_billed_units ?? '',
-        'Max Units Bill Amount': r.max_units_bill_amount ?? '',
-        'Max Bill Amount': r.max_bill_amount ?? '',
-        'Recent Units': r.recent_units ?? '',
-        'Recent Bill Amount': r.recent_bill_amount ?? '',
-        'Recent Bill Month': r.recent_bill_month ?? '',
-        'Latest Bill Month': r.latest_bill_month || '',
-      }));
+      const mainRows = exportData.map((r) => {
+        const row: Record<string, any> = {};
+        for (const col of activeColumns) {
+          row[col.label] = col.get(r);
+        }
+        return row;
+      });
+
+      const dateStr = new Date().toISOString().split('T')[0];
+
+      if (exportType === 'custom' && customExportFormat === 'csv') {
+        const wsCsv = XLSX.utils.json_to_sheet(mainRows);
+        const csvOutput = XLSX.utils.sheet_to_csv(wsCsv);
+        const blob = new Blob([csvOutput], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `eb_customers_selected_${dateStr}.csv`;
+        link.click();
+        URL.revokeObjectURL(url);
+        return;
+      }
+
+      const wb = XLSX.utils.book_new();
       const wsMain = XLSX.utils.json_to_sheet(mainRows);
       XLSX.utils.book_append_sheet(wb, wsMain, 'Customers');
 
-      const billRows: Record<string, any>[] = [];
-      for (const r of exportData) {
-        const fullCustomerName = [r.sur_name, r.customer_name].filter(Boolean).join(' ') || r.customer_name || '';
-        if (r.bills.length === 0) {
-          billRows.push({
-            'SC Number': r.sc_number,
-            'Customer Name': fullCustomerName,
-            'Surname': r.sur_name || '',
-            'Bill Month': '',
-            'Billed Units': '',
-            'Bill Amount': '',
-            'Bill Status': '',
-          });
-        } else {
-          for (const b of r.bills) {
+      if (exportType === 'full' || (exportType === 'custom' && includeBillsSheet)) {
+        const billRows: Record<string, any>[] = [];
+        for (const r of exportData) {
+          const fullCustomerName = [r.sur_name, r.customer_name].filter(Boolean).join(' ') || r.customer_name || '';
+          if (r.bills.length === 0) {
             billRows.push({
               'SC Number': r.sc_number,
               'Customer Name': fullCustomerName,
               'Surname': r.sur_name || '',
-              'Bill Month': b.bill_month || '',
-              'Billed Units': b.billed_units ?? '',
-              'Bill Amount': b.bill_amount ?? '',
-              'Bill Status': b.bill_status || '',
+              'Bill Month': '',
+              'Billed Units': '',
+              'Bill Amount': '',
+              'Bill Status': '',
             });
+          } else {
+            for (const b of r.bills) {
+              billRows.push({
+                'SC Number': r.sc_number,
+                'Customer Name': fullCustomerName,
+                'Surname': r.sur_name || '',
+                'Bill Month': b.bill_month || '',
+                'Billed Units': b.billed_units ?? '',
+                'Bill Amount': b.bill_amount ?? '',
+                'Bill Status': b.bill_status || '',
+              });
+            }
           }
         }
+        const wsBills = XLSX.utils.json_to_sheet(billRows);
+        XLSX.utils.book_append_sheet(wb, wsBills, 'Monthly Bills');
       }
-      const wsBills = XLSX.utils.json_to_sheet(billRows);
-      XLSX.utils.book_append_sheet(wb, wsBills, 'Monthly Bills');
 
-      const dateStr = new Date().toISOString().split('T')[0];
-      XLSX.writeFile(wb, `eb_customers_export_${dateStr}.xlsx`);
+      XLSX.writeFile(
+        wb,
+        exportType === 'custom'
+          ? `eb_customers_selected_${dateStr}.xlsx`
+          : `eb_customers_export_${dateStr}.xlsx`
+      );
     } catch (err: any) {
       console.error('Export failed:', err);
       alert('Export failed: ' + (err.message || 'Unknown error'));
@@ -1365,17 +1429,17 @@ export default function EBCustomerList() {
 
       {showExportModal && (
         <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4" onClick={() => setShowExportModal(false)}>
-          <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-gray-900">Export to Excel</h3>
+          <div className="bg-white rounded-xl shadow-xl max-w-xl w-full p-6 max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-lg font-bold text-gray-900">Export EB Customers</h3>
               <button onClick={() => setShowExportModal(false)} className="p-1 rounded-lg hover:bg-gray-100">
                 <X className="w-5 h-5 text-gray-500" />
               </button>
             </div>
             <p className="text-sm text-gray-600 mb-4">
-              <strong>{total.toLocaleString('en-IN')}</strong> customers match your current filters. Choose how many to export.
+              <strong>{total.toLocaleString('en-IN')}</strong> customers match your current filters. Choose export format &amp; columns.
             </p>
-            <div className="space-y-3 mb-5">
+            <div className="space-y-3 mb-5 overflow-y-auto pr-1">
               <div className="space-y-2">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input type="radio" name="exportType" checked={exportType === 'full'} onChange={() => setExportType('full')}
@@ -1383,11 +1447,131 @@ export default function EBCustomerList() {
                   <span className="text-sm text-gray-700">Full Excel export (all columns + monthly bills)</span>
                 </label>
                 <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="exportType" checked={exportType === 'custom'} onChange={() => setExportType('custom')}
+                    className="w-4 h-4 text-blue-600" />
+                  <span className="text-sm font-medium text-gray-800">Selected columns only (Excel / CSV)</span>
+                </label>
+                <label className="flex items-center gap-2 cursor-pointer">
                   <input type="radio" name="exportType" checked={exportType === 'scOnly'} onChange={() => setExportType('scOnly')}
                     className="w-4 h-4 text-blue-600" />
                   <span className="text-sm text-gray-700">SC Numbers only (CSV)</span>
                 </label>
               </div>
+
+              {exportType === 'custom' && (
+                <div className="border border-blue-100 bg-blue-50/40 rounded-xl p-3 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-gray-700">
+                      Choose Columns ({selectedExportColumns.length}/{EB_EXPORT_COLUMNS.length} selected)
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedExportColumns(EB_EXPORT_COLUMNS.map((c) => c.key))}
+                        className="px-2 py-0.5 rounded bg-white border border-gray-200 text-[11px] font-medium text-gray-700 hover:bg-gray-50"
+                      >
+                        Select All
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedExportColumns([])}
+                        className="px-2 py-0.5 rounded bg-white border border-gray-200 text-[11px] font-medium text-gray-700 hover:bg-gray-50"
+                      >
+                        Clear
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedExportColumns([
+                            'sc_number',
+                            'customer_name',
+                            'mobile_number',
+                            'section_name',
+                            'area_name',
+                            'category',
+                            'status',
+                          ])
+                        }
+                        className="px-2 py-0.5 rounded bg-white border border-blue-200 text-[11px] font-medium text-blue-700 hover:bg-blue-50"
+                      >
+                        Basic Contact
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedExportColumns([
+                            'sc_number',
+                            'customer_name',
+                            'mobile_number',
+                            'section_name',
+                            'area_name',
+                            'max_billed_units',
+                            'max_bill_amount',
+                            'recent_units',
+                            'recent_bill_amount',
+                            'latest_bill_month',
+                          ])
+                        }
+                        className="px-2 py-0.5 rounded bg-white border border-emerald-200 text-[11px] font-medium text-emerald-700 hover:bg-emerald-50"
+                      >
+                        With Bills
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-48 overflow-y-auto bg-white rounded-lg border border-gray-200 p-2.5">
+                    {EB_EXPORT_COLUMNS.map((col) => (
+                      <label key={col.key} className="flex items-center gap-1.5 text-xs text-gray-700 cursor-pointer hover:text-gray-900">
+                        <input
+                          type="checkbox"
+                          checked={selectedExportColumns.includes(col.key)}
+                          onChange={() => toggleExportColumn(col.key)}
+                          className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                        />
+                        <span className="truncate">{col.label}</span>
+                      </label>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div className="flex items-center gap-3 text-xs text-gray-700">
+                      <span className="font-medium">Format:</span>
+                      <label className="flex items-center gap-1 cursor-pointer">
+                        <input
+                          type="radio"
+                          name="customExportFormat"
+                          checked={customExportFormat === 'xlsx'}
+                          onChange={() => setCustomExportFormat('xlsx')}
+                          className="text-blue-600"
+                        />
+                        Excel (.xlsx)
+                      </label>
+                      <label className="flex items-center gap-1 cursor-pointer">
+                        <input
+                          type="radio"
+                          name="customExportFormat"
+                          checked={customExportFormat === 'csv'}
+                          onChange={() => setCustomExportFormat('csv')}
+                          className="text-blue-600"
+                        />
+                        CSV (.csv)
+                      </label>
+                    </div>
+                    {customExportFormat === 'xlsx' && (
+                      <label className="flex items-center gap-1.5 text-xs text-gray-700 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={includeBillsSheet}
+                          onChange={(e) => setIncludeBillsSheet(e.target.checked)}
+                          className="rounded border-gray-300 text-blue-600"
+                        />
+                        Include Monthly Bills sheet
+                      </label>
+                    )}
+                  </div>
+                </div>
+              )}
+
               <div className="border-t border-gray-100 pt-3">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input type="radio" name="exportLimit" checked={exportLimit === 'all'} onChange={() => setExportLimit('all')}
@@ -1406,12 +1590,12 @@ export default function EBCustomerList() {
                 </label>
               </div>
             </div>
-            <div className="flex items-center justify-end gap-3">
+            <div className="flex items-center justify-end gap-3 pt-2 border-t border-gray-100">
               <button onClick={() => setShowExportModal(false)}
                 className="px-4 py-2 rounded-lg border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                 Cancel
               </button>
-              <button onClick={handleExport} disabled={exporting}
+              <button onClick={handleExport} disabled={exporting || (exportType === 'custom' && selectedExportColumns.length === 0)}
                 className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 transition-colors disabled:opacity-50">
                 {exporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
                 {exporting ? 'Exporting...' : 'Export Now'}

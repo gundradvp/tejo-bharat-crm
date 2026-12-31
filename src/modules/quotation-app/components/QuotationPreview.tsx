@@ -896,14 +896,21 @@ export const QuotationPreview: React.FC<QuotationPreviewProps> = ({
   const companyPan = activeBranch?.pan || (companyGstin.length >= 12 ? companyGstin.substring(2, 12) : 'AAYFT4513H');
   const companySignatoryTitle = activeBranch?.signatory_title || 'Authorized Signatory';
 
-  // Helper to remove any "(Rate: ₹.../kW)" or "Rate: ₹.../kW" from item descriptions
+  // Helper to remove any "(Rate: ₹.../kW)" or "Rate: ₹.../kW" from item descriptions and sync panel wattage & technology
   const cleanItemDescription = (desc?: string) => {
     if (!desc) return '';
-    return desc
+    let cleaned = desc
       .replace(/\s*\(\s*Rate:\s*₹?[^)]+\/kW\s*\)/gi, '')
       .replace(/\s*\(\s*Rate:\s*[^)]+\)/gi, '')
       .replace(/\s*Rate:\s*₹?[^,\s)]+\/kW/gi, '')
       .trim();
+    const wattMatch = (quotation.panel_brand || '').match(/(\d{3,4})\s*\+?\s*W/i);
+    if (wattMatch) {
+      cleaned = cleaned.replace(/\b\d{3,4}\s*\+?\s*W(?=\s+(?:Bifacial\s+TOPCon|Mono\s+PERC|TOPCon|Mono|Non-DCR|Solar))/gi, `${wattMatch[1]}+ W`);
+    }
+    const tech = quotation.panel_technology || 'Mono';
+    cleaned = cleaned.replace(/\b(?:Bifacial\s+TOPCon|Mono\s+PERC|TOPCon|Mono)(?=\s+(?:DCR\s+)?Solar\s+Array)/gi, tech);
+    return cleaned;
   };
 
   // Fixed Calculations
@@ -1101,15 +1108,19 @@ export const QuotationPreview: React.FC<QuotationPreviewProps> = ({
                        normCat.includes('industrial') || 
                        normCat.includes('institutional');
 
-  const defaultPanelBrand = isCommercial 
-    ? 'Tier-1 Non-DCR (NDCR) 500+ W High Efficiency Modules' 
-    : 'Premier / Waaree 500+ W Mono DCR (ALMM Listed)';
+  const panelWattMatch = (quotation.panel_brand || '').match(/(\d{3,4})\s*W/i);
+  const panelWattage = panelWattMatch ? Number(panelWattMatch[1]) : 500;
+  const panelTech = quotation.panel_technology || 'Mono';
+
+  const defaultPanelBrand = quotation.panel_brand || (isCommercial
+    ? `Tier-1 Non-DCR (NDCR) ${panelWattage}+ W ${panelTech} High Efficiency Modules`
+    : `Premier / Waaree ${panelWattage}+ W ${panelTech} DCR (ALMM Listed)`);
 
   const defaultPanelSpec = isCommercial
-    ? 'Non-DCR (NDCR) 500+ W High Efficiency PV Modules (TOPCon/Mono PERC, BIS Certified)'
-    : 'Mono DCR PV Modules (500+ W High Efficiency, ALMM Listed, BIS Certified)';
+    ? `Non-DCR (NDCR) ${panelWattage}+ W ${panelTech} High Efficiency PV Modules (BIS Certified)`
+    : `${panelTech} DCR PV Modules (${panelWattage}+ W High Efficiency, ALMM Listed, BIS Certified)`;
 
-  const defaultPanelShort = isCommercial ? 'Non-DCR (NDCR) 500+ W' : 'Mono DCR 500+ W';
+  const defaultPanelShort = isCommercial ? `Non-DCR (NDCR) ${panelWattage}+ W ${panelTech}` : `${panelTech} DCR ${panelWattage}+ W`;
 
   // Seasonal Generation breakdown
   const baseMonthly = quotation.monthly_units || (annUnits / 12);
@@ -1318,7 +1329,7 @@ export const QuotationPreview: React.FC<QuotationPreviewProps> = ({
               <div className="grid grid-cols-3 gap-2">
                 <div className="bg-white p-2 rounded-lg border border-teal-200 space-y-0.5 shadow-xs">
                   <div className="font-extrabold text-teal-900 text-[11px]">⭐ Tier-1 ALMM Hardware</div>
-                  <p className="text-[10px] text-slate-600 leading-tight">{isCommercial ? 'Tier-1 Non-DCR (NDCR) 500+ W modules & inverters.' : 'MNRE-approved Mono DCR modules & inverters.'}</p>
+                  <p className="text-[10px] text-slate-600 leading-tight">{isCommercial ? `Tier-1 Non-DCR (NDCR) ${panelWattage}+ W ${panelTech} modules & inverters.` : `MNRE-approved ${panelWattage}+ W ${panelTech} DCR modules & inverters.`}</p>
                 </div>
                 <div className="bg-white p-2 rounded-lg border border-teal-200 space-y-0.5 shadow-xs">
                   <div className="font-extrabold text-teal-900 text-[11px]">🏛️ Turnkey Net Metering</div>
@@ -1428,7 +1439,7 @@ export const QuotationPreview: React.FC<QuotationPreviewProps> = ({
                     <td className="px-2 py-1.5 font-extrabold text-slate-900">Solar PV Modules</td>
                     <td className="px-2 py-1.5">{defaultPanelSpec}</td>
                     <td className="px-2 py-1.5 font-bold text-teal-800">{defaultPanelBrand}</td>
-                    <td className="px-2 py-1.5 text-center font-bold">{Math.ceil((displayTotalCapacity * 1000) / 500)} Nos</td>
+                    <td className="px-2 py-1.5 text-center font-bold">{Math.ceil((displayTotalCapacity * 1000) / panelWattage)} Nos</td>
                     <td className="px-2 py-1.5 text-right"><span className="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[10px] font-extrabold">✓ Included</span></td>
                   </tr>
                   <tr className="bg-slate-50/50 hover:bg-slate-50">
@@ -1479,6 +1490,16 @@ export const QuotationPreview: React.FC<QuotationPreviewProps> = ({
                     <td className="px-2 py-1.5 text-center font-bold">1 Project</td>
                     <td className="px-2 py-1.5 text-right"><span className="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[10px] font-extrabold">✓ Included</span></td>
                   </tr>
+                  {quotation.water_cleaning && quotation.water_cleaning !== 'Not Included (Optional)' && (
+                    <tr className="bg-sky-50/40 hover:bg-sky-50">
+                      <td className="px-2 py-1.5 font-bold">8</td>
+                      <td className="px-2 py-1.5 font-extrabold text-slate-900">Water Cleaning System</td>
+                      <td className="px-2 py-1.5">Solar Module Array Automated / Sprinkler Cleaning Piping &amp; Nozzles</td>
+                      <td className="px-2 py-1.5 font-bold text-teal-800">{quotation.water_cleaning}</td>
+                      <td className="px-2 py-1.5 text-center font-bold">1 Set</td>
+                      <td className="px-2 py-1.5 text-right"><span className="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[10px] font-extrabold">✓ Included</span></td>
+                    </tr>
+                  )}
                 </tbody>
               </table>
             )}
@@ -2614,6 +2635,17 @@ export const QuotationPreview: React.FC<QuotationPreviewProps> = ({
             <span>Record Payment</span>
           </button>
 
+          {onOpenEwayBill && (
+            <button
+              onClick={onOpenEwayBill}
+              className="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center gap-1.5"
+              title="Generate / Edit E-way Bill details for this invoice"
+            >
+              <Truck className="w-3.5 h-3.5" />
+              <span>{quotation.eway_bill_no ? `E-Way #${quotation.eway_bill_no.slice(-6)}` : 'E-Way Bill'}</span>
+            </button>
+          )}
+
           {onSaveToSupabase && (
             <button
               onClick={onSaveToSupabase}
@@ -3549,7 +3581,7 @@ export const QuotationPreview: React.FC<QuotationPreviewProps> = ({
                                 </span>
                               </div>
                               <ul className="space-y-1 text-[10px] text-slate-700">
-                                <li className="flex justify-between items-start gap-1.5"><span className="text-slate-500 shrink-0">Array:</span> <span className="font-bold text-slate-900 text-right leading-tight break-words">{grp.capacityKw ? `${Math.ceil((grp.capacityKw * 1000) / 500)}× 500+ W` : 'Mono DCR 500+ W'}</span></li>
+                                <li className="flex justify-between items-start gap-1.5"><span className="text-slate-500 shrink-0">Array:</span> <span className="font-bold text-slate-900 text-right leading-tight break-words">{grp.capacityKw ? `${Math.ceil((grp.capacityKw * 1000) / panelWattage)}× ${panelWattage}+ W` : `Mono DCR ${panelWattage}+ W`}</span></li>
                                 <li className="flex justify-between items-start gap-1.5"><span className="text-slate-500 shrink-0">Inverter:</span> <span className="font-bold text-teal-800 text-right leading-tight break-words">{grp.isHybrid ? '5 kW Hybrid' : `${grp.capacityKw || 5} kW String`}</span></li>
                                 {grp.isHybrid ? (
                                   <li className="flex justify-between items-start gap-1.5 bg-purple-50 px-1 py-0.5 rounded text-purple-900 font-extrabold"><span className="shrink-0">Battery:</span> <span className="text-right leading-tight break-words">10 kWh LFP</span></li>
@@ -3580,9 +3612,9 @@ export const QuotationPreview: React.FC<QuotationPreviewProps> = ({
                         <tbody className="divide-y divide-slate-200 text-xs font-medium">
                           <tr className="hover:bg-slate-50">
                             <td className="px-2.5 py-1.5 font-extrabold text-slate-900">Solar Panels</td>
-                            <td className="px-2.5 py-1.5">Mono DCR PV Modules (500+ W High Efficiency, ALMM Listed)</td>
-                            <td className="px-2.5 py-1.5 font-bold text-teal-800">{quotation.panel_brand || 'Premier / Waaree 500+ W Mono DCR'}</td>
-                            <td className="px-2.5 py-1.5 text-center font-bold">{Math.ceil((displayTotalCapacity * 1000) / 500)} Nos</td>
+                            <td className="px-2.5 py-1.5">{panelSpecDisplay}</td>
+                            <td className="px-2.5 py-1.5 font-bold text-teal-800">{defaultPanelBrand}</td>
+                            <td className="px-2.5 py-1.5 text-center font-bold">{Math.ceil((displayTotalCapacity * 1000) / panelWattage)} Nos</td>
                             <td className="px-2.5 py-1.5 text-right"><span className="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[10px] font-extrabold">✓ Included</span></td>
                           </tr>
                           <tr className="bg-slate-50/50 hover:bg-slate-50">

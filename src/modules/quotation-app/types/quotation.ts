@@ -127,12 +127,14 @@ export interface Quotation {
   
   // Brands & Technical BOM Specs
   panel_brand: string;
+  panel_technology?: string;
   inverter_brand: string;
   inverter_phase?: string;
   cables_brand: string;
   structure_type: string;
   structure_grid?: string;
   structure_height?: string;
+  water_cleaning?: string;
   
   // Branch & Tax & Bank Details
   branch_id: string;
@@ -659,6 +661,20 @@ export const CABLE_BRANDS = [
   'KEI Industries Solar Cables',
   'Finolex Solar Cables',
   'RP SG Solar Armored Cables'
+];
+
+export const WATER_CLEANING_OPTIONS = [
+  'Not Included (Optional)',
+  'Manual Water Cleaning Pipe Line & Nozzles',
+  'Semi-Automatic Sprinkler Cleaning System',
+  'Fully Automatic Timer-Based Water Cleaning System'
+];
+
+export const PANEL_TECHNOLOGIES = [
+  'Mono',
+  'Mono PERC',
+  'TOPCon',
+  'Bifacial TOPCon'
 ];
 
 export interface BomPreset {

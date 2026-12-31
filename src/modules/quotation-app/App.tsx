@@ -317,7 +317,9 @@ export function App({ basePath = '', onBackToCrm }: QuotationAppProps) {
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => {
     try {
-      return localStorage.getItem('tb_sidebar_collapsed') === 'true';
+      const saved = localStorage.getItem('tb_sidebar_collapsed');
+      if (saved !== null) return saved === 'true';
+      return typeof window !== 'undefined' ? window.innerWidth < 768 : false;
     } catch {
       return false;
     }
@@ -1171,46 +1173,73 @@ export function App({ basePath = '', onBackToCrm }: QuotationAppProps) {
         </button>
       )}
 
-      {/* MyBillBook Left Dark Sidebar */}
+      {/* MyBillBook Left Dark Sidebar (Responsive Drawer on Mobile) */}
       {!isSidebarCollapsed && (
-        <Sidebar
-          basePath={basePath}
-          onBackToCrm={onBackToCrm}
-          isCollapsed={isSidebarCollapsed}
-          onToggleCollapse={toggleSidebarCollapse}
-          activeTab={activeTab}
-          setActiveTab={setActiveTab}
-          activeDocFilter={activeDocFilter}
-          setActiveDocFilter={setActiveDocFilter}
-          onNewDocument={handleNewDocument}
-          onOpenBranchModal={() => setIsBranchModalOpen(true)}
-          onOpenParties={() => setActiveTab('parties')}
-          onOpenItems={() => setActiveTab('items')}
-          onOpenCreateParty={() => {
-            setEditingParty(null);
-            setActiveTab('party_form');
-          }}
-          onOpenCreateItem={() => {
-            setEditingItem(null);
-            setIsItemModalOpen(true);
-          }}
-          onOpenCreatePaymentIn={() => {
-            setSelectedInvoiceForModal(null);
-            setIsPaymentInModalOpen(true);
-          }}
-          quotationsCount={quotationsHistory.filter(q => (q.document_type || 'Quotation') === 'Quotation').length}
-          invoicesCount={quotationsHistory.filter(q => q.document_type === 'Sales Invoice' || q.document_type === 'Tax Invoice').length}
-          partiesCount={parties.length}
-          itemsCount={items.length}
-          onExportBackup={handleExportBackup}
-          onImportBackup={handleImportBackup}
-        />
+        <>
+          <div
+            onClick={toggleSidebarCollapse}
+            className="fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] z-40 md:hidden no-print"
+          />
+          <div className="fixed inset-y-0 left-0 z-50 md:static md:z-auto flex">
+            <Sidebar
+              basePath={basePath}
+              onBackToCrm={onBackToCrm}
+              isCollapsed={isSidebarCollapsed}
+              onToggleCollapse={toggleSidebarCollapse}
+              activeTab={activeTab}
+              setActiveTab={(tab) => {
+                setActiveTab(tab);
+                if (typeof window !== 'undefined' && window.innerWidth < 768) {
+                  setIsSidebarCollapsed(true);
+                }
+              }}
+              activeDocFilter={activeDocFilter}
+              setActiveDocFilter={setActiveDocFilter}
+              onNewDocument={(docType) => {
+                handleNewDocument(docType);
+                if (typeof window !== 'undefined' && window.innerWidth < 768) {
+                  setIsSidebarCollapsed(true);
+                }
+              }}
+              onOpenBranchModal={() => setIsBranchModalOpen(true)}
+              onOpenParties={() => {
+                setActiveTab('parties');
+                if (typeof window !== 'undefined' && window.innerWidth < 768) setIsSidebarCollapsed(true);
+              }}
+              onOpenItems={() => {
+                setActiveTab('items');
+                if (typeof window !== 'undefined' && window.innerWidth < 768) setIsSidebarCollapsed(true);
+              }}
+              onOpenCreateParty={() => {
+                setEditingParty(null);
+                setActiveTab('party_form');
+                if (typeof window !== 'undefined' && window.innerWidth < 768) setIsSidebarCollapsed(true);
+              }}
+              onOpenCreateItem={() => {
+                setEditingItem(null);
+                setIsItemModalOpen(true);
+                if (typeof window !== 'undefined' && window.innerWidth < 768) setIsSidebarCollapsed(true);
+              }}
+              onOpenCreatePaymentIn={() => {
+                setSelectedInvoiceForModal(null);
+                setIsPaymentInModalOpen(true);
+                if (typeof window !== 'undefined' && window.innerWidth < 768) setIsSidebarCollapsed(true);
+              }}
+              quotationsCount={quotationsHistory.filter(q => (q.document_type || 'Quotation') === 'Quotation').length}
+              invoicesCount={quotationsHistory.filter(q => q.document_type === 'Sales Invoice' || q.document_type === 'Tax Invoice').length}
+              partiesCount={parties.length}
+              itemsCount={items.length}
+              onExportBackup={handleExportBackup}
+              onImportBackup={handleImportBackup}
+            />
+          </div>
+        </>
       )}
 
       {/* Main Content Area */}
       <div className={`flex-1 flex flex-col min-w-0 transition-all ${isSidebarCollapsed ? 'pl-0' : ''}`}>
         
-        <main className="flex-1 w-full px-6 py-4 overflow-y-auto">
+        <main className="flex-1 w-full px-3 sm:px-6 py-3 sm:py-4 pb-24 sm:pb-6 overflow-y-auto">
           
           {/* Notification Alert */}
           {notification && (
@@ -1294,27 +1323,27 @@ export function App({ basePath = '', onBackToCrm }: QuotationAppProps) {
               ) : (
                 /* Preview View (Preview Mode) */
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-200 shadow-sm no-print">
+                  <div className="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-slate-200 shadow-sm no-print">
                     <button
                       onClick={() => setCreateFormMode('edit')}
                       className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
-                      <span>Back to Edit</span>
+                      <span>Edit</span>
                     </button>
 
                     <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
                       <button
                         onClick={() => setCreateFormMode('edit')}
-                        className="px-4 py-1 text-slate-500 hover:text-slate-900"
+                        className="px-3 sm:px-4 py-1 text-slate-500 hover:text-slate-900"
                       >
                         Edit Mode
                       </button>
                       <button
                         onClick={() => setCreateFormMode('preview')}
-                        className="px-4 py-1 bg-white text-indigo-700 rounded-lg shadow-sm"
+                        className="px-3 sm:px-4 py-1 bg-white text-indigo-700 rounded-lg shadow-sm"
                       >
-                        Preview Mode
+                        Preview
                       </button>
                     </div>
 
@@ -1322,7 +1351,7 @@ export function App({ basePath = '', onBackToCrm }: QuotationAppProps) {
                       onClick={handleSaveToSupabase}
                       className="px-4 py-1.5 bg-[#4f46e5] text-white font-extrabold text-xs rounded-lg shadow"
                     >
-                      Save Document
+                      Save
                     </button>
                   </div>
 

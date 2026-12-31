@@ -26,7 +26,9 @@ import {
   STRUCTURE_HEIGHTS, 
   STRUCTURE_TYPES, 
   PANEL_BRANDS, 
-  CABLE_BRANDS 
+  PANEL_TECHNOLOGIES,
+  CABLE_BRANDS,
+  WATER_CLEANING_OPTIONS
 } from '../types/quotation';
 
 export interface BomDropdownOptions {
@@ -36,7 +38,9 @@ export interface BomDropdownOptions {
   structureHeights: string[];
   structureTypes: string[];
   panelBrands: string[];
+  panelTechnologies?: string[];
   cableBrands: string[];
+  waterCleaningOptions?: string[];
 }
 
 export const DEFAULT_BOM_DROPDOWN_OPTIONS: BomDropdownOptions = {
@@ -46,7 +50,9 @@ export const DEFAULT_BOM_DROPDOWN_OPTIONS: BomDropdownOptions = {
   structureHeights: STRUCTURE_HEIGHTS,
   structureTypes: STRUCTURE_TYPES,
   panelBrands: PANEL_BRANDS,
+  panelTechnologies: PANEL_TECHNOLOGIES,
   cableBrands: CABLE_BRANDS,
+  waterCleaningOptions: WATER_CLEANING_OPTIONS,
 };
 
 interface ManageDropdownsModalProps {

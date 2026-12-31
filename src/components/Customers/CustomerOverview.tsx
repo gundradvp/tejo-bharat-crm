@@ -1,12 +1,24 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
-import { ArrowLeft, CreditCard as Edit2, Printer, Phone, Mail, MapPin, Hash, Copy, Check, Zap, Sun, Calendar, FileText, User, Loader2, AlertCircle, ChevronRight, MessageCircle, Clock, ExternalLink, ClipboardCopy, Users, Receipt, UserX, UserCheck } from 'lucide-react';
+import { ArrowLeft, CreditCard as Edit2, Printer, Phone, Mail, MapPin, Hash, Copy, Check, Zap, Sun, Calendar, FileText, User, Loader2, AlertCircle, ChevronRight, MessageCircle, Clock, ExternalLink, ClipboardCopy, Users, Receipt, UserX, UserCheck, Globe, Building2 } from 'lucide-react';
 import { fetchBillsByScNumber } from '../../lib/ebApi';
 import { getActivityLogs, getCustomerNotes } from '../../lib/notesApi';
 import type { ActivityLog, CustomerNote } from '../../lib/supabase';
 import { formatRelativeTime } from '../../lib/notesApi';
+import LostCustomerNationalPortalCard from './LostCustomerNationalPortalCard';
+import NationalPortalDetailModal from '../NationalPortal/NationalPortalDetailModal';
+import {
+  fetchNationalPortalForCustomer,
+  fetchNationalPortalDetail,
+  isTejoBharatVendor,
+  buildNationalPortalAppUrl,
+  type NationalPortalSummary,
+  type NationalPortalFullDetail,
+} from '../../lib/nationalPortalApi';
+import { loadVendorContactsMaster, lookupVendorContact } from '../../lib/vendorContactsService';
+import type { VendorContact } from '../../types/vendorCRM';
 
 interface CustomerData {
   id: string;
@@ -111,6 +123,12 @@ export default function CustomerOverview() {
   const [updatingLifecycle, setUpdatingLifecycle] = useState(false);
   const [showMarkLostModal, setShowMarkLostModal] = useState(false);
   const [lostDateInput, setLostDateInput] = useState(new Date().toISOString().slice(0, 10));
+  const [npLoading, setNpLoading] = useState(false);
+  const [npSummary, setNpSummary] = useState<NationalPortalSummary | null>(null);
+  const [npAllMatches, setNpAllMatches] = useState<NationalPortalSummary[]>([]);
+  const [npDetail, setNpDetail] = useState<NationalPortalFullDetail | null>(null);
+  const [npVendorContact, setNpVendorContact] = useState<VendorContact | null>(null);
+  const [selectedNpApp, setSelectedNpApp] = useState<NationalPortalSummary | null>(null);
 
   const handleMarkAsLost = async () => {
     if (!id || updatingLifecycle) return;
@@ -196,6 +214,51 @@ export default function CustomerOverview() {
       fetchBillsByScNumber(customer.consumer_number).then(setEbBills).catch(() => {});
     }
   }, [customer?.consumer_number]);
+
+  useEffect(() => {
+    if (!customer || customer.customer_lifecycle_status !== 'lost') {
+      setNpSummary(null);
+      setNpAllMatches([]);
+      setNpDetail(null);
+      setNpVendorContact(null);
+      return;
+    }
+
+    let active = true;
+    setNpLoading(true);
+    fetchNationalPortalForCustomer({
+      id: customer.id,
+      consumer_number: customer.consumer_number,
+      application_ref_no: customer.application_ref_no,
+      phone: customer.phone,
+    })
+      .then(async ({ summary, allMatches }) => {
+        if (!active) return;
+        setNpSummary(summary);
+        setNpAllMatches(allMatches);
+        setNpLoading(false);
+
+        if (summary) {
+          const [fullDetail, master] = await Promise.all([
+            fetchNationalPortalDetail(summary.id).catch(() => null),
+            summary.vendor ? loadVendorContactsMaster().catch(() => null) : Promise.resolve(null),
+          ]);
+          if (!active) return;
+          if (fullDetail) setNpDetail(fullDetail);
+          if (summary.vendor && master) {
+            setNpVendorContact(lookupVendorContact(summary.vendor, master));
+          }
+        }
+      })
+      .catch((err) => {
+        console.error('Failed to lookup National Portal for lost customer:', err);
+        if (active) setNpLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [customer?.id, customer?.customer_lifecycle_status, customer?.consumer_number, customer?.application_ref_no, customer?.phone]);
 
   const fetchCustomer = async () => {
     try {
@@ -440,34 +503,60 @@ export default function CustomerOverview() {
       {customer.customer_lifecycle_status === 'lost' && (
         <div className="bg-red-50 border-b border-red-200 px-6 py-3">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div className="flex items-center gap-2.5 text-sm text-red-800">
-              <UserX className="w-5 h-5 text-red-600 flex-shrink-0" />
-              <div>
-                <span className="font-bold">Customer Lost / Churned:</span> Marked as lost on{' '}
-                <span className="font-semibold underline">
-                  {(customer.lost_at || customer.updated_at)
-                    ? new Date(customer.lost_at || customer.updated_at!).toLocaleDateString('en-IN', {
-                        day: '2-digit',
-                        month: 'short',
-                        year: 'numeric',
-                      })
-                    : 'Unknown date'}
+            <div className="flex items-start sm:items-center gap-2.5 text-sm text-red-800 flex-wrap">
+              <UserX className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5 sm:mt-0" />
+              <div className="flex items-center gap-2 flex-wrap">
+                <span>
+                  <span className="font-bold">Customer Lost / Churned:</span> Marked as lost on{' '}
+                  <span className="font-semibold underline">
+                    {(customer.lost_at || customer.updated_at)
+                      ? new Date(customer.lost_at || customer.updated_at!).toLocaleDateString('en-IN', {
+                          day: '2-digit',
+                          month: 'short',
+                          year: 'numeric',
+                        })
+                      : 'Unknown date'}
+                  </span>
+                  {customer.lost_at && (
+                    <span className="text-xs text-red-600 ml-1.5">
+                      ({new Date(customer.lost_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })})
+                    </span>
+                  )}
                 </span>
-                {customer.lost_at && (
-                  <span className="text-xs text-red-600 ml-1.5">
-                    ({new Date(customer.lost_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })})
+                {npSummary?.vendor && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-300">
+                    <Building2 className="w-3.5 h-3.5 text-amber-700" />
+                    {isTejoBharatVendor(npSummary.vendor) ? 'Portal Vendor:' : 'New Vendor:'} {npSummary.vendor}
+                  </span>
+                )}
+                {npSummary?.step && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-white text-teal-900 border border-teal-200">
+                    ⚡ {npSummary.step}{npSummary.cap ? ` · ${npSummary.cap} kW` : ''}
                   </span>
                 )}
               </div>
             </div>
-            <button
-              onClick={handleReactivateCustomer}
-              disabled={updatingLifecycle}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-red-300 text-xs font-semibold text-red-700 hover:bg-red-100 rounded-lg transition-colors shadow-sm self-start sm:self-auto disabled:opacity-50"
-            >
-              <UserCheck className="w-3.5 h-3.5 text-green-600" />
-              {updatingLifecycle ? 'Updating...' : 'Reactivate Customer'}
-            </button>
+            <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
+              <Link
+                to={buildNationalPortalAppUrl({
+                  appId: npSummary?.id || null,
+                  search: npSummary ? (npSummary.appNum || npSummary.sc || npSummary.id) : (customer.consumer_number || customer.phone || customer.customer_name),
+                })}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold rounded-lg transition-colors shadow-sm"
+              >
+                <Globe className="w-3.5 h-3.5" />
+                {npSummary ? 'National Portal App' : 'Search National Portal'}
+                <ExternalLink className="w-3 h-3" />
+              </Link>
+              <button
+                onClick={handleReactivateCustomer}
+                disabled={updatingLifecycle}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-red-300 text-xs font-semibold text-red-700 hover:bg-red-100 rounded-lg transition-colors shadow-sm disabled:opacity-50"
+              >
+                <UserCheck className="w-3.5 h-3.5 text-green-600" />
+                {updatingLifecycle ? 'Updating...' : 'Reactivate Customer'}
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -709,6 +798,20 @@ export default function CustomerOverview() {
 
         {/* RIGHT COLUMN */}
         <div className="lg:col-span-2 space-y-5">
+          {/* National Portal New Vendor & Installation Card for Lost/Churned Customers */}
+          {customer.customer_lifecycle_status === 'lost' && (
+            <LostCustomerNationalPortalCard
+              variant="detailed"
+              npApp={npSummary}
+              detail={npDetail}
+              allMatches={npAllMatches}
+              vendorContact={npVendorContact}
+              loading={npLoading}
+              fallbackSearch={customer.consumer_number || customer.phone || customer.customer_name}
+              onInspectNpApp={setSelectedNpApp}
+            />
+          )}
+
           {/* Project Card */}
           <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
@@ -1103,6 +1206,13 @@ export default function CustomerOverview() {
           </div>
         </div>
       </div>
+
+      {selectedNpApp && (
+        <NationalPortalDetailModal
+          summary={selectedNpApp}
+          onClose={() => setSelectedNpApp(null)}
+        />
+      )}
     </div>
   );
 }
