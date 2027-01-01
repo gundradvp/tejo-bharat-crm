@@ -312,16 +312,36 @@ export default function NationalPortalApps() {
     setShowExportAppsModal(true);
   };
 
-  const handleRunAppsExport = async () => {
+  const downloadApplicationIdsCsv = (records: NationalPortalSummary[], suffix: string) => {
+    const header = 'Application Number,App ID';
+    const lines = records.map((r) => {
+      const appNum = (r.appNum || '').replace(/"/g, '""');
+      const appId = (r.id || '').replace(/"/g, '""');
+      return `"${appNum}","${appId}"`;
+    });
+    const csvContent = [header, ...lines].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const safeSuffix = suffix.replace(/[^a-zA-Z0-9_-]/g, '_');
+    a.download = `NationalPortal_IDs_${safeSuffix}_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleRunAppsExport = async (format: 'xlsx' | 'ids_csv' = 'xlsx') => {
     if (appsExportScope === 'visible_page') {
       if (paginatedData.length === 0) {
         alert('No visible records on this page to export.');
         return;
       }
-      downloadApplicationsExcel(
-        paginatedData,
-        vendorFilter !== 'ALL' ? `${vendorFilter}_page_${currentPage}` : `page_${currentPage}`
-      );
+      const suffix = vendorFilter !== 'ALL' ? `${vendorFilter}_page_${currentPage}` : `page_${currentPage}`;
+      if (format === 'ids_csv') {
+        downloadApplicationIdsCsv(paginatedData, suffix);
+      } else {
+        downloadApplicationsExcel(paginatedData, suffix);
+      }
       setShowExportAppsModal(false);
       return;
     }
@@ -373,7 +393,11 @@ export default function NationalPortalApps() {
             ? vendorFilter
             : vendorSearch.trim() || 'Filtered';
 
-      downloadApplicationsExcel(records, suffix);
+      if (format === 'ids_csv') {
+        downloadApplicationIdsCsv(records, suffix);
+      } else {
+        downloadApplicationsExcel(records, suffix);
+      }
       setShowExportAppsModal(false);
     } catch (err: any) {
       if (err?.name !== 'AbortError') {
@@ -517,6 +541,19 @@ export default function NationalPortalApps() {
           >
             <FileSpreadsheet className="w-4 h-4" />
             Export ({total.toLocaleString()})
+          </button>
+
+          <button
+            onClick={() => {
+              setAppsExportScope(vendorFilter !== 'ALL' ? 'by_vendor' : 'all_matching');
+              setExportAppsProgress(0);
+              setShowExportAppsModal(true);
+            }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-2xs transition-colors"
+            title="Export Application Numbers & IDs as CSV"
+          >
+            <Download className="w-4 h-4" />
+            Export IDs (CSV)
           </button>
 
           <button
@@ -1413,7 +1450,20 @@ export default function NationalPortalApps() {
               <button
                 type="button"
                 disabled={exportingApps || (appsExportScope === 'by_vendor' && exportVendorName === 'ALL')}
-                onClick={handleRunAppsExport}
+                onClick={() => handleRunAppsExport('ids_csv')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold disabled:opacity-50"
+              >
+                {exportingApps ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Download className="w-3.5 h-3.5" />
+                )}
+                Download IDs (.csv)
+              </button>
+              <button
+                type="button"
+                disabled={exportingApps || (appsExportScope === 'by_vendor' && exportVendorName === 'ALL')}
+                onClick={() => handleRunAppsExport('xlsx')}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold disabled:opacity-50"
               >
                 {exportingApps ? (

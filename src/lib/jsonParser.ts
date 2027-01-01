@@ -134,6 +134,7 @@ export interface SuryaGharDetailedCustomer {
   urbanLocalBodyName: string;
   nameAsPerBank: string;
   subsidyAmount: string;
+  subsidyStatus: string;
   inverterList: any[];
   moduleList: any[];
   workflowSteps: PortalWorkflowStep[];
@@ -149,8 +150,10 @@ export function isSuryaGharDetailedFormat(jsonContent: string): boolean {
     const keys = Object.keys(data);
     if (keys.length === 0) return false;
     const first = data[keys[0]];
-    return first && typeof first === 'object' &&
-      (first.viewMoreApplicationDetails || first.completionDetails || first.getAllDetailsOfApplication);
+    if (!first || typeof first !== 'object') return false;
+    const isNested = Boolean(first.viewMoreApplicationDetails || first.completionDetails || first.getAllDetailsOfApplication);
+    const isFlat = Boolean((first.applicationNumber || first.appId) && (first.consumerName || first.consumerNo || first.stepName));
+    return isNested || isFlat;
   } catch {
     return false;
   }
@@ -200,9 +203,9 @@ export function parseSuryaGharDetailedJSON(jsonContent: string): SuryaGharDetail
     const completion = entry.completionDetails || {};
     const allDetails = entry.getAllDetailsOfApplication || {};
 
-    const applicationNumber = safeStr(viewMore.applicationNumber || allDetails.applicationNumber || appKey);
-    const consumerName = safeStr(allDetails.consumerName || viewMore.consumerName);
-    const consumerNo = safeStr(allDetails.consumerNo || viewMore.consumerNo || viewMore.registrationNumber);
+    const applicationNumber = safeStr(viewMore.applicationNumber || allDetails.applicationNumber || entry.applicationNumber || (entry.appId ? `NP-${entry.appId}` : '') || appKey);
+    const consumerName = safeStr(allDetails.consumerName || viewMore.consumerName || entry.consumerName);
+    const consumerNo = safeStr(allDetails.consumerNo || viewMore.consumerNo || viewMore.registrationNumber || entry.consumerNo || entry.registrationNumber);
 
     if (!applicationNumber || !consumerName) continue;
 
@@ -215,20 +218,32 @@ export function parseSuryaGharDetailedJSON(jsonContent: string): SuryaGharDetail
     }));
 
     // Use explicit currentStepName/currentStageStatusName from completionDetails
-    // (the portal's authoritative fields), falling back to derivation from stepDetails
-    const explicitStepName = safeStr(completion.currentStepName);
-    const explicitStepStatus = safeStr(completion.currentStageStatusName);
+    // (the portal's authoritative fields), falling back to flat entry.stepName or stepDetails
+    const explicitStepName = safeStr(completion.currentStepName || entry.stepName);
+    const explicitStepStatus = safeStr(completion.currentStageStatusName || entry.subsidyStatus || entry.feasibilityStatus);
 
     let currentStepName = explicitStepName;
     let currentStepStatus = explicitStepStatus;
 
-    // Find the matching step's startDate as the currentStepDate
+    // Find the matching step's startDate as the currentStepDate, or fall back to flat portal dates
     let currentStepDate = '';
     if (currentStepName) {
       const matchingStep = workflowSteps.find(s => s.stepName === currentStepName);
       if (matchingStep) {
         currentStepDate = matchingStep.startDate || matchingStep.completionDate || '';
       }
+    }
+    if (!currentStepDate) {
+      currentStepDate = parseDateField(
+        entry.netMeteringDate ||
+        entry.inspectionDate ||
+        entry.resubmissionDate ||
+        entry.feasibilityDate ||
+        entry.approvedOn ||
+        entry.submittedDate ||
+        entry.appSubmissionDate ||
+        entry.appliedDate
+      );
     }
 
     // Fallback: derive from stepDetails if explicit fields are missing
@@ -248,58 +263,61 @@ export function parseSuryaGharDetailedJSON(jsonContent: string): SuryaGharDetail
     }
 
     const inverterList = Array.isArray(allDetails.inverterList) ? allDetails.inverterList :
-      Array.isArray(viewMore.inverterList) ? viewMore.inverterList : [];
+      Array.isArray(viewMore.inverterList) ? viewMore.inverterList :
+      Array.isArray(entry.inverterList) ? entry.inverterList : [];
     const moduleList = Array.isArray(allDetails.moduleList) ? allDetails.moduleList :
-      Array.isArray(viewMore.moduleList) ? viewMore.moduleList : [];
+      Array.isArray(viewMore.moduleList) ? viewMore.moduleList :
+      Array.isArray(entry.moduleList) ? entry.moduleList : [];
 
     results.push({
       applicationNumber,
       consumerName,
       consumerNo,
-      mobileNo: safeStr(allDetails.mobile || viewMore.mobileNo),
-      email: safeStr(allDetails.email || viewMore.email),
-      address: safeStr(allDetails.address || viewMore.address),
-      pincode: safeStr(allDetails.pinCode || viewMore.pincode),
-      gender: genderToString(allDetails.gender || viewMore.gender),
-      schemeName: safeStr(allDetails.schemeName || viewMore.schemeName),
-      categoryName: safeStr(allDetails.categoryName || viewMore.categoryName),
-      discomName: safeStr(allDetails.discomName || viewMore.discomName),
-      circleName: safeStr(allDetails.circleName || viewMore.circleName),
-      divisionName: safeStr(allDetails.divisionName || viewMore.divisionName),
-      subDivisionName: safeStr(allDetails.subDivisionName || viewMore.subDivName),
-      districtName: safeStr(allDetails.districtName || viewMore.districtName),
-      stateName: safeStr(allDetails.stateName || viewMore.stateName),
-      stateId: safeStr(viewMore.stateId || allDetails.stateId),
-      districtId: safeStr(viewMore.districtId || allDetails.districtId),
-      sanctionLoad: safeStr(allDetails.sanctionLoad || viewMore.sanctionLoad),
-      approvedCapacity: safeStr(allDetails.approvedCapacity || viewMore.approvedCapacity),
-      appliedCapacity: safeStr(allDetails.appliedCapacity || viewMore.appliedCapacity),
-      existingCapacity: safeStr(allDetails.existingCapacity || viewMore.existingCapacity),
-      netEligibleCapacity: safeStr(allDetails.netEligibleCapacity || viewMore.netEligibleCapacity),
-      connectionType: safeStr(allDetails.connectionType || viewMore.connectionType),
-      dcrType: safeStr(allDetails.dcrType || viewMore.dcrType),
-      isAutoApproved: parseYesNo(allDetails.isAutoApproved || viewMore.isAutoApproved),
-      approvedOn: parseDateField(allDetails.approvedOn || viewMore.approvedOn),
-      appSubmissionDate: parseDateField(allDetails.appSubmissionDate || viewMore.appSubmissionDate),
-      submittedDate: parseDateField(allDetails.submittedDate || viewMore.submittedDate),
-      feasibilityDate: parseDateField(allDetails.feasibilityDate || viewMore.feasibilityDate),
-      feasibilityStatus: safeStr(allDetails.feasibilityStatus || viewMore.feasibilityStatus),
-      feasibilityApprovedBy: safeStr(allDetails.feasibilityPerson || allDetails.feasibilityApprovedBy || viewMore.feasibilityApprovedBy),
-      feasibilityRemarks: safeStr(allDetails.feasibilityRemarks || viewMore.feasibilityRemarks),
-      netMeteringDate: parseDateField(allDetails.netMeteringDate || viewMore.netMeteringDate),
-      totalInverterCapacity: safeStr(allDetails.totalInverterCapacity || viewMore.totalInverterCapacity),
-      totalModuleCapacity: safeStr(allDetails.totalModuleCapacity || viewMore.totalModuleCapacity),
-      vendorName: safeStr(allDetails.vendorName || viewMore.vendorOrganizationName),
-      loanApplicationNumber: safeStr(allDetails.loanApplicationNumber || viewMore.loanApplicationNumber),
-      loanSanctionAmount: safeStr(allDetails.sanctionAmount || viewMore.sanctionAmount),
-      loanSanctionDate: parseDateField(allDetails.sanctionDate || viewMore.sanctionDate),
-      currentLoanStatus: safeStr(allDetails.currentLoanStatus || viewMore.currentLoanStatus),
-      ulbType: safeStr(allDetails.ulbType || viewMore.ulbType),
-      villagePanchayatName: safeStr(allDetails.villagePanchayatName || viewMore.villagePanchayatName),
-      developmentBlockName: safeStr(allDetails.developmentBlockName || viewMore.developmentBlockName),
-      urbanLocalBodyName: safeStr(allDetails.urbanLocalBodyName || viewMore.urbanLocalBodyName),
-      nameAsPerBank: safeStr(allDetails.nameAsPerBank || viewMore.nameAsPerBank),
-      subsidyAmount: safeStr(allDetails.subsidyAmount || viewMore.subsidyAmount),
+      mobileNo: safeStr(allDetails.mobile || viewMore.mobileNo || entry.mobile),
+      email: safeStr(allDetails.email || viewMore.email || entry.email),
+      address: safeStr(allDetails.address || viewMore.address || entry.address),
+      pincode: safeStr(allDetails.pinCode || viewMore.pincode || entry.pinCode),
+      gender: genderToString(allDetails.gender || viewMore.gender || entry.gender),
+      schemeName: safeStr(allDetails.schemeName || viewMore.schemeName || entry.schemeName),
+      categoryName: safeStr(allDetails.categoryName || viewMore.categoryName || entry.categoryName),
+      discomName: safeStr(allDetails.discomName || viewMore.discomName || entry.discomName),
+      circleName: safeStr(allDetails.circleName || viewMore.circleName || entry.circleName),
+      divisionName: safeStr(allDetails.divisionName || viewMore.divisionName || entry.divisionName),
+      subDivisionName: safeStr(allDetails.subDivisionName || viewMore.subDivName || entry.subDivisionName),
+      districtName: safeStr(allDetails.districtName || viewMore.districtName || entry.districtName),
+      stateName: safeStr(allDetails.stateName || viewMore.stateName || entry.stateName),
+      stateId: safeStr(viewMore.stateId || allDetails.stateId || entry.stateId),
+      districtId: safeStr(viewMore.districtId || allDetails.districtId || entry.districtId),
+      sanctionLoad: safeStr(allDetails.sanctionLoad || viewMore.sanctionLoad || entry.sanctionLoad),
+      approvedCapacity: safeStr(allDetails.approvedCapacity || viewMore.approvedCapacity || entry.approvedCapacity),
+      appliedCapacity: safeStr(allDetails.appliedCapacity || viewMore.appliedCapacity || entry.appliedCapacity),
+      existingCapacity: safeStr(allDetails.existingCapacity || viewMore.existingCapacity || entry.existingCapacity),
+      netEligibleCapacity: safeStr(allDetails.netEligibleCapacity || viewMore.netEligibleCapacity || entry.netEligibleCapacity),
+      connectionType: safeStr(allDetails.connectionType || viewMore.connectionType || entry.connectionType),
+      dcrType: safeStr(allDetails.dcrType || viewMore.dcrType || entry.dcrType),
+      isAutoApproved: parseYesNo(allDetails.isAutoApproved || viewMore.isAutoApproved || entry.isAutoApproved),
+      approvedOn: parseDateField(allDetails.approvedOn || viewMore.approvedOn || entry.approvedOn),
+      appSubmissionDate: parseDateField(allDetails.appSubmissionDate || viewMore.appSubmissionDate || entry.appSubmissionDate),
+      submittedDate: parseDateField(allDetails.submittedDate || viewMore.submittedDate || entry.submittedDate),
+      feasibilityDate: parseDateField(allDetails.feasibilityDate || viewMore.feasibilityDate || entry.feasibilityDate),
+      feasibilityStatus: safeStr(allDetails.feasibilityStatus || viewMore.feasibilityStatus || entry.feasibilityStatus),
+      feasibilityApprovedBy: safeStr(allDetails.feasibilityPerson || allDetails.feasibilityApprovedBy || viewMore.feasibilityApprovedBy || entry.feasibilityPerson || entry.feasibilityApprovedBy),
+      feasibilityRemarks: safeStr(allDetails.feasibilityRemarks || viewMore.feasibilityRemarks || entry.feasibilityRemarks),
+      netMeteringDate: parseDateField(allDetails.netMeteringDate || viewMore.netMeteringDate || entry.netMeteringDate),
+      totalInverterCapacity: safeStr(allDetails.totalInverterCapacity || viewMore.totalInverterCapacity || entry.totalInverterCapacity),
+      totalModuleCapacity: safeStr(allDetails.totalModuleCapacity || viewMore.totalModuleCapacity || entry.totalModuleCapacity),
+      vendorName: safeStr(allDetails.vendorName || viewMore.vendorOrganizationName || entry.vendorName),
+      loanApplicationNumber: safeStr(allDetails.loanApplicationNumber || viewMore.loanApplicationNumber || entry.loanApplicationNumber),
+      loanSanctionAmount: safeStr(allDetails.sanctionAmount || viewMore.sanctionAmount || entry.sanctionAmount),
+      loanSanctionDate: parseDateField(allDetails.sanctionDate || viewMore.sanctionDate || entry.sanctionDate),
+      currentLoanStatus: safeStr(allDetails.currentLoanStatus || viewMore.currentLoanStatus || entry.currentLoanStatus),
+      ulbType: safeStr(allDetails.ulbType || viewMore.ulbType || entry.ulbType),
+      villagePanchayatName: safeStr(allDetails.villagePanchayatName || viewMore.villagePanchayatName || entry.villagePanchayatName),
+      developmentBlockName: safeStr(allDetails.developmentBlockName || viewMore.developmentBlockName || entry.developmentBlockName),
+      urbanLocalBodyName: safeStr(allDetails.urbanLocalBodyName || viewMore.urbanLocalBodyName || entry.urbanLocalBodyName),
+      nameAsPerBank: safeStr(allDetails.nameAsPerBank || viewMore.nameAsPerBank || entry.nameAsPerBank),
+      subsidyAmount: safeStr(allDetails.subsidyAmount || viewMore.subsidyAmount || entry.subsidyAmount),
+      subsidyStatus: safeStr(allDetails.subsidyStatus || viewMore.subsidyStatus || entry.subsidyStatus),
       inverterList,
       moduleList,
       workflowSteps,

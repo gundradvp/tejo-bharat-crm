@@ -10,48 +10,55 @@ export default function SuryaGharDetailedImport() {
   const { user, profile, loading: authLoading } = useAuth();
   const { activeJob, recentJobs, startImport } = useImportProgress();
   const navigate = useNavigate();
-  const [file, setFile] = useState<File | null>(null);
+  const [files, setFiles] = useState<File[]>([]);
   const [error, setError] = useState('');
   const [parsedCount, setParsedCount] = useState<number | null>(null);
 
   const isImporting = activeJob?.status === 'running';
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selectedFile = e.target.files?.[0];
-    if (selectedFile) {
-      if (!selectedFile.name.endsWith('.json')) {
-        setError('Please select a JSON file');
-        setFile(null);
-        setParsedCount(null);
-        return;
+  const parseSelectedFiles = async (selectedFiles: File[]) => {
+    const deduped = new Map<string, ReturnType<typeof parseSuryaGharDetailedJSON>[number]>();
+    for (const f of selectedFiles) {
+      const text = await f.text();
+      if (!isSuryaGharDetailedFormat(text)) {
+        throw new Error(`"${f.name}" does not appear to be a PM Surya Ghar JSON export.`);
       }
-      setFile(selectedFile);
-      setError('');
-      setParsedCount(null);
+      const parsed = parseSuryaGharDetailedJSON(text);
+      for (const rec of parsed) {
+        deduped.set(rec.applicationNumber, rec);
+      }
+    }
+    return Array.from(deduped.values());
+  };
 
-      // Preview the count
-      selectedFile.text().then(text => {
-        try {
-          if (!isSuryaGharDetailedFormat(text)) {
-            setError('This does not appear to be a detailed PM Surya Ghar export. The JSON should be an object keyed by application ID with viewMoreApplicationDetails, completionDetails, and getAllDetailsOfApplication sections.');
-            setParsedCount(null);
-            return;
-          }
-          const parsed = parseSuryaGharDetailedJSON(text);
-          setParsedCount(parsed.length);
-        } catch (err: any) {
-          setError(err.message || 'Failed to parse file');
-          setParsedCount(null);
-        }
-      }).catch(() => {
-        setError('Failed to read file');
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFiles = Array.from(e.target.files || []);
+    if (selectedFiles.length === 0) return;
+
+    const nonJson = selectedFiles.find(f => !f.name.toLowerCase().endsWith('.json'));
+    if (nonJson) {
+      setError(`Please select only JSON files (invalid: ${nonJson.name})`);
+      setFiles([]);
+      setParsedCount(null);
+      return;
+    }
+
+    setFiles(selectedFiles);
+    setError('');
+    setParsedCount(null);
+
+    parseSelectedFiles(selectedFiles)
+      .then(customers => {
+        setParsedCount(customers.length);
+      })
+      .catch((err: any) => {
+        setError(err.message || 'Failed to parse selected files');
         setParsedCount(null);
       });
-    }
   };
 
   const handleImport = async () => {
-    if (!file || !user) return;
+    if (files.length === 0 || !user) return;
 
     if (!profile?.tenant_id) {
       setError('Unable to determine your organization. Please refresh the page and try again.');
@@ -61,22 +68,19 @@ export default function SuryaGharDetailedImport() {
     setError('');
 
     try {
-      const text = await file.text();
-
-      if (!isSuryaGharDetailedFormat(text)) {
-        setError('This file is not a valid detailed PM Surya Ghar export');
-        return;
-      }
-
-      const customers = parseSuryaGharDetailedJSON(text);
+      const customers = await parseSelectedFiles(files);
       if (customers.length === 0) {
-        setError('No valid application records found in this file');
+        setError('No valid application records found in the selected files');
         return;
       }
+
+      const fileLabel = files.length === 1
+        ? files[0].name
+        : `${files.length} files (${files.map(f => f.name).slice(0, 2).join(', ')}${files.length > 2 ? ', ...' : ''})`;
 
       const type: ImportType = 'surya_ghar_detailed';
-      startImport({ type, fileName: file.name, total: customers.length, customers, userId: user.id });
-      setFile(null);
+      startImport({ type, fileName: fileLabel, total: customers.length, customers, userId: user.id });
+      setFiles([]);
       setParsedCount(null);
       const input = document.getElementById('detailed-upload') as HTMLInputElement;
       if (input) input.value = '';
@@ -152,18 +156,23 @@ export default function SuryaGharDetailedImport() {
             <input
               type="file"
               accept=".json"
+              multiple
               onChange={handleFileChange}
               className="hidden"
               id="detailed-upload"
               disabled={isImporting}
             />
-            <label htmlFor="detailed-upload" className="cursor-pointer">
+            <label htmlFor="detailed-upload" className="cursor-pointer block">
               <FileJson className="w-12 h-12 text-gray-400 mx-auto mb-3" />
               <p className="text-sm font-medium text-gray-700 mb-1">
-                {file ? file.name : 'Click to upload detailed portal JSON file'}
+                {files.length === 0
+                  ? 'Click to upload one or more portal JSON files'
+                  : files.length === 1
+                    ? files[0].name
+                    : `${files.length} JSON files selected (${files.map(f => f.name).join(', ')})`}
               </p>
               <p className="text-xs text-gray-500">
-                JSON export from PM Surya Ghar portal (detailed format with application details)
+                Select one or multiple JSON exports from PM Surya Ghar portal
               </p>
             </label>
           </div>
@@ -172,7 +181,7 @@ export default function SuryaGharDetailedImport() {
             <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
               <p className="text-sm text-green-800">
                 <CheckCircle className="w-4 h-4 inline mr-1.5" />
-                <strong>{parsedCount}</strong> application records detected in this file
+                <strong>{parsedCount}</strong> unique application records detected across <strong>{files.length}</strong> {files.length === 1 ? 'file' : 'files'}
               </p>
             </div>
           )}
@@ -229,7 +238,7 @@ export default function SuryaGharDetailedImport() {
 
           <button
             onClick={handleImport}
-            disabled={!file || isImporting || authLoading || !profile?.tenant_id || !!error}
+            disabled={files.length === 0 || isImporting || authLoading || !profile?.tenant_id || !!error}
             className="w-full bg-teal-600 text-white py-3 rounded-lg font-medium hover:bg-teal-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {isImporting ? (

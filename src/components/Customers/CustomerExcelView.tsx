@@ -17,9 +17,47 @@ import {
   Rows,
   Copy,
   MessageCircle,
+  HelpCircle,
+  GripVertical,
 } from 'lucide-react';
 import * as XLSX from 'xlsx/xlsx.mjs';
 import { supabase, Customer } from '../../lib/supabase';
+import { getEffectiveLifecycleStatus } from './CustomerList';
+
+/**
+ * Returns the active-list sort/color tier for a customer:
+ * - 3: Completed (Project Commissioning / Subsidy Request / Subsidy Disbursed / overall_status=completed) -> green, moved to bottom
+ * - 2: Inspection status completed -> light blue, moved to bottom
+ * - 1: Inspection Pending -> light yellow, moved to bottom
+ * - 0: Pending stage (Installation & earlier stages) -> stays at top
+ */
+export function getActiveApplicationTier(customer: Customer): 0 | 1 | 2 | 3 {
+  const stepName = ((customer as any).portal_current_step_name || '').toLowerCase();
+  const stepStatus = ((customer as any).portal_current_step_status || '').toLowerCase();
+
+  if (stepName.includes('inspection')) {
+    if (stepStatus.includes('pending')) {
+      return 1; // Inspection Pending -> light yellow
+    }
+    return 2; // Inspection status -> completed with light blue
+  }
+
+  if (
+    stepName.includes('commissioning') ||
+    stepName.includes('subsidy') ||
+    stepName.includes('disburs') ||
+    customer.overall_status === 'completed' ||
+    customer.subsidy_status === 'received'
+  ) {
+    return 3; // Completed -> green
+  }
+
+  if (customer.installation_status === 'completed') {
+    return 1; // Installation done, inspection pending -> light yellow
+  }
+
+  return 0; // Installation & earlier stages -> pending (top)
+}
 
 export interface CustomerExcelViewProps {
   customers: Customer[];
@@ -135,6 +173,7 @@ const ROW_HIGHLIGHT_COLORS = [
 ];
 
 const SHEET_TABS = [
+  { id: 'active', label: 'Active' },
   { id: 'all', label: 'All Customers' },
   { id: 'tranche2', label: '2nd Tranche Pending' },
   { id: 'in_progress', label: 'In Progress' },
@@ -150,6 +189,7 @@ const STORAGE_ROW_COLORS_KEY = 'tb_customer_sheet_row_colors_v1';
 const STORAGE_EXTRAS_KEY = 'tb_customer_sheet_extras_v1';
 const STORAGE_HIDDEN_COLS_KEY = 'tb_customer_sheet_hidden_cols_v1';
 const STORAGE_CUSTOM_COLS_KEY = 'tb_customer_sheet_custom_cols_v1';
+const STORAGE_COL_ORDER_KEY = 'tb_customer_sheet_col_order_v1';
 const STORAGE_DENSITY_KEY = 'tb_customer_sheet_density_v1';
 
 function toColLetter(idx: number): string {
@@ -231,7 +271,7 @@ export default function CustomerExcelView({
     }
   });
 
-  const [customCols, setCustomCols] = useState<{ key: string; label: string }[]>(() => {
+  const [customCols, setCustomCols] = useState<{ key: string; label: string; col_type?: 'text' | 'number' | 'currency' }[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_CUSTOM_COLS_KEY);
       return saved ? JSON.parse(saved) : [];
@@ -239,6 +279,18 @@ export default function CustomerExcelView({
       return [];
     }
   });
+  const [newColType, setNewColType] = useState<'text' | 'number' | 'currency'>('text');
+  const [showAddColPopover, setShowAddColPopover] = useState(false);
+  const [colOrder, setColOrder] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_COL_ORDER_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [dragColKey, setDragColKey] = useState<string | null>(null);
+  const [dragOverColKey, setDragOverColKey] = useState<string | null>(null);
 
   const [rowColors, setRowColors] = useState<Record<string, string>>(() => {
     try {
@@ -267,8 +319,8 @@ export default function CustomerExcelView({
     }
   });
 
-  const [activeSheetTab, setActiveSheetTab] = useState<SheetTabId>('all');
-  const [autoColorEnabled, setAutoColorEnabled] = useState(false);
+  const [activeSheetTab, setActiveSheetTab] = useState<SheetTabId>('active');
+  const [autoColorEnabled, setAutoColorEnabled] = useState(true);
 
   // Selection & Range state
   const [selectedCell, setSelectedCell] = useState<{ row: number; col: number }>({ row: 0, col: 0 });
@@ -277,7 +329,7 @@ export default function CustomerExcelView({
   const [fillDragEndRow, setFillDragEndRow] = useState<number | null>(null);
   const isFillDraggingRef = useRef(false);
 
-  const [editingCell, setEditingCell] = useState<{ row: number; col: number } | null>(null);
+  const [editingCell, setEditingCell] = useState<{ row: number; col: number; selectAll?: boolean } | null>(null);
   const [editValue, setEditValue] = useState<string>('');
   const [formulaBarValue, setFormulaBarValue] = useState<string>('');
   const [savingCell, setSavingCell] = useState<string | null>(null);
@@ -292,6 +344,7 @@ export default function CustomerExcelView({
   const [colValueFilters, setColValueFilters] = useState<Record<string, Set<string>>>({});
   const [sortConfig, setSortConfig] = useState<{ key: string; dir: 'asc' | 'desc' } | null>(null);
   const [quickFilter, setQuickFilter] = useState('');
+  const [showShortcuts, setShowShortcuts] = useState(false);
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number; rowIdx: number; colIdx: number } | null>(null);
 
   const [undoStack, setUndoStack] = useState<
@@ -300,26 +353,182 @@ export default function CustomerExcelView({
 
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const resizingRef = useRef<{ key: string; startX: number; startW: number } | null>(null);
 
-  // Build visible columns list with dynamic letters
+  // Load custom column definitions from Supabase on mount (syncs localhost <-> production)
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const { data, error } = await supabase
+          .from('customer_sheet_columns')
+          .select('key, label, col_type, sort_order')
+          .order('sort_order', { ascending: true })
+          .order('created_at', { ascending: true });
+        if (error) {
+          console.warn('customer_sheet_columns fetch skipped:', error.message);
+          return;
+        }
+        if (cancelled) return;
+        if (data && data.length > 0) {
+          const orderRow = data.find((d: any) => d.key === '__col_order__');
+          if (orderRow?.label) {
+            try {
+              const parsed = JSON.parse(orderRow.label);
+              if (Array.isArray(parsed)) setColOrder(parsed);
+            } catch {}
+          }
+          const customRows = data.filter((d: any) => d.key !== '__col_order__');
+          if (customRows.length > 0) {
+            setCustomCols(
+              customRows.map((d: any) => ({
+                key: d.key,
+                label: d.label,
+                col_type: (d.col_type as 'text' | 'number' | 'currency') || 'text',
+              }))
+            );
+          }
+        } else if (customCols.length > 0) {
+          // Migrate any legacy localStorage custom columns up to Supabase
+          await supabase.from('customer_sheet_columns').upsert(
+            customCols.map((c, idx) => ({
+              key: c.key,
+              label: c.label,
+              col_type: c.col_type || 'text',
+              sort_order: idx,
+              updated_at: new Date().toISOString(),
+            })),
+            { onConflict: 'key' }
+          );
+        }
+      } catch (err) {
+        console.warn('Failed to sync customer_sheet_columns:', err);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleAddCustomColumn = async (rawLabel: string, colType: 'text' | 'number' | 'currency' = 'text') => {
+    const label = rawLabel.trim();
+    if (!label) return;
+    const key = `custom_${Date.now()}`;
+    const nextCol = { key, label, col_type: colType };
+    const nextOrder = customCols.length;
+    setCustomCols((prev) => [...prev, nextCol]);
+    setNewColName('');
+    setShowAddColPopover(false);
+    try {
+      const { error } = await supabase.from('customer_sheet_columns').upsert(
+        {
+          key,
+          label,
+          col_type: colType,
+          sort_order: nextOrder,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'key' }
+      );
+      if (error) console.warn('Failed to save custom column to DB:', error.message);
+      else {
+        setSavedBanner(`Column "${label}" synced`);
+        setTimeout(() => setSavedBanner(null), 1800);
+      }
+    } catch (err) {
+      console.warn('Error saving custom column:', err);
+    }
+  };
+
+  const handleDeleteCustomColumn = async (colKey: string) => {
+    setCustomCols((prev) => prev.filter((c) => c.key !== colKey));
+    setHiddenCols((prev) => prev.filter((k) => k !== colKey));
+    try {
+      const { error } = await supabase.from('customer_sheet_columns').delete().eq('key', colKey);
+      if (error) console.warn('Failed to delete custom column from DB:', error.message);
+    } catch (err) {
+      console.warn('Error deleting custom column:', err);
+    }
+  };
+
+  const saveColOrder = useCallback(async (nextOrder: string[]) => {
+    setColOrder(nextOrder);
+    try { localStorage.setItem(STORAGE_COL_ORDER_KEY, JSON.stringify(nextOrder)); } catch {}
+    try {
+      await supabase.from('customer_sheet_columns').upsert(
+        {
+          key: '__col_order__',
+          label: JSON.stringify(nextOrder),
+          col_type: 'text',
+          sort_order: -1,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'key' }
+      );
+    } catch (err) {
+      console.warn('Failed to save column order to DB:', err);
+    }
+  }, []);
+
+  // Build visible columns list with dynamic letters (respecting colOrder)
   const allColumns = useMemo<ColumnDef[]>(() => {
-    const combined = [
+    const combined: ColumnDef[] = [
       ...BASE_COLUMNS,
-      ...customCols.map((cc) => ({
-        key: cc.key,
-        letter: '',
-        label: cc.label,
-        width: 115,
-        type: 'text' as ColType,
-        align: 'left' as const,
-        editable: true,
-        isExtraField: true,
-        isCustom: true,
-      })),
+      ...customCols.map((cc) => {
+        const colType: ColType = cc.col_type || 'text';
+        return {
+          key: cc.key,
+          letter: '',
+          label: cc.label,
+          width: 120,
+          type: colType,
+          align: (colType === 'number' || colType === 'currency' ? 'right' : 'left') as 'left' | 'right',
+          editable: true,
+          isExtraField: true,
+          isCustom: true,
+        };
+      }),
     ];
+    if (colOrder.length > 0) {
+      const orderMap = new Map(colOrder.map((k, idx) => [k, idx]));
+      combined.sort((a, b) => {
+        const ia = orderMap.has(a.key) ? orderMap.get(a.key)! : 10000;
+        const ib = orderMap.has(b.key) ? orderMap.get(b.key)! : 10000;
+        return ia - ib;
+      });
+    }
     return combined.map((c, idx) => ({ ...c, letter: toColLetter(idx) }));
-  }, [customCols]);
+  }, [customCols, colOrder]);
+
+  const reorderColumns = useCallback(
+    (fromKey: string, toKey: string) => {
+      if (!fromKey || !toKey || fromKey === toKey) return;
+      const keys = allColumns.map((c) => c.key);
+      const fromIdx = keys.indexOf(fromKey);
+      const toIdx = keys.indexOf(toKey);
+      if (fromIdx === -1 || toIdx === -1) return;
+      const next = [...keys];
+      const [moved] = next.splice(fromIdx, 1);
+      next.splice(toIdx, 0, moved);
+      saveColOrder(next);
+    },
+    [allColumns, saveColOrder]
+  );
+
+  const moveColumnByStep = useCallback(
+    (colKey: string, delta: -1 | 1) => {
+      const keys = allColumns.map((c) => c.key);
+      const idx = keys.indexOf(colKey);
+      const targetIdx = idx + delta;
+      if (idx === -1 || targetIdx < 0 || targetIdx >= keys.length) return;
+      const next = [...keys];
+      const [moved] = next.splice(idx, 1);
+      next.splice(targetIdx, 0, moved);
+      saveColOrder(next);
+    },
+    [allColumns, saveColOrder]
+  );
 
   const visibleColumns = useMemo(
     () => allColumns.filter((c) => !hiddenCols.includes(c.key)),
@@ -350,6 +559,10 @@ export default function CustomerExcelView({
       if (colKey === 'received_amt') return disbursementData[c.id]?.total ?? 0;
       if (colKey === 'pending_amt') return disbursementData[c.id]?.pending ?? 0;
       if (colKey === 'extras' || colKey === 'advance' || colKey.startsWith('custom_')) {
+        const dbFields = (c as any).sheet_custom_fields || {};
+        if (dbFields[colKey] !== undefined && dbFields[colKey] !== null) {
+          return dbFields[colKey];
+        }
         return extrasMap[c.id]?.[colKey] ?? (colKey.startsWith('custom_') ? '' : 0);
       }
       return (c as any)[colKey] ?? '';
@@ -361,19 +574,21 @@ export default function CustomerExcelView({
     let list = customers;
 
     // Sheet tab filter
-    if (activeSheetTab === 'tranche2') {
+    if (activeSheetTab === 'active') {
+      list = list.filter((c) => getEffectiveLifecycleStatus(c) !== 'lost');
+    } else if (activeSheetTab === 'tranche2') {
       list = list.filter((c) => {
         const d = disbursementData[c.id];
         return d && (d.hasTranche2Pending || (d.tranche1Received && !d.tranche2Received && d.pending > 0));
       });
     } else if (activeSheetTab === 'in_progress') {
-      list = list.filter((c) => c.overall_status === 'in_progress' && (c as any).customer_lifecycle_status !== 'lost');
+      list = list.filter((c) => c.overall_status === 'in_progress' && getEffectiveLifecycleStatus(c) !== 'lost');
     } else if (activeSheetTab === 'pending_docs') {
-      list = list.filter((c) => c.overall_status === 'pending_docs' && (c as any).customer_lifecycle_status !== 'lost');
+      list = list.filter((c) => c.overall_status === 'pending_docs' && getEffectiveLifecycleStatus(c) !== 'lost');
     } else if (activeSheetTab === 'completed') {
-      list = list.filter((c) => c.overall_status === 'completed' && (c as any).customer_lifecycle_status !== 'lost');
+      list = list.filter((c) => c.overall_status === 'completed' && getEffectiveLifecycleStatus(c) !== 'lost');
     } else if (activeSheetTab === 'lost') {
-      list = list.filter((c) => (c as any).customer_lifecycle_status === 'lost');
+      list = list.filter((c) => getEffectiveLifecycleStatus(c) === 'lost');
     }
 
     if (quickFilter.trim()) {
@@ -413,6 +628,8 @@ export default function CustomerExcelView({
           ? String(va).localeCompare(String(vb))
           : String(vb).localeCompare(String(va));
       });
+    } else if (activeSheetTab === 'active') {
+      list = [...list].sort((a, b) => getActiveApplicationTier(a) - getActiveApplicationTier(b));
     }
     return list;
   }, [customers, activeSheetTab, disbursementData, quickFilter, colValueFilters, sortConfig, getCellRawValue]);
@@ -483,9 +700,20 @@ export default function CustomerExcelView({
   useEffect(() => {
     if (editingCell && inputRef.current) {
       inputRef.current.focus();
-      inputRef.current.select();
+      if (editingCell.selectAll) {
+        inputRef.current.select();
+      }
     }
   }, [editingCell]);
+
+  // Auto-scroll active / range-end cell into view on keyboard jump
+  useEffect(() => {
+    const target = rangeEnd || selectedCell;
+    const el = containerRef.current?.querySelector(`[data-cell="${target.row}-${target.col}"]`) as HTMLElement | null;
+    if (el) {
+      el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }, [selectedCell, rangeEnd]);
 
   const commitCellValue = useCallback(
     async (rowIdx: number, colIdx: number, rawInput: string) => {
@@ -517,12 +745,37 @@ export default function CustomerExcelView({
       ]);
 
       if (col.isExtraField) {
+        const storedVal = col.type === 'text' ? nextVal : Number(nextVal) || 0;
+        const mergedFields = {
+          ...((customer as any).sheet_custom_fields || {}),
+          ...(extrasMap[customer.id] || {}),
+          [col.key]: storedVal,
+        };
         setExtrasMap((prev) => ({
           ...prev,
-          [customer.id]: { ...prev[customer.id], [col.key]: col.type === 'text' ? nextVal : Number(nextVal) || 0 },
+          [customer.id]: { ...prev[customer.id], [col.key]: storedVal },
         }));
-        setSavedBanner(`${col.label} saved`);
-        setTimeout(() => setSavedBanner(null), 1500);
+        setSavingCell(`${customer.id}-${col.key}`);
+        try {
+          const { data, error } = await supabase
+            .from('customers')
+            .update({ sheet_custom_fields: mergedFields, updated_at: new Date().toISOString() })
+            .eq('id', customer.id)
+            .select()
+            .single();
+          if (error) {
+            console.warn('sheet_custom_fields DB save warning:', error.message);
+            setSavedBanner(`${col.label} saved locally`);
+          } else {
+            onCustomerUpdated(data || ({ ...customer, sheet_custom_fields: mergedFields } as Customer));
+            setSavedBanner(`${col.label} saved`);
+          }
+          setTimeout(() => setSavedBanner(null), 1500);
+        } catch (err) {
+          console.warn('sheet_custom_fields save error:', err);
+        } finally {
+          setSavingCell(null);
+        }
         return;
       }
 
@@ -546,7 +799,7 @@ export default function CustomerExcelView({
         setSavingCell(null);
       }
     },
-    [displayedRows, visibleColumns, getCellRawValue, getNumericAt, onCustomerUpdated]
+    [displayedRows, visibleColumns, getCellRawValue, getNumericAt, onCustomerUpdated, extrasMap]
   );
 
   // Mouse-up global handler for column resize, range drag, and fill-handle drag
@@ -588,10 +841,23 @@ export default function CustomerExcelView({
     if (!last) return;
     setUndoStack((prev) => prev.slice(0, -1));
     if (last.isExtra) {
+      const targetCustomer = customers.find((c) => c.id === last.customerId);
+      const mergedFields = {
+        ...((targetCustomer as any)?.sheet_custom_fields || {}),
+        ...(extrasMap[last.customerId] || {}),
+        [last.field]: last.oldVal,
+      };
       setExtrasMap((prev) => ({
         ...prev,
         [last.customerId]: { ...prev[last.customerId], [last.field]: last.oldVal },
       }));
+      const { data, error } = await supabase
+        .from('customers')
+        .update({ sheet_custom_fields: mergedFields, updated_at: new Date().toISOString() })
+        .eq('id', last.customerId)
+        .select()
+        .single();
+      if (!error && data) onCustomerUpdated(data);
       return;
     }
     const { data, error } = await supabase
@@ -608,7 +874,7 @@ export default function CustomerExcelView({
     const cust = displayedRows[row];
     if (!cDef || !cust || !cDef.editable) return;
     const currentVal = getCellRawValue(cust, cDef.key);
-    setEditingCell({ row, col });
+    setEditingCell({ row, col, selectAll: initialChar === undefined });
     setEditValue(initialChar !== undefined ? initialChar : currentVal === null || currentVal === undefined ? '' : String(currentVal));
   };
 
@@ -630,14 +896,83 @@ export default function CustomerExcelView({
     }
   };
 
+  const isCellEmpty = useCallback(
+    (r: number, c: number): boolean => {
+      const cust = displayedRows[r];
+      const col = visibleColumns[c];
+      if (!cust || !col) return true;
+      const v = getCellRawValue(cust, col.key);
+      return v === '' || v === null || v === undefined || v === 0;
+    },
+    [displayedRows, visibleColumns, getCellRawValue]
+  );
+
+  // Google Sheets-style Cmd/Ctrl + Arrow jump
+  const findJumpTarget = useCallback(
+    (startRow: number, startCol: number, dir: 'up' | 'down' | 'left' | 'right') => {
+      const maxR = Math.max(0, displayedRows.length - 1);
+      const maxC = Math.max(0, visibleColumns.length - 1);
+      let r = startRow;
+      let c = startCol;
+
+      if (dir === 'down') {
+        if (r >= maxR) return { row: maxR, col: c };
+        const nextEmpty = isCellEmpty(r + 1, c);
+        if (!isCellEmpty(r, c) && !nextEmpty) {
+          while (r < maxR && !isCellEmpty(r + 1, c)) r++;
+        } else {
+          r++;
+          while (r < maxR && isCellEmpty(r, c)) r++;
+        }
+        return { row: r, col: c };
+      }
+      if (dir === 'up') {
+        if (r <= 0) return { row: 0, col: c };
+        const prevEmpty = isCellEmpty(r - 1, c);
+        if (!isCellEmpty(r, c) && !prevEmpty) {
+          while (r > 0 && !isCellEmpty(r - 1, c)) r--;
+        } else {
+          r--;
+          while (r > 0 && isCellEmpty(r, c)) r--;
+        }
+        return { row: r, col: c };
+      }
+      if (dir === 'right') {
+        if (c >= maxC) return { row: r, col: maxC };
+        const nextEmpty = isCellEmpty(r, c + 1);
+        if (!isCellEmpty(r, c) && !nextEmpty) {
+          while (c < maxC && !isCellEmpty(r, c + 1)) c++;
+        } else {
+          c++;
+          while (c < maxC && isCellEmpty(r, c)) c++;
+        }
+        return { row: r, col: c };
+      }
+      if (c <= 0) return { row: r, col: 0 };
+      const prevEmpty = isCellEmpty(r, c - 1);
+      if (!isCellEmpty(r, c) && !prevEmpty) {
+        while (c > 0 && !isCellEmpty(r, c - 1)) c--;
+      } else {
+        c--;
+        while (c > 0 && isCellEmpty(r, c)) c--;
+      }
+      return { row: r, col: c };
+    },
+    [displayedRows.length, visibleColumns.length, isCellEmpty]
+  );
+
   const handleKeyDown = (e: React.KeyboardEvent) => {
+    const mod = e.metaKey || e.ctrlKey;
+    const maxR = Math.max(0, displayedRows.length - 1);
+    const maxC = Math.max(0, visibleColumns.length - 1);
+
     if (editingCell) {
       if (e.key === 'Enter') {
         e.preventDefault();
         commitCellValue(editingCell.row, editingCell.col, editValue);
         setEditingCell(null);
         setRangeEnd(null);
-        setSelectedCell((prev) => ({ row: Math.min(displayedRows.length - 1, prev.row + 1), col: prev.col }));
+        setSelectedCell((prev) => ({ row: Math.min(maxR, prev.row + 1), col: prev.col }));
       } else if (e.key === 'Tab') {
         e.preventDefault();
         commitCellValue(editingCell.row, editingCell.col, editValue);
@@ -645,7 +980,7 @@ export default function CustomerExcelView({
         setRangeEnd(null);
         setSelectedCell((prev) => ({
           row: prev.row,
-          col: e.shiftKey ? Math.max(0, prev.col - 1) : Math.min(visibleColumns.length - 1, prev.col + 1),
+          col: e.shiftKey ? Math.max(0, prev.col - 1) : Math.min(maxC, prev.col + 1),
         }));
       } else if (e.key === 'Escape') {
         e.preventDefault();
@@ -654,13 +989,61 @@ export default function CustomerExcelView({
       return;
     }
 
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+    if (mod && e.key.toLowerCase() === 'z') {
       e.preventDefault();
       handleUndo();
       return;
     }
 
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'c') {
+    if (mod && e.key.toLowerCase() === 'f') {
+      e.preventDefault();
+      searchInputRef.current?.focus();
+      searchInputRef.current?.select();
+      return;
+    }
+
+    if (mod && e.key.toLowerCase() === 'a') {
+      e.preventDefault();
+      setSelectedCell({ row: 0, col: 0 });
+      setRangeEnd({ row: maxR, col: maxC });
+      return;
+    }
+
+    // Cmd/Ctrl + D: Fill Down
+    if (mod && e.key.toLowerCase() === 'd') {
+      e.preventDefault();
+      if (selBounds.maxR > selBounds.minR) {
+        for (let c = selBounds.minC; c <= selBounds.maxC; c++) {
+          const srcCust = displayedRows[selBounds.minR];
+          const col = visibleColumns[c];
+          if (srcCust && col && col.editable) {
+            const val = String(getCellRawValue(srcCust, col.key) ?? '');
+            for (let r = selBounds.minR + 1; r <= selBounds.maxR; r++) {
+              commitCellValue(r, c, val);
+            }
+          }
+        }
+      }
+      return;
+    }
+
+    // Shift + Space (select row) / Ctrl + Space (select column)
+    if (e.key === ' ') {
+      if (e.shiftKey) {
+        e.preventDefault();
+        setSelectedCell({ row: selectedCell.row, col: 0 });
+        setRangeEnd({ row: selectedCell.row, col: maxC });
+        return;
+      }
+      if (e.ctrlKey) {
+        e.preventDefault();
+        setSelectedCell({ row: 0, col: selectedCell.col });
+        setRangeEnd({ row: maxR, col: selectedCell.col });
+        return;
+      }
+    }
+
+    if (mod && e.key.toLowerCase() === 'c') {
       const lines: string[] = [];
       for (let r = selBounds.minR; r <= selBounds.maxR; r++) {
         const cust = displayedRows[r];
@@ -680,14 +1063,59 @@ export default function CustomerExcelView({
       return;
     }
 
+    // Cmd/Ctrl + Arrow (and Cmd/Ctrl + Shift + Arrow)
+    if (mod && ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+      e.preventDefault();
+      const dir = e.key.replace('Arrow', '').toLowerCase() as 'up' | 'down' | 'left' | 'right';
+      const anchor = e.shiftKey ? (rangeEnd || selectedCell) : selectedCell;
+      const target = findJumpTarget(anchor.row, anchor.col, dir);
+      if (e.shiftKey) {
+        setRangeEnd(target);
+      } else {
+        setRangeEnd(null);
+        setSelectedCell(target);
+      }
+      return;
+    }
+
+    // Home / End / PageUp / PageDown
+    if (e.key === 'Home') {
+      e.preventDefault();
+      const target = mod ? { row: 0, col: 0 } : { row: selectedCell.row, col: 0 };
+      if (e.shiftKey) setRangeEnd(target);
+      else { setRangeEnd(null); setSelectedCell(target); }
+      return;
+    }
+    if (e.key === 'End') {
+      e.preventDefault();
+      const target = mod ? { row: maxR, col: maxC } : { row: selectedCell.row, col: maxC };
+      if (e.shiftKey) setRangeEnd(target);
+      else { setRangeEnd(null); setSelectedCell(target); }
+      return;
+    }
+    if (e.key === 'PageDown') {
+      e.preventDefault();
+      const nr = Math.min(maxR, (e.shiftKey && rangeEnd ? rangeEnd.row : selectedCell.row) + 15);
+      if (e.shiftKey) setRangeEnd({ row: nr, col: rangeEnd ? rangeEnd.col : selectedCell.col });
+      else { setRangeEnd(null); setSelectedCell((p) => ({ ...p, row: nr })); }
+      return;
+    }
+    if (e.key === 'PageUp') {
+      e.preventDefault();
+      const nr = Math.max(0, (e.shiftKey && rangeEnd ? rangeEnd.row : selectedCell.row) - 15);
+      if (e.shiftKey) setRangeEnd({ row: nr, col: rangeEnd ? rangeEnd.col : selectedCell.col });
+      else { setRangeEnd(null); setSelectedCell((p) => ({ ...p, row: nr })); }
+      return;
+    }
+
     if (e.shiftKey && ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
       e.preventDefault();
       const base = rangeEnd || selectedCell;
       let nr = base.row;
       let nc = base.col;
-      if (e.key === 'ArrowDown') nr = Math.min(displayedRows.length - 1, nr + 1);
+      if (e.key === 'ArrowDown') nr = Math.min(maxR, nr + 1);
       if (e.key === 'ArrowUp') nr = Math.max(0, nr - 1);
-      if (e.key === 'ArrowRight') nc = Math.min(visibleColumns.length - 1, nc + 1);
+      if (e.key === 'ArrowRight') nc = Math.min(maxC, nc + 1);
       if (e.key === 'ArrowLeft') nc = Math.max(0, nc - 1);
       setRangeEnd({ row: nr, col: nc });
       return;
@@ -696,16 +1124,16 @@ export default function CustomerExcelView({
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setRangeEnd(null);
-      setSelectedCell((p) => ({ ...p, row: Math.min(displayedRows.length - 1, p.row + 1) }));
+      setSelectedCell((p) => ({ ...p, row: Math.min(maxR, p.row + 1) }));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setRangeEnd(null);
       setSelectedCell((p) => ({ ...p, row: Math.max(0, p.row - 1) }));
-    } else if (e.key === 'ArrowRight' || e.key === 'Tab') {
+    } else if (e.key === 'ArrowRight' || (e.key === 'Tab' && !e.shiftKey)) {
       e.preventDefault();
       setRangeEnd(null);
-      setSelectedCell((p) => ({ ...p, col: Math.min(visibleColumns.length - 1, p.col + 1) }));
-    } else if (e.key === 'ArrowLeft') {
+      setSelectedCell((p) => ({ ...p, col: Math.min(maxC, p.col + 1) }));
+    } else if (e.key === 'ArrowLeft' || (e.key === 'Tab' && e.shiftKey)) {
       e.preventDefault();
       setRangeEnd(null);
       setSelectedCell((p) => ({ ...p, col: Math.max(0, p.col - 1) }));
@@ -738,6 +1166,30 @@ export default function CustomerExcelView({
     XLSX.writeFile(wb, `Customers_Sheet_${new Date().toISOString().slice(0, 10)}.xlsx`);
   };
 
+  const handleExportIdsCsv = () => {
+    const header = 'Application Number,App ID,Consumer Number';
+    const lines = displayedRows
+      .map((c: any) => {
+        const appNo = (c.application_ref_no || '').trim();
+        const numericId = appNo ? appNo.split(/[-/]/).filter((p: string) => /^\d+$/.test(p) && p.length >= 5).pop() || '' : '';
+        const scNo = (c.consumer_number || '').trim();
+        return { appNo, numericId, scNo };
+      })
+      .filter((r) => r.appNo || r.scNo)
+      .map((r) => `"${r.appNo}","${r.numericId}","${r.scNo}"`);
+    if (lines.length === 0) {
+      alert('No Application IDs found in the current view.');
+      return;
+    }
+    const blob = new Blob([[header, ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Customers_IDs_${activeSheetTab}_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const columnTotals = useMemo(() => {
     const sums: Record<string, number> = {};
     visibleColumns.forEach((col) => {
@@ -752,9 +1204,12 @@ export default function CustomerExcelView({
     if (rowColors[customer.id]) return rowColors[customer.id];
     if (!autoColorEnabled) return '';
     if ((customer as any).customer_lifecycle_status === 'lost' || customer.loan_status === 'rejected') return '#FFCDD2';
+    const tier = getActiveApplicationTier(customer);
+    if (tier === 3) return '#D9EAD3';
+    if (tier === 2) return '#BBDEFB';
+    if (tier === 1) return '#FFF9C4';
     const d = disbursementData[customer.id];
     if (d && (d.hasTranche2Pending || (d.tranche1Received && !d.tranche2Received && d.pending > 0))) return '#FFE0B2';
-    if (customer.overall_status === 'completed') return '#D9EAD3';
     return '';
   };
 
@@ -891,7 +1346,7 @@ export default function CustomerExcelView({
             className={`flex items-center gap-1 px-2 py-1 rounded border text-xs font-medium transition-colors ${
               autoColorEnabled ? 'bg-amber-50 border-amber-400 text-amber-800' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-100'
             }`}
-            title="Auto-Color Rows (Completed=Green, 2nd Tranche Pending=Amber, Lost=Red)"
+            title="Auto-Color Rows (Completed=Green, Inspection=Light Blue, Inspection Pending=Light Yellow, 2nd Tranche Pending=Amber, Lost=Red)"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span className="hidden md:inline">Auto-Color</span>
@@ -919,8 +1374,10 @@ export default function CustomerExcelView({
                     type="button"
                     onClick={() => {
                       localStorage.removeItem(STORAGE_WIDTHS_KEY);
+                      localStorage.removeItem(STORAGE_COL_ORDER_KEY);
                       setColWidths(Object.fromEntries(BASE_COLUMNS.map((c) => [c.key, c.width])));
                       setHiddenCols([]);
+                      saveColOrder([]);
                     }}
                     className="text-[11px] text-blue-600 hover:underline"
                   >
@@ -928,43 +1385,177 @@ export default function CustomerExcelView({
                   </button>
                 </div>
                 <div className="max-h-48 overflow-y-auto space-y-1">
-                  {allColumns.map((col) => (
-                    <label key={col.key} className="flex items-center gap-2 text-xs cursor-pointer hover:bg-gray-50 px-1 py-0.5 rounded">
-                      <input
-                        type="checkbox"
-                        checked={!hiddenCols.includes(col.key)}
-                        onChange={(e) => {
-                          setHiddenCols((prev) =>
-                            e.target.checked ? prev.filter((k) => k !== col.key) : [...prev, col.key]
-                          );
-                        }}
-                      />
-                      <span className="font-mono text-gray-400 w-4">{col.letter}</span>
-                      <span className="truncate flex-1">{col.label}</span>
-                    </label>
+                  {allColumns.map((col, idx) => (
+                    <div
+                      key={col.key}
+                      draggable
+                      onDragStart={(e) => {
+                        setDragColKey(col.key);
+                        e.dataTransfer.effectAllowed = 'move';
+                        e.dataTransfer.setData('text/plain', col.key);
+                      }}
+                      onDragOver={(e) => {
+                        e.preventDefault();
+                        e.dataTransfer.dropEffect = 'move';
+                        if (dragOverColKey !== col.key) setDragOverColKey(col.key);
+                      }}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        const sourceKey = dragColKey || e.dataTransfer.getData('text/plain');
+                        if (sourceKey && sourceKey !== col.key) {
+                          reorderColumns(sourceKey, col.key);
+                        }
+                        setDragColKey(null);
+                        setDragOverColKey(null);
+                      }}
+                      onDragEnd={() => {
+                        setDragColKey(null);
+                        setDragOverColKey(null);
+                      }}
+                      className={`flex items-center gap-1 px-1 py-0.5 rounded cursor-grab active:cursor-grabbing ${
+                        dragOverColKey === col.key && dragColKey !== col.key
+                          ? 'bg-blue-50 ring-1 ring-blue-400'
+                          : 'hover:bg-gray-50'
+                      }`}
+                    >
+                      <GripVertical className="w-3 h-3 text-gray-400 shrink-0" title="Drag to reorder" />
+                      <label className="flex items-center gap-2 text-xs cursor-pointer flex-1 min-w-0">
+                        <input
+                          type="checkbox"
+                          checked={!hiddenCols.includes(col.key)}
+                          onChange={(e) => {
+                            setHiddenCols((prev) =>
+                              e.target.checked ? prev.filter((k) => k !== col.key) : [...prev, col.key]
+                            );
+                          }}
+                        />
+                        <span className="font-mono text-gray-400 w-4">{col.letter}</span>
+                        <span className="truncate flex-1">{col.label}</span>
+                      </label>
+                      <button
+                        type="button"
+                        disabled={idx === 0}
+                        onClick={() => moveColumnByStep(col.key, -1)}
+                        className="text-gray-400 hover:text-gray-700 disabled:opacity-25 px-1 text-[11px]"
+                        title="Move left"
+                      >
+                        ↑
+                      </button>
+                      <button
+                        type="button"
+                        disabled={idx === allColumns.length - 1}
+                        onClick={() => moveColumnByStep(col.key, 1)}
+                        className="text-gray-400 hover:text-gray-700 disabled:opacity-25 px-1 text-[11px]"
+                        title="Move right"
+                      >
+                        ↓
+                      </button>
+                      {col.isCustom && (
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteCustomColumn(col.key)}
+                          className="text-red-500 hover:text-red-700 p-0.5 rounded"
+                          title={`Delete custom column "${col.label}"`}
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      )}
+                    </div>
                   ))}
                 </div>
-                <div className="pt-2 border-t border-gray-200 flex gap-1">
-                  <input
-                    type="text"
-                    value={newColName}
-                    onChange={(e) => setNewColName(e.target.value)}
-                    placeholder="New column name..."
-                    className="flex-1 px-2 py-1 text-xs border border-gray-300 rounded"
-                  />
+                <div className="pt-2 border-t border-gray-200 space-y-1.5">
+                  <div className="flex gap-1">
+                    <input
+                      type="text"
+                      value={newColName}
+                      onChange={(e) => setNewColName(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') handleAddCustomColumn(newColName, newColType);
+                      }}
+                      placeholder="New column name..."
+                      className="flex-1 px-2 py-1 text-xs border border-gray-300 rounded"
+                    />
+                    <select
+                      value={newColType}
+                      onChange={(e) => setNewColType(e.target.value as 'text' | 'number' | 'currency')}
+                      className="px-1.5 py-1 text-[11px] border border-gray-300 rounded bg-white"
+                      title="Column type"
+                    >
+                      <option value="text">Text</option>
+                      <option value="number">Number</option>
+                      <option value="currency">₹</option>
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() => handleAddCustomColumn(newColName, newColType)}
+                      className="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-bold"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Prominent + Column button */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setShowAddColPopover((v) => !v)}
+              className="flex items-center gap-1 px-2 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-semibold"
+              title="Add a custom column (saved in database & survives re-imports)"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">Column</span>
+            </button>
+            {showAddColPopover && (
+              <div
+                onKeyDown={(e) => e.stopPropagation()}
+                className="absolute left-0 top-8 z-50 w-64 bg-white border border-gray-300 rounded-xl shadow-2xl p-3 space-y-2"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-gray-800">Add Custom Column</span>
                   <button
                     type="button"
-                    onClick={() => {
-                      if (!newColName.trim()) return;
-                      const key = `custom_${Date.now()}`;
-                      setCustomCols((prev) => [...prev, { key, label: newColName.trim() }]);
-                      setNewColName('');
-                    }}
-                    className="px-2 py-1 bg-blue-600 text-white rounded text-xs font-bold"
+                    onClick={() => setShowAddColPopover(false)}
+                    className="text-gray-400 hover:text-gray-600"
                   >
-                    +
+                    <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
+                <input
+                  type="text"
+                  autoFocus
+                  value={newColName}
+                  onChange={(e) => setNewColName(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') handleAddCustomColumn(newColName, newColType);
+                  }}
+                  placeholder="e.g. Meter No, Remarks 2..."
+                  className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-lg"
+                />
+                <div className="flex items-center gap-2">
+                  <select
+                    value={newColType}
+                    onChange={(e) => setNewColType(e.target.value as 'text' | 'number' | 'currency')}
+                    className="flex-1 px-2 py-1.5 text-xs border border-gray-300 rounded-lg bg-white"
+                  >
+                    <option value="text">Text</option>
+                    <option value="number">Number</option>
+                    <option value="currency">Currency (₹)</option>
+                  </select>
+                  <button
+                    type="button"
+                    onClick={() => handleAddCustomColumn(newColName, newColType)}
+                    className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold"
+                  >
+                    Add & Save
+                  </button>
+                </div>
+                <p className="text-[10px] text-gray-500">
+                  Saved in Supabase — syncs to production and stays intact after re-imports.
+                </p>
               </div>
             )}
           </div>
@@ -1000,19 +1591,74 @@ export default function CustomerExcelView({
             <Download className="w-3.5 h-3.5 text-emerald-700" />
             <span className="hidden sm:inline">.xlsx</span>
           </button>
+
+          <button
+            type="button"
+            onClick={handleExportIdsCsv}
+            className="flex items-center gap-1 px-2 py-1 rounded bg-white hover:bg-sky-50 text-sky-700 border border-sky-300 font-medium"
+            title="Export Application IDs as CSV"
+          >
+            <Download className="w-3.5 h-3.5 text-sky-600" />
+            <span className="hidden sm:inline">IDs .csv</span>
+          </button>
         </div>
 
         <div className="flex items-center gap-2">
           <div className="relative">
             <Search className="w-3.5 h-3.5 text-gray-400 absolute left-2 top-1/2 -translate-y-1/2" />
             <input
+              ref={searchInputRef}
               type="text"
               value={quickFilter}
               onChange={(e) => setQuickFilter(e.target.value)}
-              onKeyDown={(e) => e.stopPropagation()}
-              placeholder="Find in sheet..."
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  e.currentTarget.blur();
+                  containerRef.current?.focus();
+                } else {
+                  e.stopPropagation();
+                }
+              }}
+              placeholder="Find (⌘F)..."
               className="pl-7 pr-2 py-1 text-xs border border-gray-300 rounded bg-white w-32 sm:w-40 focus:outline-none focus:border-blue-500"
             />
+          </div>
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setShowShortcuts((s) => !s)}
+              className="p-1 rounded hover:bg-gray-200 text-gray-600 border border-gray-300 bg-white"
+              title="Keyboard Shortcuts"
+            >
+              <HelpCircle className="w-3.5 h-3.5" />
+            </button>
+            {showShortcuts && (
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="absolute right-0 top-8 z-50 w-72 bg-white border border-gray-300 rounded-xl shadow-2xl p-3 text-[11px] space-y-1.5"
+              >
+                <div className="flex items-center justify-between border-b border-gray-200 pb-1 font-bold text-gray-800">
+                  <span>Google Sheets Shortcuts</span>
+                  <button type="button" onClick={() => setShowShortcuts(false)} className="text-gray-400 hover:text-gray-700">
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-y-1 text-gray-700">
+                  <span className="font-mono font-semibold">⌘/Ctrl + Arrows</span><span>Jump to edge / last cell</span>
+                  <span className="font-mono font-semibold">⌘/Ctrl + Shift + Arrows</span><span>Select to edge / last cell</span>
+                  <span className="font-mono font-semibold">Shift + Arrows</span><span>Extend selection</span>
+                  <span className="font-mono font-semibold">Home / End</span><span>First / Last column</span>
+                  <span className="font-mono font-semibold">⌘/Ctrl + Home / End</span><span>Top-left / Bottom-right</span>
+                  <span className="font-mono font-semibold">PgUp / PgDn</span><span>Jump 15 rows</span>
+                  <span className="font-mono font-semibold">⌘/Ctrl + A</span><span>Select entire sheet</span>
+                  <span className="font-mono font-semibold">Shift/Ctrl + Space</span><span>Select row / column</span>
+                  <span className="font-mono font-semibold">⌘/Ctrl + D</span><span>Fill down selected cells</span>
+                  <span className="font-mono font-semibold">⌘/Ctrl + C / V</span><span>Copy / Paste cells</span>
+                  <span className="font-mono font-semibold">⌘/Ctrl + Z</span><span>Undo last edit</span>
+                  <span className="font-mono font-semibold">⌘/Ctrl + F</span><span>Find in sheet</span>
+                </div>
+              </div>
+            )}
           </div>
           {savingCell && (
             <span className="flex items-center gap-1 text-blue-600 font-medium">
@@ -1042,6 +1688,11 @@ export default function CustomerExcelView({
           onChange={(e) => {
             if (editingCell) setEditValue(e.target.value);
             else setFormulaBarValue(e.target.value);
+          }}
+          onBlur={(e) => {
+            if (!editingCell && activeColDef?.editable) {
+              commitCellValue(selectedCell.row, selectedCell.col, e.currentTarget.value);
+            }
           }}
           onKeyDown={(e) => {
             e.stopPropagation();
@@ -1096,12 +1747,50 @@ export default function CustomerExcelView({
                 return (
                   <th
                     key={col.key}
+                    draggable
+                    onDragStart={(e) => {
+                      setDragColKey(col.key);
+                      e.dataTransfer.effectAllowed = 'move';
+                      e.dataTransfer.setData('text/plain', col.key);
+                    }}
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      e.dataTransfer.dropEffect = 'move';
+                      if (dragOverColKey !== col.key) setDragOverColKey(col.key);
+                    }}
+                    onDragLeave={() => {
+                      if (dragOverColKey === col.key) setDragOverColKey(null);
+                    }}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      const sourceKey = dragColKey || e.dataTransfer.getData('text/plain');
+                      if (sourceKey && sourceKey !== col.key) {
+                        reorderColumns(sourceKey, col.key);
+                      }
+                      setDragColKey(null);
+                      setDragOverColKey(null);
+                    }}
+                    onDragEnd={() => {
+                      setDragColKey(null);
+                      setDragOverColKey(null);
+                    }}
                     style={{ width: colWidths[col.key] || col.width }}
                     className={`${
-                      isFrozenA ? 'sticky left-11 z-30 bg-[#f8f9fa]' : 'bg-[#f8f9fa]'
-                    } border-b border-r border-gray-300 px-1.5 text-left relative`}
+                      isFrozenA ? 'sticky left-11 z-30' : ''
+                    } ${
+                      dragOverColKey === col.key && dragColKey !== col.key
+                        ? 'bg-blue-100 ring-2 ring-inset ring-blue-500'
+                        : dragColKey === col.key
+                        ? 'bg-gray-200 opacity-60'
+                        : 'bg-[#f8f9fa]'
+                    } border-b border-r border-gray-300 px-1.5 text-left relative cursor-grab active:cursor-grabbing select-none`}
+                    title="Drag header to move column, or click name to sort"
                   >
                     <div className="flex items-center justify-between gap-1">
+                      <GripVertical
+                        className="w-3 h-3 text-gray-400 hover:text-gray-700 shrink-0 cursor-grab active:cursor-grabbing"
+                        title="Drag to move column"
+                      />
                       <span
                         onClick={() =>
                           setSortConfig((prev) =>
@@ -1286,6 +1975,7 @@ export default function CustomerExcelView({
                     return (
                       <td
                         key={`${customer.id}-${col.key}`}
+                        data-cell={`${rIdx}-${cIdx}`}
                         style={{
                           width: colWidths[col.key] || col.width,
                           backgroundColor:
@@ -1301,6 +1991,9 @@ export default function CustomerExcelView({
                           }
                           if (e.shiftKey) {
                             setRangeEnd({ row: rIdx, col: cIdx });
+                          } else if (isActive && col.editable && !rangeEnd) {
+                            e.preventDefault();
+                            startEditing(rIdx, cIdx);
                           } else {
                             setSelectedCell({ row: rIdx, col: cIdx });
                             setRangeEnd(null);

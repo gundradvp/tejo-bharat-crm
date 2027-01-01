@@ -4,7 +4,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useTenant } from '../../contexts/TenantContext';
 import { useSidebar } from '../../contexts/SidebarContext';
 import { Search, Plus, Phone, Mail, MapPin, CreditCard as Edit2, Loader2, Printer, Grid3x3, List, FileSpreadsheet, MessageCircle, Settings, Paperclip, Copy, Check, Download, Hash, Zap, Sun, ClipboardCopy, IndianRupee, Bookmark, RotateCcw, AlertCircle, Upload, Clock, Flame, TrendingUp, FolderOpen, UserX, X, MessageSquare, PhoneCall, AlertTriangle, FileJson, Layers } from 'lucide-react';
-import CustomerExcelView from './CustomerExcelView';
+import CustomerExcelView, { getActiveApplicationTier } from './CustomerExcelView';
 import * as XLSX from 'xlsx/xlsx.mjs';
 import { useNavigate } from 'react-router-dom';
 import BulkImport from './BulkImport';
@@ -541,7 +541,7 @@ export default function CustomerList() {
   const [copiedJSON, setCopiedJSON] = useState(false);
   const [showExportModal, setShowExportModal] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
-  const [exportType, setExportType] = useState<'excel' | 'scOnly'>('excel');
+  const [exportType, setExportType] = useState<'excel' | 'scOnly' | 'appIdsOnly'>('excel');
   const [exportScope, setExportScope] = useState<'filtered' | 'all'>('filtered');
 
   const handleExportJSON = async () => {
@@ -752,7 +752,12 @@ export default function CustomerList() {
   });
 
   const sortedCustomers = [...filteredCustomers].sort((a, b) => {
-    if (sortBy === 'newest') return 0;
+    if (sortBy === 'newest') {
+      if (lifecycleFilter === 'active') {
+        return getActiveApplicationTier(a as Customer) - getActiveApplicationTier(b as Customer);
+      }
+      return 0;
+    }
     if (sortBy === 'churn_date_desc') {
       const getLostTime = (c: any) => {
         const eff = getEffectiveLifecycleStatus(c);
@@ -821,6 +826,35 @@ export default function CustomerList() {
       }
 
       const dateStr = new Date().toISOString().split('T')[0];
+
+      if (exportType === 'appIdsOnly') {
+        const rowsWithIds = targetList
+          .map((c: any) => {
+            const appNo = (c.application_ref_no || '').trim();
+            const numericId = appNo ? appNo.split(/[-/]/).filter((p: string) => /^\d+$/.test(p) && p.length >= 5).pop() || '' : '';
+            const scNo = (c.consumer_number || '').trim();
+            return { appNo, numericId, scNo };
+          })
+          .filter((r: any) => r.appNo || r.scNo);
+
+        if (rowsWithIds.length === 0) {
+          alert('No Application IDs found in the selected customers.');
+          return;
+        }
+
+        const header = 'Application Number,App ID,Consumer Number';
+        const lines = rowsWithIds.map((r: any) => `"${r.appNo}","${r.numericId}","${r.scNo}"`);
+        const csvContent = [header, ...lines].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `customer_app_ids_${dateStr}.csv`;
+        link.click();
+        URL.revokeObjectURL(url);
+        setShowExportModal(false);
+        return;
+      }
 
       if (exportType === 'scOnly') {
         const scNumbers = targetList
@@ -1645,11 +1679,23 @@ export default function CustomerList() {
         : 'bg-white rounded-xl border border-gray-200 divide-y divide-gray-100'
       }>
         {sortedCustomers.map((customer) => {
+          const activeTier = getActiveApplicationTier(customer as Customer);
+          const isLost = getEffectiveLifecycleStatus(customer) === 'lost';
           if (viewMode === 'list') {
             return (
               <div
                 key={customer.id}
-                className="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 cursor-pointer transition-colors"
+                className={`flex items-center gap-3 px-4 py-2.5 cursor-pointer transition-colors ${
+                  isLost
+                    ? 'bg-red-50/40 hover:bg-red-50/70'
+                    : activeTier === 3
+                    ? 'bg-green-50/80 hover:bg-green-100/70'
+                    : activeTier === 2
+                    ? 'bg-sky-50/90 hover:bg-sky-100/70'
+                    : activeTier === 1
+                    ? 'bg-yellow-50/80 hover:bg-yellow-100/70'
+                    : 'hover:bg-gray-50'
+                }`}
                 onClick={() => navigate(`/customers/${customer.id}`)}
               >
                 <div className="flex-1 min-w-0 flex items-center gap-3">
@@ -1825,18 +1871,22 @@ export default function CustomerList() {
           return (
             <div
               key={customer.id}
-              className={`bg-white rounded-xl border border-l-4 p-4 hover:shadow-md transition-shadow cursor-pointer ${
-                (customer as any).customer_lifecycle_status === 'lost'
-                  ? 'border-red-200 border-l-red-400'
-                  : customer.overall_status === 'completed'
-                  ? 'border-green-200 border-l-green-500'
+              className={`rounded-xl border border-l-4 p-4 hover:shadow-md transition-shadow cursor-pointer ${
+                isLost
+                  ? 'bg-white border-red-200 border-l-red-400'
+                  : activeTier === 3
+                  ? 'bg-green-50/70 border-green-200 border-l-green-500'
+                  : activeTier === 2
+                  ? 'bg-sky-50/80 border-sky-200 border-l-sky-400'
+                  : activeTier === 1
+                  ? 'bg-yellow-50/80 border-yellow-200 border-l-yellow-400'
                   : customer.overall_status === 'in_progress'
-                  ? 'border-yellow-200 border-l-yellow-400'
+                  ? 'bg-white border-yellow-200 border-l-yellow-400'
                   : customer.overall_status === 'pending_docs'
-                  ? 'border-orange-200 border-l-orange-400'
+                  ? 'bg-white border-orange-200 border-l-orange-400'
                   : customer.overall_status === 'on_hold'
-                  ? 'border-gray-200 border-l-gray-400'
-                  : 'border-blue-200 border-l-blue-400'
+                  ? 'bg-white border-gray-200 border-l-gray-400'
+                  : 'bg-white border-blue-200 border-l-blue-400'
               }`}
               onClick={() => navigate(`/customers/${customer.id}`)}
             >
@@ -2259,6 +2309,20 @@ export default function CustomerList() {
                     <div className="text-xs">
                       <span className="font-semibold text-gray-800">Consumer / SC Numbers Only (.csv)</span>
                       <span className="text-gray-500 block">Simple list of SC numbers for batch portal sync</span>
+                    </div>
+                  </label>
+
+                  <label className="flex items-start gap-2.5 p-2.5 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer transition-colors">
+                    <input
+                      type="radio"
+                      name="exportType"
+                      checked={exportType === 'appIdsOnly'}
+                      onChange={() => setExportType('appIdsOnly')}
+                      className="w-4 h-4 text-sky-600 focus:ring-sky-500 mt-0.5"
+                    />
+                    <div className="text-xs">
+                      <span className="font-semibold text-gray-800">Application Numbers / IDs Only (.csv)</span>
+                      <span className="text-gray-500 block">PM Surya Ghar Application No., numeric App ID & SC number</span>
                     </div>
                   </label>
                 </div>

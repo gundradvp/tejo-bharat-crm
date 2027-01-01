@@ -585,23 +585,14 @@ export async function bulkImportSuryaGharDetailed(
 
   const now = new Date().toISOString();
 
-  // Only match by application_ref_no — skip unmatched
+  // Match by application_ref_no, falling back to consumer_number or phone
   const appRefNos = customers.map((c) => c.applicationNumber).filter(Boolean);
+  const consumerNos = customers.map((c) => c.consumerNo).filter(Boolean);
+  const phones = customers.map((c) => c.mobileNo).filter(Boolean);
 
   onProgress?.(0, customers.length, 'Loading existing customers...');
 
-  const existingMap = new Map<string, any>();
-  const selectCols = 'id, application_ref_no, customer_lifecycle_status';
-  for (let i = 0; i < appRefNos.length; i += BATCH_SIZE) {
-    const chunk = appRefNos.slice(i, i + BATCH_SIZE);
-    const { data } = await supabase.from('customers').select(selectCols).in('application_ref_no', chunk);
-    if (data) {
-      for (const row of data) {
-        const key = row.application_ref_no?.toString().trim();
-        if (key) existingMap.set(key, row);
-      }
-    }
-  }
+  const existingMap = await preloadExistingCustomers(appRefNos, consumerNos, phones);
 
   interface PreparedUpdate {
     payload: Record<string, any>;
@@ -613,14 +604,53 @@ export async function bulkImportSuryaGharDetailed(
   let skippedCount = 0;
 
   for (const customer of customers) {
-    const existing = existingMap.get(customer.applicationNumber.trim());
+    const existing = findInMap(existingMap, customer.applicationNumber, customer.consumerNo, customer.mobileNo);
 
     if (!existing) {
       skippedCount++;
       continue;
     }
 
+    const mappedSubsidyStatus = (() => {
+      const s = (customer.subsidyStatus || '').toLowerCase().trim();
+      const step = (customer.currentStepName || '').toLowerCase();
+      if (s.includes('disburs') || (s.includes('redeemed') && !s.includes('not redeemed'))) return 'received';
+      if (s.includes('reject')) return 'rejected';
+      if (s.includes('not redeemed') || s.includes('pending') || s.includes('claim') || step.includes('subsidy')) return 'claimed';
+      return undefined;
+    })();
+
+    const mappedLoanStatus = (() => {
+      const s = (customer.currentLoanStatus || '').toLowerCase().trim();
+      if (!s) return undefined;
+      if (s.includes('sanction') || s.includes('disburs') || s.includes('approv')) return 'approved';
+      if (s.includes('reject') || s.includes('cancel') || s.includes('declin')) return 'rejected';
+      if (s.includes('not') || s === 'na' || s === 'n/a' || s === 'no') return 'not_applicable';
+      return 'pending';
+    })();
+
+    const mappedOverallStatus = (() => {
+      const step = (customer.currentStepName || '').toLowerCase();
+      const stepSt = (customer.currentStepStatus || '').toLowerCase();
+      if (
+        mappedSubsidyStatus === 'received' ||
+        step.includes('disburs') ||
+        step.includes('subsidy') ||
+        step.includes('commissioning')
+      ) {
+        return 'completed';
+      }
+      if (step.includes('inspection')) {
+        return stepSt.includes('pending') ? 'in_progress' : 'completed';
+      }
+      if (step) {
+        return 'in_progress';
+      }
+      return undefined;
+    })();
+
     const payload: Record<string, any> = {
+      application_ref_no: existing.application_ref_no || customer.applicationNumber || undefined,
       customer_name: customer.consumerName,
       consumer_number: customer.consumerNo || undefined,
       phone: customer.mobileNo || undefined,
@@ -659,13 +689,16 @@ export async function bulkImportSuryaGharDetailed(
       loan_sanction_date: customer.loanSanctionDate || undefined,
       loan_sanctioned_amount: customer.loanSanctionAmount ? parseFloat(customer.loanSanctionAmount) : undefined,
       loan_sanctioned_date: customer.loanSanctionDate || undefined,
-      loan_status: customer.currentLoanStatus || undefined,
+      loan_status: mappedLoanStatus,
       current_loan_status: customer.currentLoanStatus || undefined,
       ulb_type: customer.ulbType || undefined,
       village_panchayat_name: customer.villagePanchayatName || undefined,
       development_block_name: customer.developmentBlockName || undefined,
       urban_local_body_name: customer.urbanLocalBodyName || undefined,
       name_as_per_bank: customer.nameAsPerBank || undefined,
+      subsidy_amount: customer.subsidyAmount ? parseFloat(customer.subsidyAmount) : undefined,
+      subsidy_status: mappedSubsidyStatus,
+      overall_status: mappedOverallStatus,
       portal_inverter_list: customer.inverterList.length > 0 ? JSON.stringify(customer.inverterList) : undefined,
       portal_module_list: customer.moduleList.length > 0 ? JSON.stringify(customer.moduleList) : undefined,
       portal_workflow_steps: customer.workflowSteps.length > 0 ? JSON.stringify(customer.workflowSteps) : undefined,
@@ -735,7 +768,7 @@ async function syncLoanApplication(customerId: string, payload: Record<string, a
   const sanctionAmount = payload.loan_sanctioned_amount ?? payload.loan_sanction_amount;
   const sanctionDate = payload.loan_sanctioned_date ?? payload.loan_sanction_date;
   const appNumber = payload.loan_application_number;
-  const loanStatus = payload.loan_status ?? payload.current_loan_status;
+  const loanStatus = payload.current_loan_status ?? payload.loan_status;
 
   if (!sanctionAmount && !sanctionDate && !appNumber && !loanStatus) return;
 
