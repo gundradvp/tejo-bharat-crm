@@ -68,6 +68,7 @@ const filesToSync = [
   'src/components/Customers/AnnexureC.tsx',
   'src/components/Customers/BulkImport.tsx',
   'src/components/Customers/CustomerDetailsForm.tsx',
+  'src/components/Customers/CustomerExcelView.tsx',
   'src/components/Customers/CustomerFinancePage.tsx',
   'src/components/Customers/CustomerForm.tsx',
   'src/components/Customers/CustomerInventoryTracking.tsx',

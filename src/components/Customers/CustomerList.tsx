@@ -2,7 +2,9 @@ import { useState, useEffect } from 'react';
 import { supabase, Customer, canImportSuryaGharLeads, isNagarjunaUser, hasAnyRole, type Profile } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTenant } from '../../contexts/TenantContext';
-import { Search, Plus, Phone, Mail, MapPin, CreditCard as Edit2, Loader2, Printer, Grid3x3, List, MessageCircle, Settings, Paperclip, Copy, Check, Download, Hash, Zap, Sun, ClipboardCopy, IndianRupee, Bookmark, RotateCcw, AlertCircle, Upload, Clock, Flame, TrendingUp, FolderOpen, UserX, X, MessageSquare, PhoneCall, AlertTriangle, FileJson, Layers } from 'lucide-react';
+import { useSidebar } from '../../contexts/SidebarContext';
+import { Search, Plus, Phone, Mail, MapPin, CreditCard as Edit2, Loader2, Printer, Grid3x3, List, FileSpreadsheet, MessageCircle, Settings, Paperclip, Copy, Check, Download, Hash, Zap, Sun, ClipboardCopy, IndianRupee, Bookmark, RotateCcw, AlertCircle, Upload, Clock, Flame, TrendingUp, FolderOpen, UserX, X, MessageSquare, PhoneCall, AlertTriangle, FileJson, Layers } from 'lucide-react';
+import CustomerExcelView from './CustomerExcelView';
 import * as XLSX from 'xlsx/xlsx.mjs';
 import { useNavigate } from 'react-router-dom';
 import BulkImport from './BulkImport';
@@ -65,6 +67,7 @@ export const getEffectiveLifecycleStatus = (c: any): 'active' | 'lost' => {
 export default function CustomerList() {
   const { profile } = useAuth();
   const { license, usage, canAddCustomer, getCustomersRemaining, getCustomersPercentage } = useTenant();
+  const { setIsCollapsed } = useSidebar();
   const navigate = useNavigate();
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
@@ -77,7 +80,14 @@ export default function CustomerList() {
   const [editingCustomer, setEditingCustomer] = useState<Customer | null>(null);
   const [agents, setAgents] = useState<any[]>([]);
   const [discoms, setDiscoms] = useState<string[]>([]);
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [viewMode, setViewMode] = useState<'grid' | 'list' | 'sheet'>('grid');
+
+  // Auto-collapse left CRM menu to icon view when in Excel Sheet mode
+  useEffect(() => {
+    if (viewMode === 'sheet') {
+      setIsCollapsed(true);
+    }
+  }, [viewMode, setIsCollapsed]);
   const [disbursementData, setDisbursementData] = useState<Record<string, { total: number; pending: number; tranche1Received?: boolean; tranche2Received?: boolean; hasTranche2Pending?: boolean }>>({});
   const [notesCount, setNotesCount] = useState<Record<string, number>>({});
   const [documentsCount, setDocumentsCount] = useState<Record<string, number>>({});
@@ -228,7 +238,7 @@ export default function CustomerList() {
     setLoanStatusFilter('all');
     setHighUsageFilter('all');
     setSortBy('newest');
-    setViewMode('grid');
+    setSearchTerm('');
     setLocationFilter({});
     await saveFilters();
   };
@@ -1029,8 +1039,245 @@ export default function CustomerList() {
     );
   }
 
+  const activeFilterCount = [
+    statusFilter !== 'all',
+    agentFilter !== 'all',
+    financialFilter !== 'all',
+    discomFilter !== 'all',
+    workflowStageFilter !== 'all',
+    importSourceFilter !== 'all',
+    lifecycleFilter !== 'all',
+    portalStageFilter !== 'all',
+    daysInStageFilter !== 'all',
+    loanStatusFilter !== 'all',
+    highUsageFilter !== 'all',
+    Boolean(searchTerm.trim()),
+    Object.keys(locationFilter).some((k) => locationFilter[k as keyof typeof locationFilter]),
+  ].filter(Boolean).length;
+
+  const viewSwitcherButtons = (
+    <div className="flex items-center bg-gray-100 rounded-lg p-0.5 border border-gray-200">
+      <button
+        onClick={() => setViewMode('grid')}
+        className={`p-1 rounded-md transition-colors ${viewMode === 'grid' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
+        title="Grid View"
+      >
+        <Grid3x3 className="w-3.5 h-3.5" />
+      </button>
+      <button
+        onClick={() => setViewMode('list')}
+        className={`p-1 rounded-md transition-colors ${viewMode === 'list' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
+        title="List View"
+      >
+        <List className="w-3.5 h-3.5" />
+      </button>
+      <button
+        onClick={() => setViewMode('sheet')}
+        className={`p-1 rounded-md transition-colors flex items-center gap-1 ${viewMode === 'sheet' ? 'bg-white text-emerald-700 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
+        title="Excel Sheet View"
+      >
+        <FileSpreadsheet className="w-3.5 h-3.5" />
+        <span className="text-[11px] font-semibold hidden sm:inline">Sheet</span>
+      </button>
+    </div>
+  );
+
+  const filterControlsContent = (
+    <div className="space-y-2">
+      <div className="flex gap-2">
+        <div className="flex-1 relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <input
+            type="text"
+            placeholder="Search by name, phone, service / SC number, application no, email..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full pl-9 pr-9 py-1.5 text-xs border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          />
+          {searchTerm && (
+            <button
+              type="button"
+              onClick={() => setSearchTerm('')}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-0.5 rounded-full hover:bg-gray-100 transition-colors cursor-pointer"
+              title="Clear search"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+        <button
+          onClick={() => navigate('/customers/second-tranche')}
+          className="flex items-center gap-1.5 px-2.5 py-1.5 border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-lg transition-colors text-xs flex-shrink-0 font-semibold cursor-pointer"
+          title="Open 2nd Tranche Pending Hub & Disbursed Management"
+        >
+          <Layers className="w-3.5 h-3.5 text-amber-600" />
+          <span className="hidden sm:inline">2nd Tranches</span>
+        </button>
+        <button
+          onClick={() => setShowLocationFilter(!showLocationFilter)}
+          className={`flex items-center gap-1.5 px-2.5 py-1.5 border rounded-lg transition-colors text-xs flex-shrink-0 ${
+            showLocationFilter || Object.keys(locationFilter).some(k => locationFilter[k as keyof typeof locationFilter])
+              ? 'bg-blue-50 border-blue-300 text-blue-700'
+              : 'border-gray-300 text-gray-600 hover:bg-gray-50'
+          }`}
+          title="Filter by location"
+        >
+          <MapPin className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">Location</span>
+        </button>
+      </div>
+
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className="px-2 py-1 text-xs border border-gray-300 rounded-lg"
+        >
+          <option value="all">All Status</option>
+          <option value="new">New</option>
+          <option value="in_progress">In Progress</option>
+          <option value="pending_docs">Pending Docs</option>
+          <option value="completed">Completed</option>
+          <option value="on_hold">On Hold</option>
+        </select>
+        <select
+          value={workflowStageFilter}
+          onChange={(e) => setWorkflowStageFilter(e.target.value)}
+          className="px-2 py-1 text-xs border border-purple-200 bg-purple-50 rounded-lg"
+        >
+          <option value="all">All Stages</option>
+          {workflowStages.map((stage) => (
+            <option key={stage.id} value={stage.stage_code}>{stage.stage_name}</option>
+          ))}
+        </select>
+        <select
+          value={discomFilter}
+          onChange={(e) => setDiscomFilter(e.target.value)}
+          className="px-2 py-1 text-xs border border-gray-300 rounded-lg"
+        >
+          <option value="all">All DISCOMs</option>
+          {discoms.map((discom) => (
+            <option key={discom} value={discom}>{discom}</option>
+          ))}
+        </select>
+        <select
+          value={importSourceFilter}
+          onChange={(e) => setImportSourceFilter(e.target.value)}
+          className="px-2 py-1 text-xs border border-cyan-200 bg-cyan-50 rounded-lg"
+        >
+          <option value="all">All Sources</option>
+          <option value="imported">All Imported</option>
+          <option value="pm_surya_ghar">PM Surya Ghar</option>
+          <option value="pm_surya_ghar_detailed">PM Surya Ghar (Detailed)</option>
+          <option value="native_crm_import">CRM Import</option>
+          <option value="manual">Manually Added</option>
+          <option value="unknown">Legacy/Unknown (Churned)</option>
+        </select>
+        <select
+          value={lifecycleFilter}
+          onChange={(e) => setLifecycleFilter(e.target.value)}
+          className="px-2 py-1 text-xs border border-red-200 bg-red-50 rounded-lg"
+        >
+          <option value="all">All Lifecycle</option>
+          <option value="active">Active</option>
+          <option value="lost">Lost/Churned</option>
+        </select>
+        <select
+          value={portalStageFilter}
+          onChange={(e) => setPortalStageFilter(e.target.value)}
+          className="px-2 py-1 text-xs border border-teal-200 bg-teal-50 rounded-lg"
+        >
+          <option value="all">All Portal Stages</option>
+          <option value="Registration">Registration</option>
+          <option value="Application">Application</option>
+          <option value="Feasibility">Feasibility</option>
+          <option value="Vendor Selection">Vendor Selection</option>
+          <option value="Upload Agreement">Upload Agreement</option>
+          <option value="Installation">Installation</option>
+          <option value="Inspection">Inspection</option>
+          <option value="Project Commissioning">Project Commissioning</option>
+          <option value="Subsidy Request">Subsidy Request</option>
+          <option value="Subsidy Disbursal">Subsidy Disbursal</option>
+        </select>
+        <select
+          value={daysInStageFilter}
+          onChange={(e) => setDaysInStageFilter(e.target.value)}
+          className="px-2 py-1 text-xs border border-orange-200 bg-orange-50 rounded-lg"
+        >
+          <option value="all">All Days in Stage</option>
+          <option value="30">30+ Days</option>
+          <option value="60">60+ Days</option>
+        </select>
+        <select
+          value={loanStatusFilter}
+          onChange={(e) => setLoanStatusFilter(e.target.value)}
+          className="px-2 py-1 text-xs border border-indigo-200 bg-indigo-50 rounded-lg"
+        >
+          <option value="all">All Loan Status</option>
+          {loanStatusOptions.map((status) => (
+            <option key={status} value={status}>{formatLoanStatus(status)}</option>
+          ))}
+        </select>
+        <select
+          value={highUsageFilter}
+          onChange={(e) => setHighUsageFilter(e.target.value)}
+          className="px-2 py-1 text-xs border border-red-200 bg-red-50 rounded-lg"
+        >
+          <option value="all">All Usage</option>
+          <option value="high">High Usage (500+ units)</option>
+          <option value="normal">Normal Usage</option>
+        </select>
+        <select
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value)}
+          className="px-2 py-1 text-xs border border-slate-200 bg-slate-50 rounded-lg"
+        >
+          <option value="newest">Newest First</option>
+          <option value="churn_date_desc">Lost/Churn Date: Recent First</option>
+          <option value="churn_date_asc">Lost/Churn Date: Oldest First</option>
+          <option value="amount_desc">Bill Amount: High to Low</option>
+          <option value="amount_asc">Bill Amount: Low to High</option>
+          <option value="units_desc">Bill Units: High to Low</option>
+        </select>
+        {profile?.role === 'admin' && (
+          <>
+            <select
+              value={agentFilter}
+              onChange={(e) => setAgentFilter(e.target.value)}
+              className="px-2 py-1 text-xs border border-gray-300 rounded-lg"
+            >
+              <option value="all">All Agents</option>
+              <option value="unassigned">Unassigned</option>
+              {agents.map((agent) => (
+                <option key={agent.id} value={agent.id}>{agent.full_name}</option>
+              ))}
+            </select>
+            <select
+              value={financialFilter}
+              onChange={(e) => setFinancialFilter(e.target.value)}
+              className="px-2 py-1 text-xs border border-amber-300 rounded-lg bg-amber-50 text-amber-900 font-medium"
+            >
+              <option value="all">All Financial</option>
+              <option value="tranche_2_pending">⏳ 2nd Tranche Pending</option>
+              <option value="tranche_1_pending">1st Tranche Pending</option>
+              <option value="pending_disbursement">Completed & Pending Disb</option>
+              <option value="disbursement_incomplete">All Incomplete Disb</option>
+            </select>
+          </>
+        )}
+        <button
+          onClick={resetFilters}
+          className="px-2 py-1 text-xs text-gray-600 hover:text-gray-800 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-1"
+        >
+          <RotateCcw className="w-3 h-3" /> Reset
+        </button>
+      </div>
+    </div>
+  );
+
   return (
-    <div className="space-y-4">
+    <div className={viewMode === 'sheet' ? '-mt-4 -mx-2 sm:-mx-4 lg:-mx-4' : 'space-y-4'}>
+      {viewMode !== 'sheet' && (
       <div className="flex items-center justify-between gap-3">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Customers</h2>
@@ -1039,22 +1286,7 @@ export default function CustomerList() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex items-center bg-gray-100 rounded-lg p-1">
-            <button
-              onClick={() => setViewMode('grid')}
-              className={`p-1.5 rounded-md transition-colors ${viewMode === 'grid' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
-              title="Grid View"
-            >
-              <Grid3x3 className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => setViewMode('list')}
-              className={`p-1.5 rounded-md transition-colors ${viewMode === 'list' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
-              title="List View"
-            >
-              <List className="w-4 h-4" />
-            </button>
-          </div>
+          {viewSwitcherButtons}
           {canImportSuryaGharLeads(profile as Profile | null) && (
             <>
               <button
@@ -1117,9 +1349,10 @@ export default function CustomerList() {
           )}
         </div>
       </div>
+      )}
 
       {/* Quick Stats Bar */}
-      {!loading && customers.length > 0 && (() => {
+      {viewMode !== 'sheet' && !loading && customers.length > 0 && (() => {
         const importedActive = customers.filter((c: any) => isImportedCustomer(c) && getEffectiveLifecycleStatus(c) !== 'lost');
         const total = filteredCustomers.length;
         const completed = filteredCustomers.filter((c: any) => c.overall_status === 'completed' && getEffectiveLifecycleStatus(c) !== 'lost').length;
@@ -1160,6 +1393,7 @@ export default function CustomerList() {
         );
       })()}
 
+      {viewMode !== 'sheet' && (
       <div className="bg-white rounded-xl border border-gray-200 p-3">
         {/* Search row */}
         <div className="flex gap-2">
@@ -1387,7 +1621,25 @@ export default function CustomerList() {
           </div>
         )}
       </div>
+      )}
 
+      {viewMode === 'sheet' ? (
+        <CustomerExcelView
+          customers={sortedCustomers}
+          disbursementData={disbursementData}
+          onCustomerUpdated={(updated) => {
+            setCustomers((prev) => prev.map((c) => (c.id === updated.id ? { ...c, ...updated } : c)));
+          }}
+          onOpenCustomer={(id) => navigate(`/customers/${id}`)}
+          onAddCustomer={() => {
+            setEditingCustomer(null);
+            setShowForm(true);
+          }}
+          toolbarLeftSlot={viewSwitcherButtons}
+          filterPopoverContent={filterControlsContent}
+          activeFilterCount={activeFilterCount}
+        />
+      ) : (
       <div className={viewMode === 'grid'
         ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'
         : 'bg-white rounded-xl border border-gray-200 divide-y divide-gray-100'
@@ -1856,6 +2108,7 @@ export default function CustomerList() {
           );
         })}
       </div>
+      )}
 
       {filteredCustomers.length === 0 && (
         <div className="text-center py-12 bg-white rounded-xl border border-gray-200">
